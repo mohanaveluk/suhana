@@ -285,6 +285,39 @@
                 <mat-icon>share</mat-icon>
               </button>
 
+              <!-- Voice & video introductions (members only; hidden when the profile has none) -->
+              @if (hasVoiceIntro(profile) || hasVideoIntro(profile)) {
+                <div class="result-intro" (click)="$event.stopPropagation()">
+                  @if (hasVoiceIntro(profile)) {
+                    <button type="button" class="result-intro__btn"
+                            [class.is-playing]="playingVoiceId() === profile.userId"
+                            (click)="toggleVoice(profile, $event)"
+                            [attr.aria-pressed]="playingVoiceId() === profile.userId"
+                            [attr.aria-label]="(playingVoiceId() === profile.userId ? 'Stop ' : 'Play ') + profile.firstName + '\'s voice introduction'"
+                            [matTooltip]="playingVoiceId() === profile.userId ? 'Stop voice introduction' : 'Hear ' + profile.firstName + '\'s voice'"
+                            matTooltipPosition="left">
+                      @if (loadingVoiceId() === profile.userId) {
+                        <mat-spinner diameter="16" strokeWidth="2"></mat-spinner>
+                      } @else if (playingVoiceId() === profile.userId) {
+                        <span class="result-intro__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <mat-icon>stop</mat-icon>
+                      } @else {
+                        <mat-icon>mic</mat-icon>
+                      }
+                    </button>
+                  }
+                  @if (hasVideoIntro(profile)) {
+                    <button type="button" class="result-intro__btn"
+                            (click)="openVideoIntro(profile, $event)"
+                            [attr.aria-label]="'Watch ' + profile.firstName + '\'s video introduction'"
+                            [matTooltip]="'Watch ' + profile.firstName + '\'s video'"
+                            matTooltipPosition="left">
+                      <mat-icon>videocam</mat-icon>
+                    </button>
+                  }
+                </div>
+              }
+
             </div>
             <mat-card-content>
               <div class="result-header">

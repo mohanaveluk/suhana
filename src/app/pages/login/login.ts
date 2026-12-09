@@ -5,6 +5,11 @@ import { MaterialModule } from '../../shared/modules/material.module';
 import { AuthService } from '../../services';
 import { environment } from '../../../environments/environment';
 import { rememberJoinEmail } from '../../shared/utils/join-member.util';
+import { MatDialog } from '@angular/material/dialog';
+import { VideoDialogComponent, VideoDialogData } from '../../shared/components/video-dialog/video-dialog.component';
+
+/** "How to use Aurora" walkthrough on YouTube, shown from the "User Demo" button. */
+const DEMO_VIDEO_URL = 'https://youtu.be/CPKhLQ_Vfhw';
 
 type LoginMode = 'password' | 'otc';
 type OtcStep = 'email' | 'code';
@@ -23,6 +28,7 @@ export class LoginComponent implements OnDestroy {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly dialog = inject(MatDialog);
 
   /** Seconds the user must wait before a resend is allowed. */
   private static readonly RESEND_WAIT = 30;
@@ -223,6 +229,17 @@ export class LoginComponent implements OnDestroy {
     } finally {
       this.isSendingVerification.set(false);
     }
+  }
+
+  /** Plays the walkthrough video in a dialog so the visitor stays on the login page. */
+  protected openDemoVideo(): void {
+    this.dialog.open(VideoDialogComponent, {
+      data: { title: 'How to use Aurora Matrimony', url: DEMO_VIDEO_URL } satisfies VideoDialogData,
+      width: '960px',
+      maxWidth: '94vw',
+      autoFocus: false,
+      panelClass: 'video-dialog-panel',
+    });
   }
 
   async loginAsDemo(role: 'registered' | 'admin' | 'tester'): Promise<void> {

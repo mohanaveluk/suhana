@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, signal, computed, OnInit } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, signal, computed, OnInit, DestroyRef, effect, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LowerCasePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -31,6 +31,7 @@ import {
 import { onSelectSearchKeydown } from '../../shared/utils/select-search.util';
 import { SelectSearchDirective } from '../../shared/directives/select-search.directive';
 import { RecentlyVisitedProfileComponent } from '../../shared/components/recently-visited-profile/recently-visited-profile';
+import { VideoDialogComponent, VideoDialogData } from '../../shared/components/video-dialog/video-dialog.component';
 import { PersonalityTypeChipComponent } from '../../features/personality/components/personality-type-chip/personality-type-chip.component';
 
 /** How many AI results a guest sees before the registration prompt. */
@@ -377,6 +378,91 @@ export class SearchComponent implements OnInit {
     } else {
       this.promptRegister('Create a free account to view profiles.');
     }
+  }
+
+  // ── Voice & video introductions on result cards ─────────────────────────────
+  /** userId of the card whose voice intro is playing, or null. */
+  protected readonly playingVoiceId = signal<string | null>(null);
+  /** userId of the card whose voice intro is loading. */
+  protected readonly loadingVoiceId = signal<string | null>(null);
+  /** One shared player, so only one card can ever play at a time. */
+  private voicePlayer: HTMLAudioElement | null = null;
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly stopVoiceOnDestroy = this.destroyRef.onDestroy(() => this.stopVoice());
+  /** A new search can remove the playing card; don't leave its voice playing. */
+  private readonly stopVoiceWhenCardGone = effect(() => {
+    const id = this.playingVoiceId() ?? this.loadingVoiceId();
+    if (id && !this.visibleProfiles().some(p => p.userId === id)) untracked(() => this.stopVoice());
+  });
+
+  /** Intros are member-only, like the full profile they come from. */
+  protected hasVoiceIntro(p: UserProfile): boolean {
+    return !this.isGuest() && !!p.voiceIntroductionUrl;
+  }
+  protected hasVideoIntro(p: UserProfile): boolean {
+    return !this.isGuest() && !!p.videoIntroUrl?.trim();
+  }
+
+  toggleVoice(profile: UserProfile, event: MouseEvent): void {
+    event.stopPropagation();
+    const url = profile.voiceIntroductionUrl;
+    if (!url || typeof Audio === 'undefined') return;
+    if (this.playingVoiceId() === profile.userId || this.loadingVoiceId() === profile.userId) {
+      this.stopVoice();
+      return;
+    }
+    this.stopVoice();
+    const audio = new Audio(url);
+    this.voicePlayer = audio;
+    this.loadingVoiceId.set(profile.userId);
+    const done = () => {
+      if (this.voicePlayer !== audio) return;
+      this.voicePlayer = null;
+      this.playingVoiceId.set(null);
+      this.loadingVoiceId.set(null);
+    };
+    audio.onended = done;
+    audio.onerror = () => {
+      if (this.voicePlayer !== audio) return;
+      done();
+      this.snackBar.open('This voice introduction could not be played.', 'OK', { duration: 3000 });
+    };
+    audio.play().then(() => {
+      if (this.voicePlayer !== audio) return;
+      this.loadingVoiceId.set(null);
+      this.playingVoiceId.set(profile.userId);
+    }).catch(() => {
+      if (this.voicePlayer !== audio) return;
+      done();
+      this.snackBar.open('This voice introduction could not be played.', 'OK', { duration: 3000 });
+    });
+  }
+
+  private stopVoice(): void {
+    const audio = this.voicePlayer;
+    this.voicePlayer = null;
+    if (audio) {
+      audio.onended = audio.onerror = null;
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    }
+    this.playingVoiceId.set(null);
+    this.loadingVoiceId.set(null);
+  }
+
+  openVideoIntro(profile: UserProfile, event: MouseEvent): void {
+    event.stopPropagation();
+    const url = profile.videoIntroUrl?.trim();
+    if (!url) return;
+    this.stopVoice();
+    this.dialog.open(VideoDialogComponent, {
+      data: { title: `${profile.firstName}'s video introduction`, url } satisfies VideoDialogData,
+      width: '760px',
+      maxWidth: '94vw',
+      autoFocus: false,
+      panelClass: 'video-dialog-panel',
+    });
   }
 
   openImageViewer(profile: UserProfile, event: MouseEvent): void {
