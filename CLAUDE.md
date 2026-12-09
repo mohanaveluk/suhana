@@ -202,6 +202,7 @@ These are the model to follow for any new feature of comparable size — self-co
 |---|---|---|
 | `ImageCropperDialogComponent` | `shared/components/image-cropper-dialog/` | Wraps `ngx-image-cropper` for photo crop/resize before upload. |
 | `RecentlyVisitedProfileComponent` | `shared/components/recently-visited-profile/` | See §16 — the reference pattern for "reusable component + its own service + a standalone page wrapper". |
+| `VideoDialogComponent` | `shared/components/video-dialog/` | Plays a video in a dialog (`data: { title, url }`): direct files in `<video>`, YouTube via a `youtube-nocookie.com` embed built from a validated id (`youTubeId()`) plus an "Open on YouTube" link, anything else as an external link. Used by search result cards and the login "User Demo" button. |
 | `ShareProfileComponent` | `shared/components/share-profile/` | Share-a-profile dialog (email form + WhatsApp/email-client quick-share). Several hard-won gotchas live here — see §19. |
 | `SelectSearchDirective` (`appSelectSearch`) | `shared/directives/select-search.directive.ts` | Pairs with the global `.select-search-box` CSS pattern (§20) to add an inline filter box inside a long `<mat-select>` panel. |
 | `select-search.util.ts` | `shared/utils/` | `onSelectSearchKeydown()` — lets Arrow/Enter/Escape/Tab reach the `mat-select` while typing in that filter box. |
@@ -313,7 +314,9 @@ Two parallel, independent search systems on the same `SearchComponent` page:
 - **Traditional** (`SearchService`) — filter-driven, server-paginated, debounced, with a hard `GUEST_RESULT_LIMIT` for unauthenticated users.
 - **AI** (`AiSearchService`) — natural-language query → extracted `SearchIntent` → results, with debounced typeahead suggestions, removable "intent chips" (e.g. drop the "age 25-30" facet and re-search), and confidence scoring. Backed by `POST /v1/search/ai` + `/v1/search/ai/suggestions` (see `ai-search.model.ts`, which documents itself as "mirrors `suhana-api/.../ai-search.dto.ts`" — the convention to copy for any new wire-model file).
 
-`SearchComponent` composes 4 sub-components from `pages/search/components/` (ai-search-box, ai-intent-chips, ai-suggestions-panel, search-within-results) plus a guest-prompt dialog.
+`SearchComponent` composes 4 sub-components from `pages/search/components/` (ai-search-box, ai-intent-chips, ai-suggestions-panel, search-within-results) plus a guest-prompt dialog; member video intros open the shared `VideoDialogComponent`.
+
+**Voice/video intros on result cards** (signed-in members only): both `GET /profiles` and `POST /search/ai` already return `voiceIntroductionUrl` / `videoIntroUrl`, so cards show 🎙/🎬 buttons top-right of the photo. Voice plays through one shared `HTMLAudioElement` in `SearchComponent` (one card at a time; stopped when the card leaves the results or the page is destroyed). Video opens the shared `VideoDialogComponent` (`shared/components/video-dialog/`, also used by the login page's "User Demo" button): direct media files play in `<video>`, YouTube links embed via `youtube-nocookie.com` built from a validated 11-char id (`youTubeId()`), anything else gets a "Watch video" external link.
 
 ---
 

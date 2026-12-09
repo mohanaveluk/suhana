@@ -528,6 +528,71 @@ $sidebar-w: 310px;
     }
   }
 
+  // Voice / video intro buttons — top-right, always visible (touch screens have no hover).
+  .result-intro {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+    cursor: default;
+
+    &__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 9px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--suhana-maroon);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+
+      mat-icon { font-size: 19px; width: 19px; height: 19px; line-height: 19px; }
+
+      &:hover { background: #fff; transform: scale(1.06); }
+      &:focus-visible { outline: 2px solid var(--suhana-gold); outline-offset: 2px; }
+
+      &.is-playing {
+        background: var(--suhana-maroon);
+        border-color: var(--suhana-maroon);
+        color: #fff;
+      }
+    }
+
+    // Small "now playing" bars beside the stop icon.
+    &__eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+
+      i {
+        width: 3px;
+        border-radius: 2px;
+        background: currentColor;
+        animation: result-intro-eq 0.8s ease-in-out infinite alternate;
+        &:nth-child(2) { animation-delay: -0.3s; }
+        &:nth-child(3) { animation-delay: -0.55s; }
+      }
+    }
+  }
+
+  @keyframes result-intro-eq {
+    from { height: 3px; }
+    to { height: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .result-intro__eq i { animation: none; height: 10px; }
+  }
+
   // Personality type pill — bottom-left, clear of the right-hand viewer/share buttons.
   .result-personality {
     position: absolute;
