@@ -39,7 +39,7 @@
 
 // ─── Stepper card ────────────────────────────────────────────────────────────
 .mff-stepper {
-  background: #fff;
+  background: var(--app-surface);
   border-radius: 20px;
   box-shadow: 0 8px 40px var(--suhana-shadow);
   border: 1px solid var(--suhana-rose-gold-lighter);
@@ -47,7 +47,7 @@
 
   ::ng-deep .mat-stepper-horizontal-line { border-top-color: var(--suhana-rose-gold-lighter); }
   ::ng-deep .mat-step-icon-selected,
-  ::ng-deep .mat-step-icon-state-done { background: var(--suhana-maroon) !important; }
+  ::ng-deep .mat-step-icon-state-done { background: var(--app-brand-fill) !important; }
   ::ng-deep .mat-horizontal-stepper-header { padding: 0 18px !important; }
   
 }
@@ -176,7 +176,7 @@
   font-size: 0.8rem;
   color: var(--suhana-text-secondary);
   position: relative;
-  background: #fff;
+  background: var(--app-surface);
 
   input[type='radio'] { position: absolute; opacity: 0; pointer-events: none; }
 

@@ -7,13 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { AiSearchService } from '../../../../services/ai-search.service';
+import { AI_SEARCH_EXAMPLES } from './ai-search-examples';
 
-const EXAMPLES = [
-  'Find me a caring doctor in Texas',
-  'Show Hindu brides working in IT',
-  "Tamil groom with Master's degree",
-  'Family-oriented software engineer in California',
-];
 
 @Component({
   selector: 'app-ai-search-box',
@@ -32,7 +27,7 @@ export class AiSearchBoxComponent {
   readonly search = output<string>();
   readonly cleared = output<void>();
 
-  protected readonly examples = EXAMPLES;
+  protected readonly examples = AI_SEARCH_EXAMPLES;
 
   protected onInput(value: string): void {
     this.ai.setQuery(value);

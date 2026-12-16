@@ -66,7 +66,7 @@
 // ─── 1. HERO ─────────────────────────────────────────────────────────────────
 .au-hero {
   position: relative;
-  background: linear-gradient(160deg, #3a0810 0%, #6b0018 35%, var(--suhana-maroon) 65%, var(--suhana-rose-gold) 100%);
+  background: linear-gradient(160deg, #3a0810 0%, #6b0018 35%, var(--app-brand-fill) 65%, var(--suhana-rose-gold) 100%);
   padding: 120px 0 0;
   overflow: hidden;
   text-align: center;
@@ -301,7 +301,7 @@
   }
 
   &__stat {
-    background: #fff;
+    background: var(--app-surface);
     border-radius: 14px;
     padding: 18px 16px;
     display: flex;
@@ -346,7 +346,7 @@
 }
 
 .au-overview-card {
-  background: #fff;
+  background: var(--app-surface);
   border-radius: var(--au-card-r);
   padding: 32px 28px;
   box-shadow: 0 4px 20px var(--suhana-shadow);
@@ -418,7 +418,7 @@
 
   &__card {
     position: relative;
-    background: #fff;
+    background: var(--app-surface);
     border-radius: 24px;
     padding: 56px 64px;
     box-shadow: 0 8px 40px var(--suhana-shadow);
@@ -513,7 +513,7 @@
 
 // ─── 5. MISSION ──────────────────────────────────────────────────────────────
 .au-mission {
-  background: linear-gradient(150deg, #3a0810 0%, var(--suhana-maroon) 60%, #9a1030 100%);
+  background: linear-gradient(150deg, #3a0810 0%, var(--app-brand-fill) 60%, #9a1030 100%);
   padding: var(--au-section-py) 24px;
   text-align: center;
 
@@ -743,7 +743,7 @@
   &.value--trust {
     background: linear-gradient(135deg, #fff9f9 0%, #ffe0e0 100%);
     border: 1px solid #ffc8c8;
-    .au-value-card__icon-wrap { background: var(--suhana-maroon); }
+    .au-value-card__icon-wrap { background: var(--app-brand-fill); }
     h3 { color: var(--suhana-maroon); }
     p  { color: var(--suhana-text-primary); }
   }
@@ -794,7 +794,7 @@
 
 // ─── 9. STATISTICS ───────────────────────────────────────────────────────────
 .au-stats {
-  background: linear-gradient(150deg, var(--suhana-maroon) 0%, #5c0018 100%);
+  background: linear-gradient(150deg, var(--app-brand-fill) 0%, var(--app-brand-fill-strong) 100%);
   padding: var(--au-section-py) 24px;
   text-align: center;
 
@@ -855,7 +855,7 @@
   padding: var(--au-section-py) 24px;
 
   &__card {
-    background: #fff;
+    background: var(--app-surface);
     border-radius: 24px;
     padding: 52px 56px;
     box-shadow: 0 8px 40px var(--suhana-shadow);
@@ -989,7 +989,7 @@
 // ─── 12. CTA ─────────────────────────────────────────────────────────────────
 .au-cta {
   position: relative;
-  background: linear-gradient(160deg, #3a0810 0%, var(--suhana-maroon) 50%, #b76e79 100%);
+  background: linear-gradient(160deg, #3a0810 0%, var(--app-brand-fill) 50%, #b76e79 100%);
   padding: 100px 24px;
   overflow: hidden;
   text-align: center;

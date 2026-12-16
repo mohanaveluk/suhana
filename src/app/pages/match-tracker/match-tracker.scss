@@ -165,7 +165,7 @@ mat-card-actions {
 .empty-state {
   text-align: center;
   padding: 80px 24px;
-  background: white;
+  background: var(--app-surface);
   border-radius: 16px;
   box-shadow: 0 4px 24px var(--suhana-shadow);
 

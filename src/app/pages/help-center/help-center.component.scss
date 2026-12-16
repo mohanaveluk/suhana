@@ -8,7 +8,7 @@
 
 // ── Hero ──────────────────────────────────────────────────────────────────────
 .hc-hero {
-  background: linear-gradient(160deg, #3a0810 0%, #6b0018 35%, var(--suhana-maroon) 65%, var(--suhana-rose-gold) 100%);
+  background: linear-gradient(160deg, #3a0810 0%, #6b0018 35%, var(--app-brand-fill) 65%, var(--suhana-rose-gold) 100%);
   color: #fff;
   padding: 3.5rem 1.25rem 4.5rem;
 }
@@ -123,5 +123,5 @@
   font-size: 0.85rem !important;
 }
 
-.hc-cta-btn--safety  { background: var(--suhana-maroon-dark) !important; color: #fff !important; }
+.hc-cta-btn--safety  { background: var(--app-brand-fill-strong) !important; color: #fff !important; }
 .hc-cta-btn--support { background: var(--suhana-gradient) !important; color: #fff !important; }

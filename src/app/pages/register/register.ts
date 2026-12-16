@@ -1,6 +1,7 @@
-import { Component, ChangeDetectionStrategy, inject, signal, ViewChild, OnInit, computed, DestroyRef } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, signal, ViewChild, OnInit, computed, DestroyRef, ElementRef, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { MatStepper } from '@angular/material/stepper';
 import { MaterialModule } from '../../shared/modules/material.module';
@@ -55,6 +56,9 @@ export class RegisterComponent implements OnInit {
   private readonly auth          = inject(AuthService);
   private readonly profileService = inject(ProfileService);
   private readonly router        = inject(Router);
+  private readonly route         = inject(ActivatedRoute);
+  private readonly isBrowser     = isPlatformBrowser(inject(PLATFORM_ID));
+  @ViewChild('emailInput') private readonly emailInput?: ElementRef<HTMLInputElement>;
   private readonly destroyRef    = inject(DestroyRef);
   private readonly analytics     = inject(AnalyticsService);
 
@@ -269,6 +273,14 @@ export class RegisterComponent implements OnInit {
     if (joinEmail) {
       this.accountForm.patchValue({ email: joinEmail });
       this.joinIntro.set(true);
+    }
+
+    // `/register?as=bride|groom` (home page "Register as …" buttons): preselect the
+    // gender and put the cursor in Email Address, the next field to fill.
+    const as = this.route.snapshot.queryParamMap.get('as');
+    if (as === 'bride' || as === 'groom') {
+      this.accountForm.controls.gender.setValue(as);
+      if (this.isBrowser && !joinEmail) setTimeout(() => this.emailInput?.nativeElement.focus());
     }
 
     await Promise.all([this.loadLookupValues(), this.loadCountries()]);

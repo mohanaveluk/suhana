@@ -42,7 +42,7 @@
 .intent-chip {
   --mdc-chip-container-height: 30px;
 
-  background: #fff !important;
+  background: var(--app-surface) !important;
   border: 1px solid var(--suhana-rose-gold-light, #d4a0a7) !important;
   color: var(--suhana-maroon) !important;
   font-size: 0.8rem !important;

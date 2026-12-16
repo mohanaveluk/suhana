@@ -482,7 +482,7 @@
 
 // ── Quick stats strip ──────────────────────────────────────────────────────
 .hm-stats-strip {
-  background: #fff;
+  background: var(--app-surface);
   border-bottom: 1px solid var(--suhana-rose-gold-lighter);
   box-shadow: 0 2px 12px var(--suhana-shadow);
 }
@@ -558,7 +558,7 @@
 
   ::ng-deep {
     .mat-mdc-tab-header {
-      background: #fff;
+      background: var(--app-surface);
       border-radius: 16px 16px 0 0;
       box-shadow: 0 2px 12px var(--suhana-shadow);
       border: 1px solid var(--suhana-rose-gold-lighter);
@@ -855,7 +855,7 @@
 
 .hm-rec-body {
   padding: 20px 24px;
-  background: #fff;
+  background: var(--app-surface);
 
   p {
     font-size: 0.9rem;
@@ -1375,7 +1375,7 @@
     }
 
     .mat-mdc-tab-body-wrapper {
-      background: #fff;
+      background: var(--app-surface);
     }
 
     .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {

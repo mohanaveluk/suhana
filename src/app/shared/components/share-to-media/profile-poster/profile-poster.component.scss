@@ -1,6 +1,6 @@
 // Fixed-size poster (768×1376 CSS px). Everything is in absolute px on purpose: the
 // component is rasterised by html2canvas and must look identical at any screen size.
-$maroon: #5c0018;
+$maroon: var(--suhana-maroon-dark);
 $maroon-mid: #7a0e2a;
 $gold: #c9a24a;
 $gold-light: #f1dc9a;
@@ -105,7 +105,7 @@ svg { display: block; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  background: var(--app-surface);
   border: 3px solid $gold;
   border-radius: 14px;
   box-shadow: 0 0 0 5px #fff, 0 0 0 7px $gold, 0 8px 18px rgba(92, 0, 24, 0.18);
@@ -184,7 +184,7 @@ svg { display: block; }
 .pp-card {
   box-sizing: border-box;
   padding: 11px 18px 11px;
-  background: rgba(255, 255, 255, 0.88);
+  background: color-mix(in srgb, var(--app-surface) 88%, transparent);
   border: 2px solid $gold;
   border-radius: 14px;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 0 4px rgba(201, 162, 74, 0.5);
@@ -249,7 +249,7 @@ svg { display: block; }
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: $maroon;
+  background: var(--app-brand-fill);
   box-shadow: 0 0 0 3px #fff, 0 0 0 4px $gold;
   svg { width: 28px; height: 28px; fill: $gold-light; }
 }

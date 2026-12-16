@@ -203,7 +203,7 @@ export class MyInterestsPage {
   `,
   styles: [`
     .mi-dialog-text { margin: 0; line-height: 1.6; color: var(--suhana-text-secondary, #6b5557); }
-    .mi-dialog-confirm { --mat-button-filled-container-color: var(--suhana-maroon, #800020); --mat-button-filled-label-text-color: #fff; border-radius: 999px; }
+    .mi-dialog-confirm { --mat-button-filled-container-color: var(--app-brand-fill); --mat-button-filled-label-text-color: #fff; border-radius: 999px; }
     .mi-dialog-confirm--danger { --mat-button-filled-container-color: #b3261e; }
   `],
 })
@@ -233,7 +233,7 @@ export class ConfirmActionDialogComponent {
   styles: [`
     .mi-dialog-text { margin: 0 0 12px; line-height: 1.6; color: var(--suhana-text-secondary, #6b5557); }
     .mi-reason { width: 100%; }
-    .mi-dialog-confirm { --mat-button-filled-container-color: var(--suhana-maroon, #800020); --mat-button-filled-label-text-color: #fff; border-radius: 999px; }
+    .mi-dialog-confirm { --mat-button-filled-container-color: var(--app-brand-fill); --mat-button-filled-label-text-color: #fff; border-radius: 999px; }
   `],
 })
 export class ReportProfileDialogComponent {

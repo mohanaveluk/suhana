@@ -29,7 +29,7 @@ h1 {
 }
 
 .lp-btn-primary {
-  --mat-button-filled-container-color: var(--suhana-maroon, #800020);
+  --mat-button-filled-container-color: var(--app-brand-fill);
   --mat-button-filled-label-text-color: #fff;
   border-radius: 999px; height: 48px; padding: 0 28px; font-weight: 600;
 }
@@ -49,7 +49,7 @@ h1 {
 .lp-bullets mat-icon { flex: none; font-size: 20px; width: 20px; height: 20px; margin-top: 3px; color: var(--suhana-gold, #c9a84c); }
 
 .lp-faq details {
-  border: 1px solid var(--suhana-rose-gold-lighter, #f0d4d8); border-radius: 12px; padding: 0 16px; margin-bottom: 10px; background: #fff;
+  border: 1px solid var(--suhana-rose-gold-lighter, #f0d4d8); border-radius: 12px; padding: 0 16px; margin-bottom: 10px; background: var(--app-surface);
 }
 .lp-faq summary { cursor: pointer; list-style: none; padding: 14px 0; display: flex; justify-content: space-between; gap: 12px; }
 .lp-faq summary::-webkit-details-marker { display: none; }

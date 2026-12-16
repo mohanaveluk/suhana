@@ -10,6 +10,7 @@ import { CallingService } from './services/calling.service';
 import { SeoService } from './core/seo/seo.service';
 import { AnalyticsService } from './core/analytics/analytics.service';
 import { ConsentBannerComponent } from './core/analytics/consent-banner.component';
+import { UserPreferencesService } from './features/preferences/services/user-preferences.service';
 
 @Component({
   selector: 'app-root',
@@ -24,6 +25,8 @@ export class App {
   // internal effect() starts watching auth state immediately.
   private readonly _heartbeat = inject(HeartbeatService);
   private readonly _calling = inject(CallingService);
+  // Applies the signed-in user's navigation theme + Light/Dark/System before first render.
+  private readonly _preferences = inject(UserPreferencesService);
 
   constructor() {
     // Per-route <title>, description, robots, canonical, Open Graph and JSON-LD.

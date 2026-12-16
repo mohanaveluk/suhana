@@ -31,7 +31,7 @@
 .pl__lead { max-width: 620px; font-size: 17px; line-height: 1.6; opacity: .95; margin: 0 0 24px; }
 .pl__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .pl__cta {
-  background: var(--suhana-gold-gradient) !important; color: #3d2c2e !important; font-weight: 600;
+  background: var(--suhana-gold-gradient) !important; color: var(--dk-text, #3d2c2e) !important; font-weight: 600;
   height: 48px; padding: 0 22px !important; border-radius: 999px !important;
   box-shadow: 0 8px 22px rgba(0, 0, 0, .25);
   transition: transform .2s ease;
@@ -52,7 +52,7 @@
 
 .pl__aud { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .pl__aud-card {
-  background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid var(--suhana-rose-gold-lighter);
+  background: var(--app-surface); border-radius: 20px; overflow: hidden; border: 1px solid var(--suhana-rose-gold-lighter);
   box-shadow: 0 4px 16px var(--suhana-shadow);
   animation: pl-up .6s ease both; animation-delay: var(--d, 0ms);
   transition: transform .3s ease, box-shadow .3s ease;
@@ -76,7 +76,7 @@
   counter-reset: none;
 }
 .pl__step {
-  position: relative; background: #fff; border-radius: 18px; padding: 24px 18px 18px;
+  position: relative; background: var(--app-surface); border-radius: 18px; padding: 24px 18px 18px;
   border: 1px solid var(--suhana-rose-gold-lighter);
   animation: pl-up .6s ease both; animation-delay: var(--d, 0ms);
   h3 { margin: 10px 0 6px; color: var(--suhana-text-primary); font-size: 17px; }
@@ -84,7 +84,7 @@
 }
 .pl__step-num {
   position: absolute; top: -14px; right: 16px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-  background: var(--suhana-gold-gradient); color: #3d2c2e; font-weight: 700; font-size: 14px;
+  background: var(--suhana-gold-gradient); color: var(--dk-text, #3d2c2e); font-weight: 700; font-size: 14px;
 }
 .pl__step-icon { color: var(--suhana-maroon); font-size: 30px; width: 30px; height: 30px; }
 
@@ -107,7 +107,7 @@
 .pl__claim {
   margin: 56px auto; padding: 28px; border-radius: 22px;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
-  background: #fff; border: 1px dashed var(--suhana-rose-gold);
+  background: var(--app-surface); border: 1px dashed var(--suhana-rose-gold);
   h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: var(--suhana-maroon); }
   p { margin: 0; color: var(--suhana-text-secondary); max-width: 720px; line-height: 1.6; }
 }

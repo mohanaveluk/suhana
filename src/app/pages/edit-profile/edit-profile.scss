@@ -251,7 +251,7 @@
 .ep-sidebar {
   position: sticky;
   top: 80px;
-  background: white;
+  background: var(--app-surface);
   border-radius: 16px;
   padding: 24px 20px;
   box-shadow: 0 4px 20px var(--suhana-shadow);
@@ -328,7 +328,7 @@
     bottom: 4px;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--suhana-maroon);
+    background: var(--app-brand-fill);
     color: white;
     border-radius: 20px;
     padding: 3px 10px;
@@ -569,7 +569,7 @@
     width: 48px;
     height: 48px;
     border-radius: 10px;
-    background: var(--suhana-maroon, #6b1a1a);
+    background: var(--app-brand-fill);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -609,7 +609,7 @@
     font-weight: 700;
     padding: 2px 7px;
     border-radius: 20px;
-    background: var(--suhana-maroon, #6b1a1a);
+    background: var(--app-brand-fill);
     color: #fff;
     letter-spacing: 0.4px;
     flex-shrink: 0;
@@ -638,7 +638,7 @@
     gap: 4px;
     padding: 7px 14px;
     border-radius: 8px;
-    background: var(--suhana-maroon, #6b1a1a);
+    background: var(--app-brand-fill);
     color: #fff;
     font-size: 0.82rem;
     font-weight: 600;
@@ -774,8 +774,8 @@
   width: 100%;
   box-sizing: border-box;
 
-  &--free     { background: #f0f0f0;                                    color: #616161; border: 1.5px solid #d0d0d0; }
-  &--silver   { background: linear-gradient(90deg, #e8e8e8, #c8c8c8);  color: #333;    border: 1.5px solid #b0b0b0; }
+  &--free     { background: var(--dk-surface-2, #f0f0f0);                                    color: var(--dk-text-2, #616161); border: 1.5px solid #d0d0d0; }
+  &--silver   { background: linear-gradient(90deg, #e8e8e8, #c8c8c8);  color: var(--dk-text, #333);    border: 1.5px solid #b0b0b0; }
   &--gold     { background: linear-gradient(90deg, #fff9e6, #f9a825);  color: #6d3200; border: 1.5px solid #f9a825; }
   &--platinum { background: linear-gradient(90deg, #1a1a2e, #0f3460);  color: #90caf9; border: 1.5px solid rgba(100, 160, 255, 0.35); }
 }

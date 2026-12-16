@@ -1,5 +1,9 @@
+// Colours come from the personalised theme tokens (styles.scss → --app-header-*,
+// --app-navigation-*): the toolbar is the theme's header, the link capsule its navigation.
 .header-toolbar {
-  background: white;
+  background: var(--app-header-bg);
+  color: var(--app-header-text);
+  border-bottom: 1px solid var(--app-header-border);
   box-shadow: 0 2px 12px var(--suhana-shadow);
   position: sticky;
   top: 0;
@@ -30,12 +34,27 @@
   color: var(--suhana-maroon);
   flex-shrink: 0;
 
+  // Rounded-rectangle tile (about the size of the previous round logo) in the theme's
+  // navigation colour; the transparent gold logo sits inside it.
+  .logo-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.25rem;
+    height: 3.25rem;
+    padding: 0.01rem 0.01rem;
+    box-sizing: border-box;
+    border-radius: 14px;
+    background: var(--app-navigation-bg);
+    box-shadow: 0 2px 8px var(--suhana-shadow), inset 0 0 0 1px color-mix(in srgb, var(--app-primary-accent) 30%, transparent);
+    transition: background-color 0.2s ease;
+  }
+
   .logo-icon {
-    color: var(--suhana-rose-gold);
-    font-size: 28px;
-    //height: 28px;
-    //width: 60px;
-    width: 3.5rem;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .logo-content {
@@ -54,7 +73,7 @@
     font-size: 1.5rem;
     font-weight: 600;
     letter-spacing: 1px;
-    background: var(--suhana-maroon);
+    background: var(--app-brand-fill);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -79,9 +98,10 @@
   }  
 
   @media (max-width: 640px){
-    .logo-icon {
-      //width: 48px !important;
-      width: 3rem;
+    .logo-tile {
+      width: 3.5rem;
+      height: 2.75rem;
+      border-radius: 12px;
     }
     .logo-text{
       font-size: 1.1rem !important;
@@ -100,23 +120,39 @@
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 28px;
+  background: var(--app-navigation-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--app-primary-accent) 35%, transparent);
 
   a {
-    color: var(--suhana-text-secondary);
+    // Material's own hover/focus state layers would tint over the theme colours.
+    --mat-button-text-label-text-color: var(--app-navigation-text);
+    --mat-button-text-state-layer-color: transparent;
+    --mat-text-button-hover-state-layer-opacity: 0;
+    --mat-text-button-focus-state-layer-opacity: 0;
+    color: var(--app-navigation-text);
     font-weight: 450;
     letter-spacing: 0.3px;
     border-radius: 24px;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 
     &:hover {
-      color: var(--suhana-maroon);
-      background: var(--suhana-blush);
+      color: var(--app-navigation-hover-text);
+      background: var(--app-navigation-hover-bg);
     }
 
+    &:focus-visible {
+      outline: 2px solid var(--app-primary-accent);
+      outline-offset: 1px;
+    }
+
+    // Active item: accent pill + bolder label (not colour alone); routerLinkActive also sets aria-current.
     &.active-link {
-      color: var(--suhana-maroon);
-      background: var(--suhana-rose-gold-lighter);
+      color: var(--app-navigation-active-text);
+      background: var(--app-navigation-active-bg);
+      font-weight: 600;
     }
 
     mat-icon {
@@ -138,7 +174,7 @@
   gap: 24px;
 
   .login-btn {
-    color: var(--suhana-maroon);
+    color: var(--app-header-text);
     font-weight: 500;
   }
 
@@ -209,7 +245,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: white;
+  background: var(--app-navigation-bg);
   z-index: 999;
   flex-direction: column;
   padding: 16px;
@@ -221,7 +257,7 @@
     align-items: center;
     gap: 12px;
     padding: 14px 16px;
-    color: var(--suhana-text-primary);
+    color: var(--app-navigation-text);
     text-decoration: none;
     border-radius: 12px;
     font-size: 1rem;
@@ -229,19 +265,27 @@
     cursor: pointer;
 
     mat-icon {
-      color: var(--suhana-rose-gold);
+      color: var(--app-primary-accent);
     }
 
-    &:hover {
-      background: var(--suhana-blush);
+    &:hover, &:focus-visible {
+      background: var(--app-navigation-hover-bg);
+      color: var(--app-navigation-hover-text);
+    }
+
+    &.active-link {
+      background: var(--app-navigation-active-bg);
+      color: var(--app-navigation-active-text);
+      font-weight: 600;
+      mat-icon { color: var(--app-navigation-active-text); }
     }
   }
 
   .mobile-login {
     margin-top: 16px;
     justify-content: center;
-    border: 1px solid var(--suhana-rose-gold);
-    color: var(--suhana-maroon);
+    border: 1px solid var(--app-primary-accent);
+    color: var(--app-navigation-text);
     font-weight: 500;
   }
 
@@ -255,7 +299,7 @@
 
   .mobile-logout {
     margin-top: auto;
-    color: var(--suhana-text-secondary);
+    color: var(--app-navigation-text);
   }
 
   @media (max-width: 960px) {
@@ -269,10 +313,10 @@
 }
 
 .profile-rnd{
-  color: var(--suhana-text-secondary);
-  transition: color 0.2s;
+  color: var(--app-header-text);
+  transition: opacity 0.2s;
 
-  &:hover { color: var(--suhana-maroon); }
+  &:hover { opacity: 0.8; }
 
   .profile-avatar {
     width: 40px;
@@ -285,18 +329,19 @@
 }
 // ─── Notification Bell ───────────────────────────────────────────────────────
 .notif-bell {
-  color: var(--suhana-text-secondary);
-  transition: color 0.2s;
+  color: var(--app-header-text);
+  transition: opacity 0.2s;
 
-  &:hover { color: var(--suhana-maroon); }
+  &:hover { opacity: 0.8; }
 }
 
 // Help Center icon (left of the notification bell) — same look as the bell.
 .help-btn {
-  color: var(--suhana-text-secondary);
-  transition: color 0.2s;
+  color: var(--app-header-text);
+  transition: opacity 0.2s;
 
-  &:hover, &.help-btn--active { color: var(--suhana-maroon); }
+  &:hover { opacity: 0.8; }
+  &.help-btn--active { box-shadow: inset 0 -3px 0 var(--app-primary-accent); border-radius: 50%; }
 }
 
 // ─── Notification Panel (mat-menu override) ──────────────────────────────────

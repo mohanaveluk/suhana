@@ -18,7 +18,7 @@ $footer-h: 68px;
   align-items: center;
   justify-content: space-between;
   padding: 0 0.75rem 0 1.5rem;
-  background: white;
+  background: var(--app-surface);
   border-bottom: 1px solid var(--suhana-rose-gold-lighter);
   position: relative;
   gap: 0.5rem;
@@ -107,7 +107,7 @@ $footer-h: 68px;
 
 // ─── URL Card ──────────────────────────────────────────────────────────────────
 .sp-url-card {
-  background: white;
+  background: var(--app-surface);
   border: 1.5px solid var(--suhana-rose-gold-lighter);
   border-radius: 1rem;
   padding: 1rem 1.125rem;
@@ -329,7 +329,7 @@ $footer-h: 68px;
 
 // ─── Preview card ──────────────────────────────────────────────────────────────
 .sp-preview-card {
-  background: white;
+  background: var(--app-surface);
   border: 1px solid var(--suhana-rose-gold-lighter);
   border-radius: 0.75rem;
   overflow: hidden;
@@ -500,7 +500,7 @@ $footer-h: 68px;
   list-style: none;
   margin: 0;
   padding: 0;
-  background: white;
+  background: var(--app-surface);
   border: 1px solid var(--suhana-rose-gold-lighter);
   border-radius: 0.75rem;
   overflow: hidden;
@@ -567,7 +567,7 @@ $footer-h: 68px;
   justify-content: flex-end;
   gap: 10px;
   padding: 0 1.25rem;
-  background: white;
+  background: var(--app-surface);
   border-top: 1px solid var(--suhana-rose-gold-lighter);
 }
 

@@ -17,7 +17,7 @@ $sidebar-w: 310px;
   align-items: center;
   gap: 12px;
   padding: 10px 20px;
-  background: white;
+  background: var(--app-surface);
   border-bottom: 1px solid var(--suhana-rose-gold-lighter);
   position: sticky;
   top: 0;         // sticks right under the global header in its scroll context
@@ -72,7 +72,7 @@ $sidebar-w: 310px;
 .filters-sidebar {
   width: $sidebar-w;
   flex-shrink: 0;
-  background: white;
+  background: var(--app-surface);
   border-right: 1px solid var(--suhana-rose-gold-lighter);
   padding: 20px 16px 32px;
 
@@ -301,7 +301,7 @@ $sidebar-w: 310px;
   padding: 40px 24px;
   margin-top: 24px;
   border-radius: 16px;
-  background: #fff;
+  background: var(--app-surface);
   border: 1px solid var(--suhana-rose-gold-lighter);
   box-shadow: 0 4px 20px var(--suhana-shadow);
 
@@ -548,7 +548,7 @@ $sidebar-w: 310px;
       padding: 0 9px;
       border-radius: 18px;
       border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(255, 255, 255, 0.92);
+      background: color-mix(in srgb, var(--app-surface) 92%, transparent);
       color: var(--suhana-maroon);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
       cursor: pointer;
@@ -556,11 +556,11 @@ $sidebar-w: 310px;
 
       mat-icon { font-size: 19px; width: 19px; height: 19px; line-height: 19px; }
 
-      &:hover { background: #fff; transform: scale(1.06); }
+      &:hover { background: var(--app-surface); transform: scale(1.06); }
       &:focus-visible { outline: 2px solid var(--suhana-gold); outline-offset: 2px; }
 
       &.is-playing {
-        background: var(--suhana-maroon);
+        background: var(--app-brand-fill);
         border-color: var(--suhana-maroon);
         color: #fff;
       }
@@ -606,7 +606,7 @@ $sidebar-w: 310px;
     position: absolute;
     top: 10px;
     left: 10px;
-    background: rgba(255, 255, 255, 0.92);
+    background: color-mix(in srgb, var(--app-surface) 92%, transparent);
     padding: 3px 10px;
     border-radius: 20px;
     font-size: 0.73rem;

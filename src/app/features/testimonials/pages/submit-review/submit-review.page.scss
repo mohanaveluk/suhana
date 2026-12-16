@@ -8,7 +8,7 @@ $ivory  : var(--suhana-ivory-warm, #fdf8f4);
   min-height: 100vh;
 
   &__hero {
-    background: linear-gradient(135deg, #3d0010 0%, #800020 60%, #b76e79 100%);
+    background: linear-gradient(135deg, #3d0010 0%, var(--app-brand-fill) 60%, #b76e79 100%);
     padding: 56px 24px 48px;
     text-align: center;
   }
@@ -22,7 +22,7 @@ $ivory  : var(--suhana-ivory-warm, #fdf8f4);
 
   &__card {
     max-width: 700px; margin: -24px auto 60px;
-    background: white; border-radius: 20px; padding: 32px;
+    background: var(--app-surface); border-radius: 20px; padding: 32px;
     box-shadow: 0 6px 32px rgba(183,110,121,.14);
     border: 1px solid $lighter;
     position: relative; z-index: 1;
@@ -71,7 +71,7 @@ $ivory  : var(--suhana-ivory-warm, #fdf8f4);
 
   &__success-icon {
     width: 72px; height: 72px; border-radius: 50%;
-    background: linear-gradient(135deg, #b76e79, #800020);
+    background: linear-gradient(135deg, #b76e79, var(--app-brand-fill));
     display: flex; align-items: center; justify-content: center;
     font-size: 2rem; color: white; font-weight: 800;
     animation: popIn 0.4s cubic-bezier(.34,1.56,.64,1) both;

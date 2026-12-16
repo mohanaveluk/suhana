@@ -19,7 +19,7 @@ $side-w-collapsed: 72px;
   text-align: center;
   min-height: calc(100vh - #{$site-header-h});
   padding: 1px 24px;
-  background: #f7f5f6;
+  background: var(--dk-surface-2, #f7f5f6);
 
   &__icon {
     font-size: 52px;
@@ -42,11 +42,11 @@ $side-w-collapsed: 72px;
   height: $bar-h;
   min-height: $bar-h;
   padding: 0 12px;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  background: var(--app-header-bg);
+  border-bottom: 1px solid var(--dk-border, #e5e7eb);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 
-  &__burger { color: #4b5563; flex-shrink: 0; }
+  &__burger { color: var(--dk-text-2, #4b5563); flex-shrink: 0; }
 
   &__brand {
     display: flex;
@@ -83,7 +83,7 @@ $side-w-collapsed: 72px;
 
   &__spacer { flex: 1 1 auto; }
 
-  &__icon-btn { color: #6b7280; flex-shrink: 0; }
+  &__icon-btn { color: var(--dk-text-2, #6b7280); flex-shrink: 0; }
 
   &__profile {
     display: flex !important;
@@ -94,7 +94,7 @@ $side-w-collapsed: 72px;
     border-radius: 24px !important;
     min-width: 0;
 
-    &:hover { background: #f9fafb; }
+    &:hover { background: var(--dk-surface-2, #f9fafb); }
   }
 
   &__avatar {
@@ -124,7 +124,7 @@ $side-w-collapsed: 72px;
   &__identity-name {
     font-size: 0.82rem;
     font-weight: 600;
-    color: #111827;
+    color: var(--dk-text, #111827);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -133,14 +133,14 @@ $side-w-collapsed: 72px;
 
   &__identity-mail {
     font-size: 0.7rem;
-    color: #6b7280;
+    color: var(--dk-text-2, #6b7280);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     max-width: 100%;
   }
 
-  &__caret { color: #9ca3af; flex-shrink: 0; }
+  &__caret { color: var(--dk-text-2, #9ca3af); flex-shrink: 0; }
 
   // Identity collapses to just the avatar on small screens.
   @media (max-width: 720px) {
@@ -153,14 +153,14 @@ $side-w-collapsed: 72px;
 // ─── Shell ─────────────────────────────────────────────────────────────────────
 .adm-shell {
   min-height: calc(100vh - #{$site-header-h} - #{$bar-h});
-  background: #f7f5f6;
+  background: var(--dk-surface-2, #f7f5f6);
 }
 
 .adm-side {
   width: $side-w;
   border-right: none !important;
-  background: #1f2937 !important;
-  color: #fff;
+  background: var(--app-navigation-bg) !important;
+  color: var(--app-navigation-text);
   transition: width 0.25s ease;
   display: flex;
   flex-direction: column;
@@ -186,23 +186,25 @@ $side-w-collapsed: 72px;
     gap: 12px;
     padding: 12px 16px;
     border-radius: 12px;
-    color: #d1d5db;
+    color: color-mix(in srgb, var(--app-navigation-text) 86%, transparent);
     text-decoration: none;
     white-space: nowrap;
     transition: background 0.18s ease, color 0.18s ease;
 
-    &:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
+    &:hover, &:focus-visible {
+      background: var(--app-navigation-hover-bg);
+      color: var(--app-navigation-hover-text);
       text-decoration: none;
     }
 
-    &--active {
-      background: var(--suhana-gradient, linear-gradient(135deg, #b76e79 0%, #800020 100%));
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(128, 0, 32, 0.35);
+    &:focus-visible { outline: 2px solid var(--app-primary-accent); outline-offset: 1px; }
 
-      .adm-nav__desc { color: rgba(255, 255, 255, 0.78); }
+    &--active {
+      background: var(--app-navigation-active-bg);
+      color: var(--app-navigation-active-text);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+
+      .adm-nav__desc { color: color-mix(in srgb, var(--app-navigation-active-text) 80%, transparent); }
     }
   }
 
@@ -229,7 +231,7 @@ $side-w-collapsed: 72px;
 
   &__desc {
     font-size: 0.7rem;
-    color: #9ca3af;
+    color: color-mix(in srgb, var(--app-navigation-text) 65%, transparent);
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -264,7 +266,7 @@ $side-w-collapsed: 72px;
 
 // ─── Content ───────────────────────────────────────────────────────────────────
 .adm-content {
-  background: #f7f5f6;
+  background: var(--dk-surface-2, #f7f5f6);
   overflow-x: hidden;
 }
 
@@ -281,6 +283,6 @@ $side-w-collapsed: 72px;
     flex-direction: column;
     padding: 12px 16px 10px;
   }
-  .adm-profile-menu__name { font-size: 0.86rem; font-weight: 700; color: #111827; }
-  .adm-profile-menu__mail { font-size: 0.74rem; color: #6b7280; }
+  .adm-profile-menu__name { font-size: 0.86rem; font-weight: 700; color: var(--dk-text, #111827); }
+  .adm-profile-menu__mail { font-size: 0.74rem; color: var(--dk-text-2, #6b7280); }
 }

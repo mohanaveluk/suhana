@@ -1,8 +1,11 @@
+// All colours follow the selected navigation theme (styles.scss tokens): the footer is the
+// theme's navigation colour deepening downwards, with the navigation text colour on top.
 .suhana-footer {
-  //background: linear-gradient(180deg, #3d2c2e 0%, #2a1a1c 100%);
-  //background: linear-gradient(178deg, #3d2c2e 0%, #1a212a 100%);
-  background: linear-gradient(178deg, #6d1943, #1c1219);
-  color: #e8d5d8;
+  --footer-text: var(--app-navigation-text);
+  --footer-text-soft: color-mix(in srgb, var(--app-navigation-text) 82%, transparent);
+  --footer-accent: var(--app-primary-accent);
+  background: linear-gradient(178deg, var(--app-navigation-bg), var(--app-brand-fill-strong));
+  color: var(--footer-text-soft);
   padding: 64px 0 0;
   margin-top: 80px;
 }
@@ -43,7 +46,7 @@
     margin-bottom: 12px;
 
     mat-icon {
-      color: var(--suhana-rose-gold);
+      color: var(--footer-accent);
       font-size: 24px;
       height: 24px;
       width: 24px;
@@ -52,7 +55,7 @@
     span {
       font-size: 1.5rem;
       font-weight: 600;
-      color: white;
+      color: var(--footer-text);
       letter-spacing: 1px;
     }
 
@@ -71,7 +74,7 @@
     .brand-name {
       font-size: 1.5rem;
       font-weight: 600;
-      color: white;
+      color: var(--footer-text);
       letter-spacing: 1px;
     }
 
@@ -80,13 +83,13 @@
       font-size: 0.77rem;
       font-weight: 500;
       letter-spacing: .7px;
-      color: var(--suhana-blush);
+      color: var(--footer-accent);
       margin-left: 1px;
     }
   }
 
   .brand-tagline {
-    color: #dbbcc0; // #baa0a3;
+    color: var(--footer-text-soft);
     font-size: 0.95rem;
     line-height: 1.6;
     margin-bottom: 20px;
@@ -105,13 +108,13 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    color: #e8d5d8;
+    background: color-mix(in srgb, var(--app-navigation-text) 10%, transparent);
+    color: var(--footer-text);
     transition: all 0.3s ease;
 
-    &:hover {
-      background: var(--suhana-rose-gold);
-      color: white;
+    &:hover, &:focus-visible {
+      background: var(--app-navigation-active-bg);
+      color: var(--app-navigation-active-text);
       transform: translateY(-2px);
     }
 
@@ -125,7 +128,7 @@
 
 .footer-links {
   h4 {
-    color: white;
+    color: var(--footer-text);
     font-size: 1rem;
     font-weight: 500;
     margin-bottom: 16px;
@@ -139,21 +142,23 @@
   }
 
   a {
-    color: #dbbcc0; // #baa0a3;
+    color: var(--footer-text-soft);
     text-decoration: none;
     font-size: 0.9rem;
     transition: all 0.2s ease;
     padding: 2px 0;
 
-    &:hover {
-      color: var(--suhana-rose-gold-light);
+    &:hover, &:focus-visible {
+      color: var(--footer-text);
+      text-decoration: underline;
+      text-decoration-color: var(--footer-accent);
       padding-left: 4px;
     }
   }
 }
 
 mat-divider {
-  border-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: color-mix(in srgb, var(--app-navigation-text) 16%, transparent) !important;
 }
 
 .footer-bottom {
@@ -163,8 +168,7 @@ mat-divider {
   padding: 24px 0;
 
   p {
-    //color: #8a7073;
-    color: #ffdfe3;
+    color: var(--footer-text-soft);
     font-size: 0.85rem;
     margin: 0;
   }
@@ -176,7 +180,7 @@ mat-divider {
   }
 
   .heart-icon {
-    color: var(--suhana-rose-gold);
+    color: var(--footer-accent);
     font-size: 16px;
     width: 16px;
     height: 16px;

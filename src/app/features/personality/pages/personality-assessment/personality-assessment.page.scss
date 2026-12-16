@@ -16,7 +16,7 @@
 
 // ── Header ───────────────────────────────────────────────────────────────────
 .pa-header {
-  background: #fff;
+  background: var(--app-surface);
   border-radius: 24px;
   padding: 26px 28px;
   box-shadow: 0 8px 26px var(--suhana-shadow);
@@ -73,7 +73,7 @@
   padding: 12px;
   border: 2px solid transparent;
   border-radius: 18px;
-  background: #fff;
+  background: var(--app-surface);
   box-shadow: 0 4px 14px var(--suhana-shadow);
   cursor: pointer;
   text-align: left;
@@ -125,7 +125,7 @@
     align-items: flex-start;
     padding: 22px 24px;
     border-radius: 22px;
-    background: #fff;
+    background: var(--app-surface);
     border-left: 6px solid var(--accent);
     box-shadow: 0 6px 20px var(--suhana-shadow);
     scroll-margin-top: 100px;
@@ -175,7 +175,7 @@
   gap: 12px;
   padding: 12px 16px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.96);
+  background: color-mix(in srgb, var(--app-surface) 96%, transparent);
   box-shadow: 0 10px 30px rgba(92, 0, 24, 0.16);
   scroll-margin-bottom: 24px;
 

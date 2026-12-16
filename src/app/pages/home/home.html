@@ -29,6 +29,32 @@
       </div>
     }
   </div>
+
+  <!-- AI Match Search: stays put while the slides rotate; runs on /search?ai=… -->
+  <form class="banner-search" role="search" aria-label="AI match search" (submit)="submitBannerSearch($event)">
+    <div class="banner-search__box">
+      <mat-icon class="banner-search__icon" aria-hidden="true">auto_awesome</mat-icon>
+      <input class="banner-search__input"
+             type="text"
+             name="aiQuery"
+             maxlength="500"
+             autocomplete="off"
+             placeholder="AI Match Search — describe who you're looking for…"
+             aria-label="AI match search query"
+             [value]="bannerQuery()"
+             (input)="bannerQuery.set($any($event.target).value)" />
+      <button mat-raised-button type="submit" class="suhana-btn-primary banner-search__submit">
+        <mat-icon>search</mat-icon> Search
+      </button>
+    </div>
+    <div class="banner-search__try">
+      <span class="banner-search__try-label">Try:</span>
+      @for (ex of aiExamples; track ex) {
+        <button type="button" class="banner-search__example" (click)="searchFor(ex)">{{ ex }}</button>
+      }
+    </div>
+  </form>
+
   <div class="banner-dots" role="tablist" aria-label="Banner slides">
     @for (slide of bannerSlides; track slide.id; let i = $index) {
       <button
@@ -216,10 +242,10 @@
     <h2>Ready to Find Your Perfect Match?</h2>
     <p>Join over 2 million verified profiles and let Aurora's AI find your ideal life partner</p>
     <div class="cta-buttons">
-      <a mat-raised-button routerLink="/register" class="suhana-btn-primary cta-btn">
+      <a mat-raised-button routerLink="/register" [queryParams]="{ as: 'bride' }" class="suhana-btn-primary cta-btn">
         Register as Bride <mat-icon>arrow_forward</mat-icon>
       </a>
-      <a mat-raised-button routerLink="/register" class="suhana-btn-primary cta-btn groom-btn">
+      <a mat-raised-button routerLink="/register" [queryParams]="{ as: 'groom' }" class="suhana-btn-primary cta-btn groom-btn">
         Register as Groom <mat-icon>arrow_forward</mat-icon>
       </a>
     </div>

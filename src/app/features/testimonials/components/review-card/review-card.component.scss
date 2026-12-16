@@ -126,7 +126,7 @@ $grad    : var(--suhana-gradient, linear-gradient(135deg, #b76e79 0%, #800020 10
 }
 
 .rc-amz__title {
-  font-size: 0.95rem; font-weight: 700; color: #1a1a1a; margin: 0;
+  font-size: 0.95rem; font-weight: 700; color: var(--dk-text, #1a1a1a); margin: 0;
 }
 
 .rc-amz__date { font-size: 0.79rem; color: $text-s; margin: 0 0 10px; }
@@ -144,7 +144,7 @@ $grad    : var(--suhana-gradient, linear-gradient(135deg, #b76e79 0%, #800020 10
 
 .rc-amz__text {
   font-size: 0.9rem; 
-  color: #333; line-height: 1.75; margin: 0 0 14px;
+  color: var(--dk-text, #333); line-height: 1.75; margin: 0 0 14px;
 }
 
 .rc-amz__footer { display: flex; flex-direction: column; gap: 8px; }
@@ -197,7 +197,7 @@ $grad    : var(--suhana-gradient, linear-gradient(135deg, #b76e79 0%, #800020 10
   border-radius: 0 !important;
   height: auto !important;
   border-bottom: 1px solid rgba(183,110,121,.12);
-  background: white;
+  background: var(--app-surface);
   transition: background 0.15s;
 
   &:hover { transform: none !important; box-shadow: none !important; background: rgba(253,248,244,.9); }

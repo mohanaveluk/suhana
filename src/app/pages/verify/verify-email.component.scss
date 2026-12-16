@@ -27,7 +27,7 @@
 
     &.orb-1 {
       width: 280px; height: 280px;
-      background: linear-gradient(45deg, #800020, #c49aae);
+      background: linear-gradient(45deg, var(--app-brand-fill), #c49aae);
       top: -140px; right: -140px;
       animation-delay: 0s;
     }
@@ -39,7 +39,7 @@
     }
     &.orb-3 {
       width: 200px; height: 200px;
-      background: linear-gradient(45deg, #c49aae, #800020);
+      background: linear-gradient(45deg, #c49aae, var(--app-brand-fill));
       top: 40%; left: -100px;
       animation-delay: 4s;
     }
@@ -60,7 +60,7 @@
   z-index: 2;
   width: 100%;
   max-width: 480px;
-  background: rgba(255, 255, 255, 0.97);
+  background: color-mix(in srgb, var(--app-surface) 97%, transparent);
   backdrop-filter: blur(20px);
   border-radius: 24px;
   box-shadow:
@@ -101,7 +101,7 @@
   }
 
   &.verifying-icon {
-    background: linear-gradient(135deg, #800020, #c49aae);
+    background: linear-gradient(135deg, var(--app-brand-fill), #c49aae);
     box-shadow: 0 12px 32px rgba(128, 0, 32, 0.35);
 
     mat-icon { opacity: 0.9; }
@@ -141,7 +141,7 @@
   }
 
   &.resent-icon {
-    background: linear-gradient(135deg, #800020, #c49aae);
+    background: linear-gradient(135deg, var(--app-brand-fill), #c49aae);
     box-shadow: 0 12px 32px rgba(128, 0, 32, 0.35);
 
     .resent-burst {
@@ -177,7 +177,7 @@
   font-size: 1.85rem;
   font-weight: 700;
   animation: fadeInUp 0.5s 0.3s ease-out both;
-  background: linear-gradient(135deg, #800020, #c49aae);
+  background: linear-gradient(135deg, var(--app-brand-fill), #c49aae);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -311,7 +311,7 @@
       flex-shrink: 0;
       width: 28px; height: 28px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #800020, #c49aae);
+      background: linear-gradient(135deg, var(--app-brand-fill), #c49aae);
       color: white;
       font-size: 0.8rem;
       font-weight: 700;
@@ -357,7 +357,7 @@
     &:hover:not(:disabled) { color: var(--suhana-rose-gold, #c49aae); }
 
     &:disabled {
-      color: #aaa;
+      color: var(--dk-text-2, #aaa);
       cursor: not-allowed;
       text-decoration: none;
     }
@@ -392,7 +392,7 @@
     mat-spinner ::ng-deep circle { stroke: white; }
 
     &.primary-button {
-      background: linear-gradient(135deg, #800020, #c49aae);
+      background: linear-gradient(135deg, var(--app-brand-fill), #c49aae);
       color: white;
       box-shadow: 0 6px 20px rgba(128, 0, 32, 0.3);
 

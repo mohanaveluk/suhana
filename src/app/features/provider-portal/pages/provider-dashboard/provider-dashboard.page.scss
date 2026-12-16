@@ -3,7 +3,7 @@
 .pd-hello {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
   padding: 24px; border-radius: 22px; color: #fff; margin-bottom: 24px;
-  background: linear-gradient(125deg, var(--suhana-maroon-dark), var(--suhana-maroon) 50%, var(--suhana-rose-gold));
+  background: linear-gradient(125deg, var(--app-brand-fill-strong), var(--app-brand-fill) 50%, var(--suhana-rose-gold));
   background-size: 200% 200%; animation: pd-grad 14s ease infinite, pd-up .5s ease both;
   h1 { margin: 2px 0 4px; font-size: clamp(22px, 3vw, 30px); color: #fff; }
 }
@@ -26,7 +26,7 @@
 .pd-listings { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .pd-card {
   display: grid; grid-template-columns: 220px 1fr; overflow: hidden;
-  background: #fff; border-radius: 20px; border: 1px solid var(--suhana-rose-gold-lighter);
+  background: var(--app-surface); border-radius: 20px; border: 1px solid var(--suhana-rose-gold-lighter);
   box-shadow: 0 4px 16px var(--suhana-shadow);
   animation: pd-up .5s ease both; animation-delay: var(--d, 0ms);
 }
@@ -61,7 +61,7 @@
 .pd-progress { display: flex; align-items: center; gap: 10px; }
 .pd-progress__bar {
   flex: 1; height: 8px; border-radius: 999px; background: var(--suhana-blush); overflow: hidden;
-  span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--suhana-maroon), var(--suhana-gold));
+  span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--app-brand-fill), var(--suhana-gold));
     transform-origin: left; animation: pd-grow 1s cubic-bezier(.2, .8, .2, 1) both; }
 }
 @keyframes pd-grow { from { transform: scaleX(0); } }
@@ -78,7 +78,7 @@
 
 .pd-claims {
   list-style: none; margin: 0; padding: 0; display: grid; gap: 10px;
-  li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border-radius: 14px; padding: 12px 16px;
+  li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--app-surface); border-radius: 14px; padding: 12px 16px;
     border: 1px solid var(--suhana-rose-gold-lighter); }
 }
 .pd-claim-status { margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #fff8e1; color: #6d4c00;
@@ -88,7 +88,7 @@
 
 .pd-soon { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .pd-soon__card {
-  position: relative; background: #fff; border-radius: 16px; padding: 16px; border: 1px dashed var(--suhana-rose-gold-light);
+  position: relative; background: var(--app-surface); border-radius: 16px; padding: 16px; border: 1px dashed var(--suhana-rose-gold-light);
   mat-icon { color: var(--suhana-rose-gold); }
   h3 { margin: 6px 0 4px; font-size: 16px; }
   p { margin: 0; color: var(--suhana-text-secondary); font-size: 13px; }
@@ -96,12 +96,12 @@
 }
 
 .pd-empty {
-  text-align: center; padding: 36px 16px; background: #fff; border-radius: 18px; border: 1px dashed var(--suhana-rose-gold-light);
+  text-align: center; padding: 36px 16px; background: var(--app-surface); border-radius: 18px; border: 1px dashed var(--suhana-rose-gold-light);
   mat-icon { font-size: 44px; width: 44px; height: 44px; color: var(--suhana-rose-gold); }
   h3 { color: var(--suhana-maroon); margin: 8px 0 4px; }
   p { color: var(--suhana-text-secondary); margin: 0; }
 }
-.pd-error { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 18px; background: #fff; border-radius: 14px; color: #b3261e; }
+.pd-error { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 18px; background: var(--app-surface); border-radius: 14px; color: #b3261e; }
 .pd-sk {
   height: 140px; border-radius: 20px; margin-bottom: 18px;
   background: linear-gradient(90deg, #f6eeee 25%, #fbf6f6 37%, #f6eeee 63%); background-size: 400% 100%;

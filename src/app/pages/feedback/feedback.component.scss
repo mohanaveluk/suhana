@@ -33,7 +33,7 @@
 
 // ─── Form card ──────────────────────────────────────────────────────────────
 .feedback-card {
-  background: white;
+  background: var(--app-surface);
   border-radius: 20px;
   border: 1px solid var(--suhana-rose-gold-lighter);
   padding: 36px 40px;
@@ -135,7 +135,7 @@
 // ─── Success state ────────────────────────────────────────────────────────────
 .feedback-success {
   text-align: center;
-  background: white;
+  background: var(--app-surface);
   border: 1px solid var(--suhana-rose-gold-lighter);
   border-radius: 20px;
   padding: 64px 40px;

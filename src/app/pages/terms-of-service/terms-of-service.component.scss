@@ -32,7 +32,7 @@ $gradient      : var(--suhana-gradient, linear-gradient(135deg, #b76e79 0%, #800
 // ═════════════════════════════════════════════════════════════════════════════
 .tos-hero {
   position: relative;
-  background: linear-gradient(135deg, #1a0a2e 0%, #4a006e 30%, #800020 65%, #b76e79 100%);
+  background: linear-gradient(135deg, #1a0a2e 0%, #4a006e 30%, var(--app-brand-fill) 65%, #b76e79 100%);
   min-height: 420px;
   display: flex;
   align-items: center;
@@ -166,7 +166,7 @@ $gradient      : var(--suhana-gradient, linear-gradient(135deg, #b76e79 0%, #800
 .tos-toc {
   position: sticky;
   top: 80px;
-  background: white;
+  background: var(--app-surface);
   border-radius: 18px;
   padding: 24px 0;
   box-shadow: 0 4px 24px $shadow;
@@ -293,8 +293,8 @@ $gradient      : var(--suhana-gradient, linear-gradient(135deg, #b76e79 0%, #800
 
   mat-icon { color: white; font-size: 1.5rem; width: 1.5rem; height: 1.5rem; }
 
-  &--primary { background: linear-gradient(135deg, #800020, #5c0018); }
-  &--rose    { background: linear-gradient(135deg, #b76e79, #800020); }
+  &--primary { background: linear-gradient(135deg, var(--app-brand-fill), var(--app-brand-fill-strong)); }
+  &--rose    { background: linear-gradient(135deg, #b76e79, var(--app-brand-fill)); }
   &--gold    { background: linear-gradient(135deg, #c9a84c, #a07828); }
 }
 
@@ -480,7 +480,7 @@ $gradient      : var(--suhana-gradient, linear-gradient(135deg, #b76e79 0%, #800
 
   &__icon {
     font-size: 2.2rem !important; width: 2.2rem !important; height: 2.2rem !important;
-    &--silver   { color: #9e9e9e; }
+    &--silver   { color: var(--dk-text-2, #9e9e9e); }
     &--gold     { color: #c9a84c; }
     &--platinum { color: #5c6bc0; }
   }
@@ -522,7 +522,7 @@ $gradient      : var(--suhana-gradient, linear-gradient(135deg, #b76e79 0%, #800
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  background: white;
+  background: var(--app-surface);
   border: 1px solid $rose-lighter;
   border-radius: 24px;
   font-size: 0.84rem;

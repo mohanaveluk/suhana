@@ -9,7 +9,7 @@ $text-s : var(--suhana-text-secondary, #6b5557);
 
   &__hero {
     position: relative;
-    background: linear-gradient(135deg, #2d0019 0%, #800020 45%, #c9a84c 100%);
+    background: linear-gradient(135deg, #2d0019 0%, var(--app-brand-fill) 45%, #c9a84c 100%);
     padding: 80px 24px 72px;
     text-align: center;
     overflow: hidden;

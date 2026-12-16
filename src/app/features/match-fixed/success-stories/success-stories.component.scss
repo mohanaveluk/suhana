@@ -6,7 +6,7 @@
 
 // ─── Hero ────────────────────────────────────────────────────────────────────
 .ss-hero {
-  background: linear-gradient(135deg, var(--suhana-maroon-dark) 0%, var(--suhana-maroon) 60%, var(--suhana-rose-gold) 100%);
+  background: linear-gradient(135deg, var(--app-brand-fill-strong) 0%, var(--app-brand-fill) 60%, var(--suhana-rose-gold) 100%);
   color: white;
   text-align: center;
   padding: 60px 24px 48px;
@@ -50,7 +50,7 @@
   &:hover { background: var(--suhana-blush) !important; color: var(--suhana-maroon) !important; }
 
   &--active {
-    background: var(--suhana-maroon) !important;
+    background: var(--app-brand-fill) !important;
     color: white !important;
     border-color: var(--suhana-maroon) !important;
   }
@@ -177,13 +177,13 @@
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--suhana-rose-gold-lighter);
-  background: white;
+  background: var(--app-surface);
 
   &__img { aspect-ratio: 3/4; }
 
   &__body { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
 
-  &__line { height: 14px; border-radius: 7px; background: #eee; }
+  &__line { height: 14px; border-radius: 7px; background: var(--dk-surface-2, #eee); }
 }
 
 @keyframes shimmer {

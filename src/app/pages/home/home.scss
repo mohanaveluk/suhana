@@ -1,10 +1,10 @@
 // ═══════════════ HERO BANNER ═══════════════
 .hero-banner {
   position: relative;
-  height: 520px;
+  height: 600px;
   overflow: hidden;
 
-  @media (max-width: 768px) { height: 400px; }
+  @media (max-width: 768px) { height: 560px; }
 }
 
 .banner-slides {
@@ -41,8 +41,11 @@
   justify-content: center;
   height: 100%;
   text-align: center;
-  padding: 0 24px;
+  box-sizing: border-box;
+  padding: 0 24px 220px; // room for the banner AI search below
   color: white;
+
+  @media (max-width: 768px) { padding-bottom: 220px; }
 
   h1, .slide-title {
     font-size: 3rem;
@@ -88,6 +91,106 @@
   mat-icon { margin-left: 8px; }
 }
 
+// ── Banner AI Match Search ──
+.banner-search {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: min(1180px, calc(100% - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.banner-search__box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 18px;
+  background: color-mix(in srgb, var(--app-surface) 96%, transparent);
+  border-radius: 999px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+
+  &:focus-within { outline: 3px solid rgba(255, 255, 255, 0.85); outline-offset: 2px; }
+}
+
+.banner-search__icon { color: var(--suhana-maroon); flex: none; }
+
+.banner-search__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  color: #3d2c2e;
+  padding: 10px 4px;
+
+  &::placeholder { color: #8a7477; }
+}
+
+.banner-search__submit {
+  flex: none;
+  height: 44px;
+  padding: 0 22px !important;
+
+  mat-icon { margin-right: 4px; }
+}
+
+// All examples on one row on wide screens, wrapped (centred) on mid-size ones,
+// and a sideways-scrolling row on phones.
+.banner-search__try {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  scrollbar-width: none;
+  padding: 2px;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.banner-search__try-label {
+  flex: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.banner-search__example {
+  flex: none;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: background 0.2s ease;
+
+  &:hover { background: rgba(255, 255, 255, 0.32); }
+  &:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
+
+@media (max-width: 600px) {
+  .banner-search { bottom: 52px; }
+  .banner-search__submit { padding: 0 14px !important; }
+  .banner-search__try { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; }
+}
+
 .banner-dots {
   position: absolute;
   bottom: 24px;
@@ -109,7 +212,7 @@
   transition: all 0.3s ease;
 
   &.active {
-    background: white;
+    background: var(--app-surface);
     transform: scale(1.2);
   }
 
@@ -220,7 +323,7 @@
     position: absolute;
     top: 12px;
     right: 12px;
-    background: rgba(255, 255, 255, 0.9);
+    background: color-mix(in srgb, var(--app-surface) 90%, transparent);
     border-radius: 50%;
     width: 32px;
     height: 32px;
@@ -269,7 +372,7 @@
 }
 
 .flip-card-back {
-  background: white;
+  background: var(--app-surface);
   transform: rotateY(180deg);
 
   .card-back-content {
@@ -345,7 +448,7 @@
 
 // ═══════════════ HOW IT WORKS ═══════════════
 .how-it-works {
-  background: white;
+  background: var(--app-surface);
 }
 
 .steps-grid {
@@ -436,7 +539,7 @@
 }
 
 .feature-card {
-  background: white;
+  background: var(--app-surface);
   border-radius: 16px;
   padding: 32px 24px;
   text-align: center;
@@ -481,7 +584,7 @@
 
 // ═══════════════ TESTIMONIALS ═══════════════
 .testimonials-section {
-  background: white;
+  background: var(--app-surface);
 }
 
 .testimonials-grid {
@@ -578,7 +681,7 @@
   flex-wrap: wrap;
 
   .cta-btn {
-    background: white !important;
+    background: var(--app-surface) !important;
     color: var(--suhana-maroon) !important;
     font-size: 1rem;
     padding: 0 36px !important;

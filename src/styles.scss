@@ -19,8 +19,9 @@ html {
 }
 
 body {
-  color-scheme: light;
-  background-color: #fdf8f4;
+  // color-scheme now lives on <html> (light by default; UserPreferencesService switches it),
+  // so Material's light-dark() system tokens and native controls follow the appearance mode.
+  background-color: var(--app-page-bg);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
   margin: 0;
@@ -28,11 +29,97 @@ body {
   font-family: 'Roboto', sans-serif;
 }
 
+// ═══════════════════════════════════════════════════════════════════════════════
+// PERSONALISED THEMING — design tokens (see CLAUDE.md §20 and features/preferences/)
+//
+// Layer 1  palette tokens  --app-navigation-*, --app-header-*, --app-primary-accent,
+//                          --app-button-*, --app-link, --app-icon, --app-selected-*,
+//                          --app-page-bg, --app-surface(-raised), --app-border, --app-text-*.
+//                          Written inline on <html> by UserPreferencesService with the selected
+//                          theme's palette for the RESOLVED mode (themes/theme.config.ts is the
+//                          only place theme colours are defined). The values below are the
+//                          Aurora Classic (default) palettes, used before the app boots / prerendered.
+// Layer 2  derived tokens  --app-brand*, --app-tint*, --app-border-strong … (color-mix of layer 1).
+// Layer 3  --suhana-*      legacy tokens used across the app, re-pointed at layers 1–2.
+//          --dk-*          dark-only overrides for former hard-coded neutrals: written as
+//                          var(--dk-text, #333) so light mode keeps the original literal.
+// ═══════════════════════════════════════════════════════════════════════════════
 :root {
+  // Layer 1 — Aurora Classic (default), light (keep in step with theme.config.ts).
+  --app-navigation-bg: #800020;
+  --app-navigation-text: #FFFFFF;
+  --app-navigation-active-bg: #C9A84C;
+  --app-navigation-active-text: #3D2C2E;
+  --app-navigation-hover-bg: #A40029;
+  --app-navigation-hover-text: #FFFFFF;
+  --app-primary-accent: #C9A84C;
+  --app-header-bg: #FFFFFF;
+  --app-header-text: #800020;
+  --app-button-bg: #800020;
+  --app-button-text: #FFFFFF;
+  --app-link: #800020;
+  --app-icon: #B76E79;
+  --app-selected-bg: #F0D4D8;
+  --app-selected-text: #5C0018;
+  --app-page-bg: #FDF8F4;
+  --app-surface: #FFFFFF;
+  --app-surface-raised: #FFFFFF;
+  --app-border: #F0D4D8;
+  --app-text-primary: #3D2C2E;
+  --app-text-secondary: #6B5557;
+
+  // Layer 2 — derived (same formulas in both modes).
+  --app-header-border: color-mix(in srgb, var(--app-header-text) 14%, transparent);
+  --app-brand: var(--app-link);                       // brand as text / icon / outline colour
+  --app-brand-fill: var(--app-button-bg);             // brand background under WHITE text (light)
+  --app-brand-fill-strong: color-mix(in srgb, var(--app-navigation-bg) 78%, #000000);
+  --app-brand-strong: var(--app-selected-text);       // deepest brand ink
+  --app-brand-mid: var(--app-icon);                   // brand tone for icons / decorations
+  --app-on-brand: var(--app-button-text);
+  --app-surface-alt: color-mix(in srgb, var(--app-surface) 55%, var(--app-page-bg));
+  --app-card-bg: var(--app-surface);
+  --app-dialog-bg: var(--app-surface-raised);
+  --app-input-bg: var(--app-surface);
+  --app-text-muted: color-mix(in srgb, var(--app-text-secondary) 75%, var(--app-surface));
+  --app-border-strong: color-mix(in srgb, var(--app-border) 60%, var(--app-text-secondary));
+  --app-shadow: color-mix(in srgb, var(--app-navigation-bg) 15%, transparent);
+  --app-focus-ring: var(--app-link);
+  --app-tint-subtle: color-mix(in srgb, var(--app-selected-bg) 50%, var(--app-surface));
+  --app-tint: var(--app-selected-bg);
+  --app-tint-strong: color-mix(in srgb, var(--app-selected-bg) 70%, var(--app-icon));
+
+  // Layer 3 — legacy tokens (names kept so nothing else had to change).
+  --suhana-maroon: var(--app-brand);
+  --suhana-maroon-dark: var(--app-brand-strong);
+  --suhana-maroon-bright: var(--app-link);
+  --suhana-maroon-bright-light: var(--app-icon);
+  --suhana-rose-gold: var(--app-icon);
+  --suhana-rose-gold-light: color-mix(in srgb, var(--app-icon) 45%, var(--app-surface));
+  --suhana-rose-gold-lighter: var(--app-tint);
+  --suhana-rose-light: color-mix(in srgb, var(--app-icon) 55%, var(--app-surface));
+  --suhana-rose-bright: var(--app-icon);
+  --suhana-ivory: var(--app-surface-alt);
+  --suhana-ivory-warm: var(--app-page-bg);
+  --suhana-gold: var(--app-primary-accent);
+  --suhana-gold-light: color-mix(in srgb, var(--app-primary-accent) 50%, var(--app-surface));
+  --suhana-blush: var(--app-tint-subtle);
+  --suhana-text-primary: var(--app-text-primary);
+  --suhana-text-secondary: var(--app-text-secondary);
+  --suhana-shadow: var(--app-shadow);
+  // Hover → navigation colour: both ends keep white text ≥ 4.5:1 in every theme and mode.
+  --suhana-gradient: linear-gradient(135deg, var(--app-navigation-hover-bg) 0%, var(--app-navigation-bg) 100%);
+  --suhana-gradient-light: linear-gradient(135deg, var(--app-tint) 0%, var(--app-tint-subtle) 100%);
+  --suhana-gold-gradient: linear-gradient(135deg, #e1b651 0%, #b97002 100%);
+}
+
+// ── Aurora Classic: the original brand colours, exactly ────────────────────────
+// In light mode the default theme restores every legacy token to its original value
+// (incl. the rose-gold → maroon gradient). Also applies before boot (no data-nav-theme yet).
+html:not(.app-dark):is([data-nav-theme="aurora-classic"], :not([data-nav-theme])) {
   --suhana-rose-gold: #b76e79;
   --suhana-rose-gold-light: #d4a0a7;
   --suhana-rose-gold-lighter: #f0d4d8;
-  --suhana-rose-light: #ec88a9; //#ec87a8
+  --suhana-rose-light: #ec88a9;
   --suhana-rose-bright: #da286e;
   --suhana-maroon: #800020;
   --suhana-maroon-bright: #a40029;
@@ -48,8 +135,80 @@ body {
   --suhana-shadow: rgba(183, 110, 121, 0.15);
   --suhana-gradient: linear-gradient(135deg, #b76e79 0%, #800020 100%);
   --suhana-gradient-light: linear-gradient(135deg, #f0d4d8 0%, #fde8e8 100%);
-
   --suhana-gold-gradient: linear-gradient(135deg, #e1b651 0%, #b97002 100%);
+}
+
+// ── Dark appearance (UserPreferencesService adds .app-dark to <html>) ──────────
+// Every theme ships its own designed dark palette (theme.config.ts); the values here are
+// Aurora Classic's, for the moment before the app boots. Inline values from the service
+// override them.
+html.app-dark {
+  color-scheme: dark;
+
+  --app-navigation-bg: #33000D;
+  --app-navigation-text: #FDE8E8;
+  --app-navigation-active-bg: #E1C97E;
+  --app-navigation-active-text: #33000D;
+  --app-navigation-hover-bg: #5C0018;
+  --app-navigation-hover-text: #FFFFFF;
+  --app-primary-accent: #E1C97E;
+  --app-header-bg: #1A1113;
+  --app-header-text: #EC9AAE;
+  --app-button-bg: #EC9AAE;
+  --app-button-text: #33000D;
+  --app-link: #EC9AAE;
+  --app-icon: #D4A0A7;
+  --app-selected-bg: #3E1520;
+  --app-selected-text: #F6CDD6;
+  --app-page-bg: #130C0E;
+  --app-surface: #1C1316;
+  --app-surface-raised: #251A1D;
+  --app-border: #3D2A2F;
+  --app-text-primary: #F3E9EB;
+  --app-text-secondary: #C7B5B9;
+
+  // In dark mode the button colour is light, so the "under white text" fill is the deep hover tone.
+  --app-brand-fill: var(--app-navigation-hover-bg);
+  --app-shadow: rgba(0, 0, 0, 0.45);
+
+  // Dark-only overrides for former hard-coded neutrals (light keeps each literal fallback).
+  --dk-text: var(--app-text-primary);
+  --dk-text-2: var(--app-text-secondary);
+  --dk-surface-2: var(--app-surface-alt);
+  --dk-border: var(--app-border);
+
+  // Material 3 system tokens → the theme's dark palette (dialogs, menus, select panels, cards, fields…).
+  --mat-sys-background: var(--app-page-bg);
+  --mat-sys-on-background: var(--app-text-primary);
+  --mat-sys-surface: var(--app-surface);
+  --mat-sys-surface-dim: var(--app-page-bg);
+  --mat-sys-surface-bright: var(--app-surface-raised);
+  --mat-sys-surface-container-lowest: var(--app-page-bg);
+  --mat-sys-surface-container-low: var(--app-surface);
+  --mat-sys-surface-container: var(--app-surface-alt);
+  --mat-sys-surface-container-high: var(--app-surface-raised);
+  --mat-sys-surface-container-highest: color-mix(in srgb, var(--app-surface-raised) 85%, var(--app-text-primary));
+  --mat-sys-on-surface: var(--app-text-primary);
+  --mat-sys-on-surface-variant: var(--app-text-secondary);
+  --mat-sys-outline: var(--app-border-strong);
+  --mat-sys-outline-variant: var(--app-border);
+  --mat-sys-inverse-surface: var(--app-text-primary);
+  --mat-sys-inverse-on-surface: var(--app-surface);
+}
+
+// Material 3 primary follows the theme in both modes (buttons, tabs, toggles, checkboxes,
+// sliders, progress, focus outlines…). Declared after mat.theme() on html.
+html {
+  color-scheme: light;
+  --mat-sys-primary: var(--app-button-bg);
+  --mat-sys-on-primary: var(--app-button-text);
+  --mat-sys-primary-container: var(--app-selected-bg);
+  --mat-sys-on-primary-container: var(--app-selected-text);
+  --mat-sys-inverse-primary: var(--app-link);
+  --mat-sys-surface-tint: var(--app-button-bg);
+  // Selected states (button toggles, chips, nav lists) use the secondary container.
+  --mat-sys-secondary-container: var(--app-selected-bg);
+  --mat-sys-on-secondary-container: var(--app-selected-text);
 }
 
 :root1 {
@@ -396,7 +555,7 @@ a {
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  background: white;
+  background: var(--app-surface-raised);
   border-bottom: 1px solid var(--suhana-rose-gold-lighter);
   position: sticky;
   top: 0;
@@ -459,3 +618,25 @@ a {
 .switch-title { margin: 8px 16px 2px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--suhana-text-secondary); }
 .switch-exp { display: inline-flex; flex-direction: column; line-height: 1.25; small { font-size: 12px; color: var(--suhana-text-secondary); } }
 .switch-current { opacity: 1 !important; .switch-check { color: #2e7d32; margin: 0 0 0 auto; } }
+
+// ── Dark appearance: global fixes for overlays and shared patterns ───────────────
+// Material components follow the --mat-sys-* overrides above; these cover the app's own
+// global classes and a few overlay surfaces Material doesn't token-ise.
+html.app-dark {
+  .mat-mdc-select-panel,
+  .mat-mdc-autocomplete-panel,
+  .mat-mdc-menu-panel { background-color: var(--app-surface-raised); }
+  .mat-datepicker-content, .mat-timepicker-panel { background-color: var(--app-surface-raised); color: var(--app-text-primary); }
+  .select-search-box input { color: var(--app-text-primary); }
+  a:not(.mat-mdc-button-base):hover { color: var(--app-brand-strong); }
+  img { color-scheme: normal; }
+  ::-webkit-scrollbar-track { background: var(--app-page-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--app-border-strong); }
+  // Native form controls pick up dark UA styling from color-scheme: dark.
+}
+
+// Visible keyboard focus in the theme accent for the app's own interactive cards.
+.app-focus-ring:focus-visible {
+  outline: 3px solid var(--app-focus-ring);
+  outline-offset: 3px;
+}

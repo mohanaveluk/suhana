@@ -1,0 +1,230 @@
+// All colours are theme tokens (styles.scss). The theme cards preview each preset through
+// --pv-* properties bound from themes/theme.config.ts — no hex values here.
+:host { display: block; }
+
+.pf-page { padding-top: 24px; padding-bottom: 48px; }
+
+.pf-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+
+  h1 { margin: 4px 0 6px; font-size: 1.75rem; font-weight: 600; color: var(--app-text-primary); }
+  p { margin: 0; max-width: 760px; color: var(--app-text-secondary); line-height: 1.55; }
+}
+
+.pf-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px;
+  margin: 0 0 24px 48px;
+  border-radius: 999px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-text-secondary);
+  font-size: 0.9rem;
+
+  mat-icon { font-size: 20px; width: 20px; height: 20px; }
+  &--saved mat-icon { color: var(--app-brand); }
+  &--error {
+    border-color: var(--mat-sys-error);
+    color: var(--mat-sys-error);
+  }
+  &__retry { margin-left: 4px; }
+  @media (max-width: 600px) { margin-left: 0; }
+}
+
+.pf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 32px;
+  align-items: start;
+  @media (max-width: 1100px) { grid-template-columns: 1fr; }
+}
+
+.pf-section {
+  margin-bottom: 36px;
+  h2 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 600; }
+}
+.pf-section__hint { margin: 0 0 16px; color: var(--app-text-secondary); font-size: 0.92rem; }
+
+.pf-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--app-brand);
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+}
+
+// ── Theme cards ──────────────────────────────────────────────────────────────
+.pf-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  @media (max-width: 1400px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 900px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 420px) { grid-template-columns: 1fr; }
+}
+
+.pf-theme {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 2px solid var(--app-border);
+  background: var(--app-surface);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover { border-color: var(--app-border-strong); transform: translateY(-2px); box-shadow: 0 6px 18px var(--app-shadow); }
+
+  &--selected {
+    border-color: var(--app-brand);
+    box-shadow: 0 0 0 2px var(--app-brand), 0 6px 18px var(--app-shadow);
+  }
+
+  &__preview { display: flex; flex-direction: column; }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--pv-header-bg);
+    color: var(--pv-header-text);
+  }
+  &__logo {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--pv-nav-bg);
+    box-shadow: inset 0 0 0 3px var(--pv-accent);
+  }
+  &__brand { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.3px; }
+  &__dot { margin-left: auto; width: 10px; height: 10px; border-radius: 50%; background: var(--pv-accent); box-shadow: 0 0 0 2px var(--pv-nav-bg); }
+
+  &__nav {
+    display: flex;
+    gap: 4px;
+    padding: 8px 10px 12px;
+    background: var(--pv-nav-bg);
+    color: var(--pv-nav-text);
+  }
+  &__item {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    &--active { background: var(--pv-active-bg); color: var(--pv-active-text); font-weight: 700; }
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--pv-page);
+    border-top: 1px solid var(--pv-border);
+  }
+  &__btn { padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; background: var(--pv-button-bg); color: var(--pv-button-text); }
+  &__chip { padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 600; background: var(--pv-selected-bg); color: var(--pv-selected-text); }
+  &__link { font-size: 0.7rem; font-weight: 600; color: var(--pv-link); text-decoration: underline; }
+
+  &__meta { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 14px; }
+  &__name { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--app-text-primary); }
+  &__tagline { font-size: 0.78rem; color: var(--app-text-secondary); }
+}
+
+.pf-badge {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border: 1px solid var(--app-border-strong);
+  color: var(--app-text-secondary);
+  &--default { border-color: var(--app-brand); color: var(--app-brand); }
+}
+
+// ── Appearance cards ─────────────────────────────────────────────────────────
+.pf-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  @media (max-width: 700px) { grid-template-columns: 1fr; }
+}
+
+.pf-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 2px solid var(--app-border);
+  background: var(--app-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover { border-color: var(--app-border-strong); }
+  &--selected { border-color: var(--app-brand); box-shadow: 0 0 0 2px var(--app-brand); }
+
+  &__label {
+    display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--app-text-primary);
+    mat-icon { color: var(--app-brand); }
+  }
+  &__desc { margin: 0; font-size: 0.82rem; color: var(--app-text-secondary); }
+
+  // Small "screen" illustrations. Fixed neutrals on purpose: they depict light/dark
+  // themselves, whatever mode the page is in.
+  &__art {
+    position: relative;
+    height: 64px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--app-border);
+    span { position: absolute; left: 10px; right: 10px; height: 8px; border-radius: 4px; }
+    span:nth-child(1) { top: 10px; right: 50%; background: var(--app-navigation-bg); }
+    span:nth-child(2) { top: 28px; }
+    span:nth-child(3) { top: 44px; right: 30%; }
+
+    &--light { background: #fdf8f4; span:nth-child(n+2) { background: #e9dfe1; } }
+    &--dark { background: #1c171a; span:nth-child(n+2) { background: #3a3035; } }
+    &--system {
+      background: linear-gradient(115deg, #fdf8f4 0 50%, #1c171a 50% 100%);
+      span:nth-child(n+2) { background: linear-gradient(115deg, #e9dfe1 0 50%, #3a3035 50% 100%); }
+    }
+  }
+}
+
+.pf-system-note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--app-tint-subtle);
+  color: var(--app-text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  mat-icon { color: var(--app-brand); flex-shrink: 0; font-size: 20px; width: 20px; height: 20px; }
+}
+
+// ── Live preview column ──────────────────────────────────────────────────────
+.pf-preview {
+  position: sticky;
+  top: 88px;
+  h2 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 600; }
+  @media (max-width: 1100px) { position: static; }
+}
+.pf-back-link { margin-top: 12px; color: var(--app-brand); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-theme, .pf-mode { transition: none; &:hover { transform: none; } }
+}

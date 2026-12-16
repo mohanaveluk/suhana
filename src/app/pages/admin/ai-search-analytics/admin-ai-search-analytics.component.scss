@@ -43,7 +43,7 @@
   align-items: center;
   gap: 8px;
 
-  .asa__range { width: 168px; background: #fff; }
+  .asa__range { width: 168px; background: var(--app-surface); }
   .asa__export-btn {
     border-color: var(--suhana-rose-gold) !important;
     color: var(--suhana-maroon) !important;
@@ -215,7 +215,7 @@
 .panel {
   border-radius: 16px !important;
   border-color: var(--suhana-rose-gold-lighter) !important;
-  background: #fff;
+  background: var(--app-surface);
   padding: 16px;
   box-shadow: 0 4px 20px var(--suhana-shadow, rgba(183, 110, 121, 0.12));
 
@@ -289,7 +289,7 @@
   width: 100%;
   max-width: 320px;
   margin: 14px 0 6px;
-  background: #fff;
+  background: var(--app-surface);
 
   mat-icon { color: var(--suhana-rose-gold); margin: 0 6px 0 4px; }
 }
@@ -319,7 +319,7 @@
     text-transform: uppercase;
     letter-spacing: 0.5px;
     color: var(--suhana-text-secondary);
-    background: #fdf8f4;
+    background: var(--dk-surface-2, #fdf8f4);
     white-space: nowrap;
   }
 
@@ -341,7 +341,7 @@
     display: block;
     height: 100%;
     border-radius: 3px;
-    background: linear-gradient(90deg, #d4a0a7, #800020);
+    background: linear-gradient(90deg, #d4a0a7, var(--app-brand-fill));
     transition: width 0.4s ease;
 
     &--gold { background: linear-gradient(90deg, #e8d5a0, #c9a84c); }

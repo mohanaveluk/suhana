@@ -69,7 +69,7 @@ export interface DeleteDialogData {
     .delete-icon { margin-bottom: 8px; }
     .delete-icon mat-icon { font-size: 56px; height: 56px; width: 56px; color: #f44336; }
     h2[mat-dialog-title] { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
-    mat-dialog-content { color: #555; }
+    mat-dialog-content { color: var(--dk-text-2, #555); }
     .primary-warning {
       display: flex; align-items: center; gap: 6px;
       background: #fff3e0; border-radius: 8px; padding: 10px 12px;
@@ -77,7 +77,7 @@ export interface DeleteDialogData {
     }
     .primary-warning mat-icon { font-size: 18px; height: 18px; width: 18px; }
     mat-dialog-actions { padding-bottom: 16px; gap: 8px; }
-    .cancel-btn { color: #666; }
+    .cancel-btn { color: var(--dk-text-2, #666); }
     .delete-btn { background: #f44336; color: #fff; }
   `],
 })

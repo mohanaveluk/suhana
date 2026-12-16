@@ -4,7 +4,10 @@
     <a routerLink="/" class="logo" aria-label="Aurora Home">
       <!-- <mat-icon class="logo-icon">favorite</mat-icon> -->
       <!-- <img src="/images/logo-hearts.3.png" alt="Aurora Logo" class="logo-icon" /> -->
-      <img src="/images/roundlogo-2.png" alt="Aurora Logo" class="logo-icon" />
+      <!-- Transparent gold logo on a rounded tile in the selected theme's navigation colour. -->
+      <span class="logo-tile">
+        <img src="/images/goldlogo-trans.png" alt="Aurora Logo" class="logo-icon" width="918" height="547" />
+      </span>
       <!-- <span class="logo-text">Aurora</span>
       <span class="logo-alt-text">Matrimony</span> -->
       <!-- <div class="logo-content">
@@ -132,10 +135,10 @@
             <mat-icon>star</mat-icon>
             <span>Premium Plans</span>
           </a>
-          <a mat-menu-item routerLink="/match-tracker">
+          <button mat-menu-item type="button" [matMenuTriggerFor]="matchJourneyMenu">
             <mat-icon>track_changes</mat-icon>
-            <span>Match Tracker</span>
-          </a>
+            <span>Match Journey</span>
+          </button>
           <a mat-menu-item routerLink="/personality">
             <mat-icon>psychology</mat-icon>
             <span>Personality Assessment</span>
@@ -144,11 +147,37 @@
             <mat-icon>bookmarks</mat-icon>
             <span>Saved Services (Discover)</span>
           </a>
+          <button mat-menu-item type="button" [matMenuTriggerFor]="reviewsMenu">
+            <mat-icon>star_rate</mat-icon>
+            <span>Reviews</span>
+          </button>
+          <mat-divider></mat-divider>
+          <a mat-menu-item routerLink="/feedback">
+            <mat-icon>rate_review</mat-icon>
+            <span>Share Feedback</span>
+          </a>
+          <a mat-menu-item routerLink="/settings/preferences">
+            <mat-icon>palette</mat-icon>
+            <span>Preferences</span>
+          </a>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Logout</span>
+          </button>
+        </mat-menu>
+
+        <!-- Sub-menus of the user menu (grouped to keep the menu short). -->
+        <mat-menu #matchJourneyMenu="matMenu">
+          <a mat-menu-item routerLink="/match-tracker">
+            <mat-icon>track_changes</mat-icon>
+            <span>Match Tracker</span>
+          </a>
           <a mat-menu-item routerLink="/match-fixed/me">
             <mat-icon>favorite</mat-icon>
             <span>My Match Fixed</span>
           </a>
-          <mat-divider></mat-divider>
+        </mat-menu>
+        <mat-menu #reviewsMenu="matMenu">
           <a mat-menu-item routerLink="/testimonials/reviews">
             <mat-icon>star_rate</mat-icon>
             <span>Member Reviews</span>
@@ -161,15 +190,6 @@
             <mat-icon>edit</mat-icon>
             <span>Write a Review</span>
           </a>
-          <mat-divider></mat-divider>
-          <a mat-menu-item routerLink="/feedback">
-            <mat-icon>rate_review</mat-icon>
-            <span>Share Feedback</span>
-          </a>
-          <button mat-menu-item (click)="logout()">
-            <mat-icon>logout</mat-icon>
-            <span>Logout</span>
-          </button>
         </mat-menu>
       }
 
@@ -184,20 +204,20 @@
 <!-- Mobile Navigation Drawer -->
 @if (mobileMenuOpen()) {
   <nav class="mobile-nav" aria-label="Mobile navigation">
-    <a routerLink="/" (click)="toggleMobileMenu()">
+    <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" (click)="toggleMobileMenu()">
       <mat-icon>home</mat-icon> Home
     </a>
-    <a routerLink="/about" (click)="toggleMobileMenu()">
+    <a routerLink="/about" routerLinkActive="active-link" (click)="toggleMobileMenu()">
       <mat-icon>info</mat-icon> About Us
     </a>
-    <a routerLink="/search" (click)="toggleMobileMenu()">
+    <a routerLink="/search" routerLinkActive="active-link" (click)="toggleMobileMenu()">
       <mat-icon>search</mat-icon> Search
     </a>
-    <a routerLink="/matchmaking" (click)="toggleMobileMenu()">
+    <a routerLink="/matchmaking" routerLinkActive="active-link" (click)="toggleMobileMenu()">
       <mat-icon>favorite</mat-icon> Matches
     </a>
     @if (auth.authenticated()) {
-      <a routerLink="/notifications" (click)="toggleMobileMenu()">
+      <a routerLink="/notifications" routerLinkActive="active-link" (click)="toggleMobileMenu()">
         <mat-icon
           [matBadge]="emailHistoryService.unreadCount() || null"
           matBadgeColor="warn"
@@ -207,56 +227,59 @@
         </mat-icon>
         Notifications
       </a>
-      <a routerLink="/my-interests" (click)="toggleMobileMenu()">
+      <a routerLink="/my-interests" routerLinkActive="active-link" (click)="toggleMobileMenu()">
         <mat-icon [matBadge]="interactions.newInterestCount() || null" matBadgeColor="warn" matBadgeSize="small"
                   [matBadgeHidden]="!interactions.newInterestCount()">favorite</mat-icon>
         My Interests
       </a>
-      <a routerLink="/shortlist" (click)="toggleMobileMenu()">
+      <a routerLink="/shortlist" routerLinkActive="active-link" (click)="toggleMobileMenu()">
         <mat-icon>bookmark</mat-icon> Shortlist
       </a>
-      <a routerLink="/discover" (click)="toggleMobileMenu()">
+      <a routerLink="/discover" routerLinkActive="active-link" (click)="toggleMobileMenu()">
         <mat-icon>explore</mat-icon> Aurora Discover
       </a>
-      <a routerLink="/chat" (click)="toggleMobileMenu()">
+      <a routerLink="/chat" routerLinkActive="active-link" (click)="toggleMobileMenu()">
         <mat-icon>chat</mat-icon> Messages
       </a>
-      <a routerLink="/profile" (click)="toggleMobileMenu()">
+      <a routerLink="/profile" routerLinkActive="active-link" (click)="toggleMobileMenu()">
         <mat-icon>person</mat-icon> Profile
       </a>
-      <a routerLink="/match-fixed/me" (click)="toggleMobileMenu()">
+      <a routerLink="/match-fixed/me" routerLinkActive="active-link" (click)="toggleMobileMenu()">
         <mat-icon>favorite</mat-icon> My Match Fixed
       </a>
-      <a routerLink="/testimonials/my-reviews" (click)="toggleMobileMenu()">
+      <a routerLink="/testimonials/my-reviews" routerLinkActive="active-link" (click)="toggleMobileMenu()">
         <mat-icon>rate_review</mat-icon> My Reviews
       </a>
-      <a routerLink="/testimonials/submit-review" (click)="toggleMobileMenu()">
+      <a routerLink="/testimonials/submit-review" routerLinkActive="active-link" (click)="toggleMobileMenu()">
         <mat-icon>edit</mat-icon> Write a Review
       </a>
-      <a routerLink="/feedback" (click)="toggleMobileMenu()">
+      <a routerLink="/feedback" routerLinkActive="active-link" (click)="toggleMobileMenu()">
         <mat-icon>rate_review</mat-icon> Share Feedback
       </a>
+      <a routerLink="/settings/preferences" routerLinkActive="active-link" (click)="toggleMobileMenu()">
+        <mat-icon>palette</mat-icon> Preferences
+      </a>
     }
-    <a routerLink="/testimonials/reviews" (click)="toggleMobileMenu()">
+    <a routerLink="/testimonials/reviews" routerLinkActive="active-link" (click)="toggleMobileMenu()">
       <mat-icon>star_rate</mat-icon> Member Reviews
     </a>
-    <a routerLink="/safety-tips" (click)="toggleMobileMenu()">
+    <a routerLink="/safety-tips" routerLinkActive="active-link" (click)="toggleMobileMenu()">
       <mat-icon>verified_user</mat-icon> Safety Tips
     </a>
-    <a routerLink="/help" (click)="toggleMobileMenu()">
+    <a routerLink="/help" routerLinkActive="active-link" (click)="toggleMobileMenu()">
       <mat-icon>support_agent</mat-icon> Help Center
     </a>
-    <a routerLink="/faq" (click)="toggleMobileMenu()">
+    <a routerLink="/faq" routerLinkActive="active-link" (click)="toggleMobileMenu()">
       <mat-icon>help_outline</mat-icon> FAQs
     </a>
-    <a routerLink="/contact" (click)="toggleMobileMenu()">
+    <a routerLink="/contact" routerLinkActive="active-link" (click)="toggleMobileMenu()">
       <mat-icon>contact_support</mat-icon> Contact
     </a>
     <a [href]="providersUrl" rel="noopener" (click)="toggleMobileMenu()">
       <mat-icon>storefront</mat-icon> For Providers
     </a>
     @if (auth.isAdmin() || auth.isTester()) {
-      <a routerLink="/admin" (click)="toggleMobileMenu()">
+      <a routerLink="/admin" routerLinkActive="active-link" (click)="toggleMobileMenu()">
         <mat-icon>admin_panel_settings</mat-icon> Admin
       </a>
     }

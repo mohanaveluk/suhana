@@ -318,7 +318,7 @@
   bottom: 8px;
   left: 4px;
   background: linear-gradient(135deg, #004080, #286ac1);
-  //background: linear-gradient(135deg, #800020, #c1285b);
+  //background: linear-gradient(135deg, var(--app-brand-fill), #c1285b);
   color: white;
   width: 36px;
   height: 36px;
@@ -648,7 +648,7 @@
 
     // Tab header
     ::ng-deep .mat-mdc-tab-header {
-      background: white;
+      background: var(--app-surface);
       border-bottom: 2px solid var(--suhana-rose-gold-lighter);
     }
 
@@ -742,7 +742,7 @@
 
   mat-card-content {
     padding: 20px !important;
-    background: white;
+    background: var(--app-surface);
   }
 }
 
@@ -795,7 +795,7 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  background: white;
+  background: var(--app-surface);
   border: 1px solid rgba(183, 110, 121, 0.10);
   border-radius: 16px;
   padding: 16px;
@@ -1016,7 +1016,7 @@
 
   // Place of Birth — rose-maroon (Location)
   &.place-icon {
-    background: linear-gradient(135deg, #b76e79, #800020);
+    background: linear-gradient(135deg, #b76e79, var(--app-brand-fill));
   }
 }
 
@@ -1044,7 +1044,7 @@
     width: 52px;
     height: 52px;
     border-radius: 12px;
-    background: var(--suhana-maroon, #6b1a1a);
+    background: var(--app-brand-fill);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1083,7 +1083,7 @@
     font-weight: 500;
     padding: 2px 8px;
     border-radius: 20px;
-    background: var(--suhana-maroon, #6b1a1a);
+    background: var(--app-brand-fill);
     color: #fff;
     letter-spacing: 0.5px;
     flex-shrink: 0;
@@ -1104,7 +1104,7 @@
     gap: 6px;
     padding: 9px 18px;
     border-radius: 8px;
-    background: var(--suhana-maroon, #6b1a1a);
+    background: var(--app-brand-fill);
     color: #fff;
     font-size: 0.875rem;
     font-weight: 500;
@@ -1617,7 +1617,7 @@
   }
 
   .cta-interest-btn {
-    background: white !important;
+    background: var(--app-surface) !important;
     color: var(--suhana-maroon) !important;
     border-radius: 28px !important;
     height: 48px;

@@ -9,7 +9,7 @@
 
 // ─── Sidebar ──────────────────────────────────────────────────────────────────
 .chat-sidebar {
-  background: white;
+  background: var(--app-surface);
   border-right: 1px solid var(--suhana-rose-gold-lighter);
   display: flex;
   flex-direction: column;
@@ -94,7 +94,7 @@
 }
 
 .tab-badge {
-  background: var(--suhana-maroon);
+  background: var(--app-brand-fill);
   color: white;
   border-radius: 10px;
   padding: 1px 6px;
@@ -303,7 +303,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  background: white;
+  background: var(--app-surface);
   border-bottom: 1px solid var(--suhana-rose-gold-lighter);
   min-height: 64px;
 
@@ -451,7 +451,7 @@
     align-self: flex-start;
 
     .bubble-content {
-      background: white;
+      background: var(--app-surface);
       color: var(--suhana-text-primary);
       border-radius: 16px 16px 16px 4px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
@@ -615,7 +615,7 @@ a.attachment-file {
 // ─── Icebreakers bar ──────────────────────────────────────────────────────────
 .icebreakers-bar {
   padding: 12px 20px;
-  background: white;
+  background: var(--app-surface);
   border-top: 1px solid var(--suhana-rose-gold-lighter);
 
   .icebreakers-label {
@@ -653,7 +653,7 @@ a.attachment-file {
   align-items: center;
   gap: 6px;
   padding: 10px 16px;
-  background: white;
+  background: var(--app-surface);
   border-top: 1px solid var(--suhana-rose-gold-lighter);
   
   button.active mat-icon { color: #ffc107; }
@@ -684,7 +684,7 @@ a.attachment-file {
   box-sizing: border-box;
   transition: border-color 0.2s;
 
-  &:focus { border-color: var(--suhana-rose-gold); background: white; }
+  &:focus { border-color: var(--suhana-rose-gold); background: var(--app-surface); }
   &::placeholder { color: var(--suhana-text-secondary); }
 }
 
@@ -723,7 +723,7 @@ a.attachment-file {
 }
 
 .premium-modal {
-  background: white;
+  background: var(--app-surface);
   border-radius: 20px;
   padding: 36px 32px;
   max-width: 380px;

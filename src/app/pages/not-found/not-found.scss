@@ -10,7 +10,7 @@
 .error-card {
   width: 100%;
   max-width: 640px;
-  background: #fff;
+  background: var(--app-surface);
   border-radius: 20px;
   box-shadow: 0 8px 40px rgba(128, 0, 32, 0.12);
   overflow: hidden;
