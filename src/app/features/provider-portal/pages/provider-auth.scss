@@ -29,7 +29,7 @@
 }
 .pa__panel { display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
 .pa__card {
-  width: 100%; max-width: 480px; background: #fff; border-radius: 22px; padding: 32px 28px;
+  width: 100%; max-width: 480px; background: var(--app-surface); border-radius: 22px; padding: 32px 28px;
   border: 1px solid var(--suhana-rose-gold-lighter); box-shadow: 0 12px 36px var(--suhana-shadow);
   animation: pa-up .55s ease both;
   h1 { margin: 0 0 4px; color: var(--suhana-maroon); font-size: 26px; }
@@ -53,7 +53,7 @@
   text-align: center;
   .pa__done-icon {
     display: inline-grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; margin-bottom: 12px;
-    background: linear-gradient(135deg, var(--suhana-maroon), var(--suhana-gold)); color: #fff;
+    background: linear-gradient(135deg, var(--app-brand-fill), var(--suhana-gold)); color: #fff;
     animation: pa-pop .6s cubic-bezier(.3, 1.6, .5, 1) both;
     mat-icon { font-size: 38px; width: 38px; height: 38px; }
   }

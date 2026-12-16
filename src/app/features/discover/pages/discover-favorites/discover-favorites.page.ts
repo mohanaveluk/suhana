@@ -66,7 +66,7 @@ const PAGE_SIZE = 20;
     .df__crumbs { font-size: 13px; color: var(--suhana-text-secondary);
       a { color: var(--suhana-maroon); text-decoration: none; } a:hover { text-decoration: underline; } }
     .df__list { display: flex; flex-direction: column; gap: 16px; }
-    .df__state { text-align: center; padding: 40px 16px; background: #fff; border-radius: 16px;
+    .df__state { text-align: center; padding: 40px 16px; background: var(--app-surface); border-radius: 16px;
       mat-icon { font-size: 48px; width: 48px; height: 48px; color: var(--suhana-rose-gold); }
       h2 { color: var(--suhana-maroon); margin: 8px 0 4px; } }
     .df__muted { color: var(--suhana-text-secondary); font-size: 13px; }

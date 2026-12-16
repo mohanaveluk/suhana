@@ -86,7 +86,7 @@
   gap: 2px;
   padding: 18px 20px;
   border-radius: 20px;
-  background: #fff;
+  background: var(--app-surface);
   box-shadow: 0 6px 20px var(--suhana-shadow);
 
   &__value { font-size: 1.9rem; font-weight: 800; color: var(--suhana-maroon); line-height: 1.1; }
@@ -131,7 +131,7 @@
     gap: 10px;
     padding: 10px 14px;
     border-radius: 14px;
-    background: #fff;
+    background: var(--app-surface);
     border: 1px dashed var(--suhana-rose-gold-light);
 
     > mat-icon { color: #b26a00; }

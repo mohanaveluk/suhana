@@ -65,9 +65,9 @@ interface ConfirmData {
                   max-width: 260px; margin: 0 auto; }
     .afc-actions { display: flex !important; justify-content: center !important; gap: .6rem;
                    padding: 1.25rem 0 .25rem !important; min-height: unset !important; }
-    .afc-cancel { color: #6b7280 !important; }
+    .afc-cancel { color: var(--dk-text-2, #6b7280) !important; }
     .afc-btn--danger  { background: #dc2626 !important; color: #fff !important; }
-    .afc-btn--primary { background: var(--suhana-maroon, #800020) !important; color: #fff !important; }
+    .afc-btn--primary { background: var(--app-brand-fill) !important; color: #fff !important; }
   `],
 })
 export class AfConfirmDialogComponent {

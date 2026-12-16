@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy, computed, signal, OnInit, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TitleCasePipe, isPlatformBrowser } from '@angular/common';
 import { DomSanitizer, SafeStyle } from '@angular/platform-browser';
 import { MaterialModule } from '../../shared/modules/material.module';
@@ -10,6 +10,7 @@ import { SuccessStatsComponent } from "../../features/match-fixed/success-stats/
 import { SuccessStoriesWallComponent } from "../../features/match-fixed/success-stories-wall/success-stories-wall.component";
 import { FeaturedTestimonialsComponent } from "../../features/testimonials/components/featured-testimonials/featured-testimonials.component";
 import { RecentlyVisitedProfileComponent } from '../../shared/components/recently-visited-profile/recently-visited-profile';
+import { AI_SEARCH_EXAMPLES } from '../search/components/ai-search-box/ai-search-examples';
 import { PersonalityTypeChipComponent } from '../../features/personality/components/personality-type-chip/personality-type-chip.component';
 
 @Component({
@@ -33,9 +34,26 @@ export class HomeComponent implements OnInit, OnDestroy {
   private readonly authService = inject(AuthService);
   private readonly profileVisitService = inject(ProfileVisitService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly router = inject(Router);
   private bannerInterval: ReturnType<typeof setInterval> | null = null;
 
   protected readonly currentSlide = signal(0);
+
+  // ── Banner AI Match Search ── hands the query to /search?ai=…, which runs it.
+  protected readonly aiExamples = AI_SEARCH_EXAMPLES;
+  protected readonly bannerQuery = signal('');
+
+  protected submitBannerSearch(event: Event): void {
+    event.preventDefault();
+    this.searchFor(this.bannerQuery());
+  }
+
+  protected searchFor(text: string): void {
+    const q = text.trim().slice(0, 500);
+    if (!q) return;
+    this.bannerQuery.set(q);
+    void this.router.navigate(['/search'], { queryParams: { ai: q } });
+  }
   protected readonly hoveredCard = signal<string | null>(null);
 
   /**

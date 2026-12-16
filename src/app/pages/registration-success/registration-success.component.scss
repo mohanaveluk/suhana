@@ -10,7 +10,7 @@
 
 // ─── Card ────────────────────────────────────────────────────────────────────
 .rs-card {
-  background: #ffffff;
+  background: var(--app-surface);
   border-radius: 24px;
   padding: 56px 48px 48px;
   max-width: 580px;

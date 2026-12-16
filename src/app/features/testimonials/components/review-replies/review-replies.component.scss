@@ -14,7 +14,7 @@ $ivory  : var(--suhana-ivory-warm, #fdf8f4);
   &__item {
     display: flex; gap: 10px; align-items: flex-start;
 
-    &--admin .rr__avatar { background: linear-gradient(135deg, #800020, #b76e79); }
+    &--admin .rr__avatar { background: linear-gradient(135deg, var(--app-brand-fill), #b76e79); }
     &--admin .rr__bubble { border-left: 3px solid $rose; }
   }
 

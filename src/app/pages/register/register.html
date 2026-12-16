@@ -53,7 +53,7 @@
 
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Email Address</mat-label>
-              <input matInput formControlName="email" type="email" placeholder="you@example.com" />
+              <input #emailInput matInput formControlName="email" type="email" placeholder="you@example.com" />
               <mat-icon matPrefix>email</mat-icon>
               @if (accountForm.controls.email.hasError('email')) {
                 <mat-error>Please enter a valid email</mat-error>

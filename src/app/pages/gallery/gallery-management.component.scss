@@ -194,7 +194,7 @@
       margin: 0 0 8px;
     }
     p {
-      color: #666;
+      color: var(--dk-text-2, #666);
       font-size: .95rem;
       margin: 0 0 20px;
     }
@@ -280,7 +280,7 @@
 
 // ─── Pending Section ──────────────────────────────────────────────────────────
 .pending-section {
-  background: #fff;
+  background: var(--app-surface);
   border-radius: 16px;
   padding: 24px;
   margin-bottom: 28px;
@@ -295,7 +295,7 @@
 }
 
 .clear-btn {
-  color: #888;
+  color: var(--dk-text-2, #888);
   font-size: .85rem;
 
   mat-icon { font-size: 18px; height: 18px; width: 18px; }
@@ -324,7 +324,7 @@
 
   .overall-label {
     font-size: .82rem;
-    color: #888;
+    color: var(--dk-text-2, #888);
     white-space: nowrap;
   }
 
@@ -415,7 +415,7 @@
 
     .pending-size {
       font-size: .75rem;
-      color: #888;
+      color: var(--dk-text-2, #888);
       margin: 0 0 8px;
     }
 
@@ -459,7 +459,7 @@
 
 // ─── Gallery Section ──────────────────────────────────────────────────────────
 .gallery-section {
-  background: #fff;
+  background: var(--app-surface);
   border-radius: 16px;
   padding: 24px;
   margin-bottom: 28px;
@@ -527,7 +527,7 @@
       transition: opacity .25s;
 
       .overlay-view-btn {
-        background: rgba(255, 255, 255, .9) !important;
+        background: color-mix(in srgb, var(--app-surface) 90%, transparent) !important;
         color: #2d1b4e !important;
 
         mat-icon { font-size: 22px; height: 22px; width: 22px; }
@@ -577,7 +577,7 @@
       .img-caption,
       .img-date {
         font-size: .8rem;
-        color: #444;
+        color: var(--dk-text, #444);
         margin: 0 0 2px;
         white-space: nowrap;
         overflow: hidden;
@@ -587,7 +587,7 @@
 
       .img-size {
         font-size: .72rem;
-        color: #aaa;
+        color: var(--dk-text-2, #aaa);
       }
     }
 
@@ -621,8 +621,8 @@
   .skeleton-card {
     border-radius: 14px;
     overflow: hidden;
-    background: #fff;
-    border: 1px solid #eee;
+    background: var(--app-surface);
+    border: 1px solid var(--dk-border, #eee);
 
     .sk-image {
       aspect-ratio: 3 / 4;
@@ -703,7 +703,7 @@
   }
 
   p {
-    color: #666;
+    color: var(--dk-text-2, #666);
     max-width: 420px;
     margin: 0 auto 24px;
     line-height: 1.6;
@@ -744,7 +744,7 @@
   }
 
   p {
-    color: #666;
+    color: var(--dk-text-2, #666);
     margin: 0 0 20px;
   }
 
@@ -788,7 +788,7 @@
       align-items: flex-start;
       gap: 8px;
       font-size: .88rem;
-      color: #555;
+      color: var(--dk-text-2, #555);
       line-height: 1.4;
 
       mat-icon {

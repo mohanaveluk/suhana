@@ -1,0 +1,139 @@
+<div class="pf-page suhana-container">
+  <header class="pf-head">
+    <button mat-icon-button type="button" (click)="goBack()" aria-label="Back">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="pf-head__text">
+      <h1>Personalize Your Aurora Experience</h1>
+      <p>Customize the appearance of Aurora Matrimony to match your personal style. Your preferences will be saved automatically and applied whenever you sign in.</p>
+    </div>
+  </header>
+
+  <!-- Section D: auto-save status (announced politely to screen readers) -->
+  <div [class]="'pf-status pf-status--' + prefs.saveStatus()" role="status" aria-live="polite">
+    @switch (prefs.saveStatus()) {
+      @case ('saving') { <mat-progress-spinner mode="indeterminate" diameter="18" aria-hidden="true" /> }
+      @case ('saved') { <mat-icon aria-hidden="true">check_circle</mat-icon> }
+      @case ('error') { <mat-icon aria-hidden="true">error_outline</mat-icon> }
+      @default { <mat-icon aria-hidden="true">cloud_done</mat-icon> }
+    }
+    <span>{{ statusText() }}</span>
+    @if (prefs.saveStatus() === 'error') {
+      <button mat-stroked-button type="button" class="pf-status__retry" (click)="retry()">
+        <mat-icon>refresh</mat-icon> Retry
+      </button>
+    }
+  </div>
+
+  <div class="pf-layout">
+    <div class="pf-main">
+      <!-- Section A: navigation theme -->
+      <section class="pf-section" aria-labelledby="pf-theme-title">
+        <h2 id="pf-theme-title">Navigation theme</h2>
+        <p class="pf-section__hint">Ten colour families, each with its own buttons, links, highlights and a dedicated dark design. Previews show your current <strong>{{ prefs.resolvedMode() === 'dark' ? 'Dark' : 'Light' }}</strong> appearance.</p>
+
+        <div class="pf-theme-grid" role="radiogroup" aria-labelledby="pf-theme-title">
+          @for (t of themes; track t.id) {
+            @let selected = t.id === selectedTheme();
+            @let pv = prefs.resolvedMode() === 'dark' ? t.dark : t.light;
+            <div class="pf-theme app-focus-ring"
+                 role="radio"
+                 [attr.aria-checked]="selected"
+                 [attr.tabindex]="selected ? 0 : -1"
+                 [attr.aria-label]="t.name + '. ' + t.tagline"
+                 [class.pf-theme--selected]="selected"
+                 [style.--pv-nav-bg]="pv.navigationBg"
+                 [style.--pv-nav-text]="pv.navigationText"
+                 [style.--pv-header-bg]="pv.headerBg"
+                 [style.--pv-header-text]="pv.headerText"
+                 [style.--pv-accent]="pv.accent"
+                 [style.--pv-active-bg]="pv.activeNavBg"
+                 [style.--pv-active-text]="pv.activeNavText"
+                 [style.--pv-page]="pv.pageBg"
+                 [style.--pv-surface]="pv.surface"
+                 [style.--pv-border]="pv.border"
+                 [style.--pv-button-bg]="pv.buttonBg"
+                 [style.--pv-button-text]="pv.buttonText"
+                 [style.--pv-link]="pv.link"
+                 [style.--pv-selected-bg]="pv.selectedBg"
+                 [style.--pv-selected-text]="pv.selectedText"
+                 (click)="selectTheme(t.id)"
+                 (keydown)="onThemeKeydown($event)">
+              <div class="pf-theme__preview" aria-hidden="true">
+                <div class="pf-theme__header">
+                  <span class="pf-theme__logo"></span>
+                  <span class="pf-theme__brand">Aurora</span>
+                  <span class="pf-theme__dot"></span>
+                </div>
+                <div class="pf-theme__nav">
+                  <span class="pf-theme__item pf-theme__item--active">Home</span>
+                  <span class="pf-theme__item">Matches</span>
+                  <span class="pf-theme__item">Chat</span>
+                </div>
+                <div class="pf-theme__content">
+                  <span class="pf-theme__btn">Connect</span>
+                  <span class="pf-theme__chip">Selected</span>
+                  <span class="pf-theme__link">View profile</span>
+                </div>
+              </div>
+              <div class="pf-theme__meta">
+                <div class="pf-theme__name">
+                  <span>{{ t.name }}</span>
+                  @if (selected) {
+                    <span class="pf-check"><mat-icon aria-hidden="true">check_circle</mat-icon>Selected</span>
+                  }
+                </div>
+                <span class="pf-theme__tagline">{{ t.tagline }}</span>
+                @if (t.badge) { <span class="pf-badge" [class.pf-badge--default]="t.badge === 'Default'">{{ t.badge }}</span> }
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Section B: appearance mode -->
+      <section class="pf-section" aria-labelledby="pf-mode-title">
+        <h2 id="pf-mode-title">Appearance</h2>
+        <p class="pf-section__hint">Your navigation theme works with every appearance mode.</p>
+
+        <div class="pf-mode-grid" role="radiogroup" aria-labelledby="pf-mode-title" aria-describedby="pf-system-note">
+          @for (m of modes; track m.id) {
+            @let selected = m.id === selectedMode();
+            <div class="pf-mode app-focus-ring"
+                 role="radio"
+                 [attr.aria-checked]="selected"
+                 [attr.tabindex]="selected ? 0 : -1"
+                 [class.pf-mode--selected]="selected"
+                 (click)="selectMode(m.id)"
+                 (keydown)="onModeKeydown($event)">
+              <div class="pf-mode__art pf-mode__art--{{ m.id }}" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="pf-mode__label">
+                <mat-icon aria-hidden="true">{{ m.icon }}</mat-icon>
+                <span>{{ m.label }}</span>
+                @if (selected) {
+                  <span class="pf-check"><mat-icon aria-hidden="true">check_circle</mat-icon>Selected</span>
+                }
+              </div>
+              <p class="pf-mode__desc">{{ m.description }}</p>
+            </div>
+          }
+        </div>
+        <p class="pf-system-note" id="pf-system-note">
+          <mat-icon aria-hidden="true">info</mat-icon>
+          <span><strong>System Default</strong> follows your device's light or dark setting and updates automatically when it changes.
+            Your device is currently set to <strong>{{ systemModeLabel() }}</strong>.</span>
+        </p>
+      </section>
+    </div>
+
+    <!-- Section C: live preview (real theme tokens) -->
+    <aside class="pf-preview" aria-labelledby="pf-preview-title">
+      <h2 id="pf-preview-title">Live preview</h2>
+      <p class="pf-section__hint">Showing <strong>{{ prefs.theme().name }}</strong> in <strong>{{ prefs.resolvedMode() === 'dark' ? 'Dark' : 'Light' }}</strong> mode.</p>
+      <app-theme-live-preview />
+      <a mat-button routerLink="/settings" class="pf-back-link"><mat-icon>settings</mat-icon> Back to Settings</a>
+    </aside>
+  </div>
+</div>

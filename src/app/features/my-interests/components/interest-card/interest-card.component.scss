@@ -1,7 +1,7 @@
 :host { display: block; }
 
 .ic {
-  display: flex; gap: 18px; padding: 18px; border-radius: 18px; background: #fff;
+  display: flex; gap: 18px; padding: 18px; border-radius: 18px; background: var(--app-surface);
   border: 1px solid var(--suhana-rose-gold-lighter, #f0d4d8);
   box-shadow: 0 2px 12px rgba(183, 110, 121, 0.08);
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
@@ -38,7 +38,7 @@
   &--new { background: var(--suhana-gold, #c9a84c); color: #3a0010; }
   &--viewed, &--pending { background: #fff4d6; color: #7a5200; }
   &--accepted { background: #e7f5ea; color: #1b5e20; }
-  &--declined, &--withdrawn { background: #f1eeee; color: #6b5557; }
+  &--declined, &--withdrawn { background: #f1eeee; color: var(--dk-text-2, #6b5557); }
 }
 
 .ic-meta {
@@ -84,7 +84,7 @@
 // ── Actions ───────────────────────────────────────────────────────────────
 .ic-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
 .ic-btn-primary {
-  --mat-button-filled-container-color: var(--suhana-maroon, #800020);
+  --mat-button-filled-container-color: var(--app-brand-fill);
   --mat-button-filled-label-text-color: #fff;
   border-radius: 999px;
 }

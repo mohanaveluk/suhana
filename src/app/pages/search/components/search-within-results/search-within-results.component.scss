@@ -9,14 +9,14 @@
   &__field {
     flex: 1;
     min-width: 0;
-    background: #fff;
+    background: var(--app-surface);
   }
 
   &__icon { color: var(--suhana-rose-gold); margin: 0 6px 0 4px; }
 
   &__gender {
     flex-shrink: 0;
-    background: #fff;
+    background: var(--app-surface);
 
     .mat-button-toggle { font-size: 0.82rem; width: 100%; }
   }
@@ -29,7 +29,7 @@
     white-space: nowrap;
   }
 
-  .view-toggle { flex-shrink: 0; background: #fff; }
+  .view-toggle { flex-shrink: 0; background: var(--app-surface); }
 
   @media (max-width: 640px) {
     flex-wrap: wrap;

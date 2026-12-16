@@ -25,7 +25,7 @@ import { AnalyticsService } from './analytics.service';
     .cb {
       position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1000; max-width: 640px; margin: 0 auto;
       display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
-      padding: 14px 16px; border-radius: 14px; background: #fff; color: var(--suhana-text-primary, #3d2c2e);
+      padding: 14px 16px; border-radius: 14px; background: var(--app-surface); color: var(--suhana-text-primary, #3d2c2e);
       border: 1px solid var(--suhana-rose-gold-lighter, #f0d4d8); box-shadow: 0 10px 30px rgba(92, 0, 24, 0.18);
       font-size: 0.875rem; line-height: 1.5;
     }
@@ -34,7 +34,7 @@ import { AnalyticsService } from './analytics.service';
     .cb-actions { display: flex; gap: 8px; }
     .cb-btn {
       border: 0; border-radius: 999px; padding: 8px 18px; cursor: pointer; font: inherit; font-weight: 600;
-      background: var(--suhana-maroon, #800020); color: #fff;
+      background: var(--app-brand-fill); color: #fff;
     }
     .cb-btn--ghost { background: transparent; color: var(--suhana-maroon, #800020); border: 1px solid currentColor; }
     .cb-btn:focus-visible { outline: 2px solid var(--suhana-gold, #c9a84c); outline-offset: 2px; }

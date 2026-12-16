@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, inject, signal, computed, OnInit, DestroyRef, effect, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LowerCasePipe } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatDialog } from '@angular/material/dialog';
 import { MaterialModule } from '../../shared/modules/material.module';
@@ -60,6 +60,7 @@ export class SearchComponent implements OnInit {
   private readonly authService     = inject(AuthService);
   private readonly profileVisitService = inject(ProfileVisitService);
   private readonly router          = inject(Router);
+  private readonly route           = inject(ActivatedRoute);
 
   protected readonly filtersOpen    = signal(false);
   private readonly shortlistedIds  = signal<Set<string>>(new Set());
@@ -280,6 +281,13 @@ export class SearchComponent implements OnInit {
     } else {
       // Guests have no gender to match against — show everyone.
       this.searchService.setDefaultFilters({ gender: '' });
+    }
+
+    // `/search?ai=<query>` (the home page banner search) runs that AI search straight away.
+    const aiQuery = (this.route.snapshot.queryParamMap.get('ai') ?? '').trim().slice(0, 500);
+    if (aiQuery) {
+      this.ai.setQuery(aiQuery);
+      void this.runAiSearch(aiQuery);
     }
 
     // Both of the calls below require a bearer token. Firing them as a guest

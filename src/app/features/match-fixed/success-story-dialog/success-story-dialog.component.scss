@@ -8,7 +8,7 @@
   position: absolute !important;
   top: 8px; right: 8px;
   z-index: 10;
-  background: rgba(255,255,255,0.9) !important;
+  background: color-mix(in srgb, var(--app-surface) 90%, transparent) !important;
   color: var(--suhana-maroon) !important;
 }
 
@@ -88,7 +88,7 @@
 
 .ssd-source-badge {
   display: flex; align-items: center; gap: 6px;
-  background: white;
+  background: var(--app-surface);
   border: 1px solid var(--suhana-rose-gold-lighter);
   border-radius: 20px;
   padding: 6px 16px;

@@ -6,7 +6,7 @@
 }
 
 .ph-hero {
-  background: #fff;
+  background: var(--app-surface);
   border-radius: 28px;
   padding: 44px 28px 38px;
   box-shadow: 0 12px 36px var(--suhana-shadow);
@@ -102,7 +102,7 @@
 
 .ph-dimension {
   --accent: var(--suhana-maroon);
-  background: #fff;
+  background: var(--app-surface);
   border-radius: 22px;
   padding: 22px 20px;
   box-shadow: 0 6px 20px var(--suhana-shadow);
@@ -168,7 +168,7 @@
     display: flex;
     gap: 14px;
     align-items: flex-start;
-    background: #fff;
+    background: var(--app-surface);
     border-radius: 20px;
     padding: 20px;
     box-shadow: 0 4px 16px var(--suhana-shadow);
@@ -206,7 +206,7 @@
   gap: 20px;
   padding: 14px;
   border-radius: 18px;
-  background: #fff;
+  background: var(--app-surface);
   border: 2px solid transparent;
   box-shadow: 0 3px 12px var(--suhana-shadow);
 
@@ -223,7 +223,7 @@
     letter-spacing: 0.06em;
     padding: 2px 8px;
     border-radius: 999px;
-    background: var(--suhana-maroon);
+    background: var(--app-brand-fill);
     color: #fff;
   }
 }

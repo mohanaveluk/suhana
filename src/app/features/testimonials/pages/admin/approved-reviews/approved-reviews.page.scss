@@ -2,7 +2,7 @@ $maroon  : var(--suhana-maroon, #800020);
 $rose    : var(--suhana-rose-gold, #b76e79);
 $lighter : var(--suhana-rose-gold-lighter, #f0d4d8);
 $text-s  : var(--suhana-text-secondary, #6b5557);
-$grad    : linear-gradient(135deg, #b76e79 0%, #800020 100%);
+$grad    : linear-gradient(135deg, #b76e79 0%, var(--suhana-maroon) 100%);
 
 .ar-page {
   padding: 32px 24px 60px;
@@ -22,7 +22,7 @@ $grad    : linear-gradient(135deg, #b76e79 0%, #800020 100%);
   &__filters {
     display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
     margin-bottom: 20px;
-    background: white; border-radius: 12px; padding: 16px;
+    background: var(--app-surface); border-radius: 12px; padding: 16px;
     box-shadow: 0 2px 12px rgba(183,110,121,.1);
   }
 

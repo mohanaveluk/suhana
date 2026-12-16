@@ -44,7 +44,7 @@ import { AuthService } from '../../../../services/auth.service';
     :host { display: block; min-height: 100%; background: var(--suhana-ivory-warm); }
     .ps__bar {
       position: sticky; top: 0; z-index: 5;
-      background: linear-gradient(120deg, var(--suhana-maroon-dark), var(--suhana-maroon) 55%, #a0485a);
+      background: linear-gradient(120deg, var(--app-brand-fill-strong), var(--app-brand-fill) 55%, #a0485a);
       color: #fff; box-shadow: 0 4px 14px rgba(61, 44, 46, .18);
     }
     .ps__inner { max-width: 1200px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 16px; }

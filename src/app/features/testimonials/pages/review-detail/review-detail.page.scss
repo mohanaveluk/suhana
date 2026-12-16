@@ -3,7 +3,7 @@ $rose   : var(--suhana-rose-gold, #b76e79);
 $lighter: var(--suhana-rose-gold-lighter, #f0d4d8);
 $text-s : var(--suhana-text-secondary, #6b5557);
 $ivory  : var(--suhana-ivory-warm, #fdf8f4);
-$grad   : linear-gradient(135deg, #b76e79 0%, #800020 100%);
+$grad   : linear-gradient(135deg, #b76e79 0%, var(--suhana-maroon) 100%);
 
 .rd-page {
   max-width: 780px; margin: 0 auto; padding: 24px 20px 60px;
@@ -18,7 +18,7 @@ $grad   : linear-gradient(135deg, #b76e79 0%, #800020 100%);
   }
 
   &__article {
-    background: white; border-radius: 20px; overflow: hidden;
+    background: var(--app-surface); border-radius: 20px; overflow: hidden;
     box-shadow: 0 4px 24px rgba(183,110,121,.12);
     border: 1px solid $lighter;
   }

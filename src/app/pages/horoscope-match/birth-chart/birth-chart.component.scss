@@ -124,7 +124,7 @@
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
-  background: #fff;
+  background: var(--app-surface);
   cursor: default;
   transition: background 0.15s;
 
@@ -256,7 +256,7 @@
   &.pl-saturn   { background: #ede7f6; color: #311b92; border: 1px solid #b39ddb; }
   &.pl-rahu     { background: #f3e5f5; color: #4a148c; border: 1px solid #ce93d8; }
   &.pl-ketu     { background: #e0f2f1; color: #004d40; border: 1px solid #80cbc4; }
-  &.pl-default  { background: #f5f5f5; color: #424242; border: 1px solid #e0e0e0; }
+  &.pl-default  { background: var(--dk-surface-2, #f5f5f5); color: var(--dk-text, #424242); border: 1px solid var(--dk-border, #e0e0e0); }
 }
 
 // ── Planet legend ──────────────────────────────────────────────────────────

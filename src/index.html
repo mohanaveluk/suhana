@@ -19,6 +19,21 @@
       rel="stylesheet"
     />
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons&display=block" rel="stylesheet" />
+    <script>
+      // First-paint hint only (no flash of light mode for signed-in Dark/System users).
+      // UserPreferencesService is the real source: it re-applies from the API after boot.
+      // Guests always stay light. Reads only the user-scoped cache it writes.
+      (function () {
+        try {
+          var u = JSON.parse(localStorage.getItem('suhana_user') || 'null');
+          if (!u || !u.id) return;
+          var p = JSON.parse(localStorage.getItem('suhana_prefs_' + u.id) || 'null');
+          var m = (p && p.appearanceMode) || 'system';
+          var dark = m === 'dark' || (m === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) { document.documentElement.classList.add('app-dark'); document.documentElement.style.colorScheme = 'dark'; }
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>

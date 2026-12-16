@@ -99,7 +99,7 @@
   flex: 0 0 56%;
   display: flex;
   flex-direction: column;
-  background: #fafafa;
+  background: var(--dk-surface-2, #fafafa);
   border-right: 1px solid rgba(128, 0, 32, 0.08);
   overflow: hidden;
 
@@ -158,7 +158,7 @@
 .icd-toolbar {
   flex-shrink: 0;
   padding: 0.65rem 0.875rem 0.5rem;
-  background: #fff;
+  background: var(--app-surface);
   border-top: 1px solid rgba(128, 0, 32, 0.08);
 
   &__row {
@@ -224,7 +224,7 @@
 
   .mdc-slider { width: 100%; }
   .mat-mdc-slider-visual-thumb { --mdc-slider-handle-color: var(--suhana-maroon) !important; }
-  .mdc-slider__track--active_fill { background-color: var(--suhana-maroon) !important; }
+  .mdc-slider__track--active_fill { background-color: var(--app-brand-fill) !important; }
   .mdc-slider__track--inactive { background-color: rgba(128, 0, 32, 0.18) !important; }
 }
 
@@ -310,7 +310,7 @@
   padding: 0.65rem 0.5rem;
   border: 1.5px solid rgba(128, 0, 32, 0.15);
   border-radius: 0.75rem;
-  background: #fff;
+  background: var(--app-surface);
   cursor: pointer;
   transition: all 0.18s ease;
 
@@ -364,7 +364,7 @@
   padding: 0.45rem 0.2rem;
   border: 1.5px solid rgba(128, 0, 32, 0.15);
   border-radius: 0.6rem;
-  background: #fff;
+  background: var(--app-surface);
   cursor: pointer;
   transition: all 0.15s ease;
 
@@ -435,10 +435,10 @@
     position: relative;
     overflow: hidden;
 
-    &--light   { background: #fafafa; }
+    &--light   { background: var(--dk-surface-2, #fafafa); }
     &--blush   { background: rgba(253, 232, 232, 0.5); }
     &--profile {
-      background: #fff;
+      background: var(--app-surface);
       flex-direction: column;
       align-items: center;
       padding: 0;
@@ -590,7 +590,7 @@
   justify-content: space-between !important;
   padding: 0.65rem 1.25rem !important;
   border-top: 1px solid rgba(128, 0, 32, 0.08) !important;
-  background: #fff !important;
+  background: var(--app-surface) !important;
   min-height: unset !important;
   flex-shrink: 0;
 

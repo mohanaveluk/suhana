@@ -109,7 +109,7 @@
 }
 
 .pm-validation-card {
-  background: #fff;
+  background: var(--app-surface);
   border-radius: 1.5rem;
   box-shadow: 0 8px 40px rgba(107, 28, 46, 0.12), 0 2px 12px rgba(107, 28, 46, 0.06);
   border: 1px solid rgba(107, 28, 46, 0.1);
@@ -210,7 +210,7 @@
   padding: 0.75rem 1rem;
   text-align: left;
   font-size: 0.85rem;
-  color: #555;
+  color: var(--dk-text-2, #555);
   line-height: 1.55;
   width: 100%;
 
@@ -264,7 +264,7 @@
   margin-bottom: 24px;
   position: relative;
   overflow: hidden;
-  background: white;
+  background: var(--app-surface);
   box-shadow: 0 8px 40px var(--suhana-shadow);
   border: 1px solid var(--suhana-rose-gold-lighter);
 
@@ -490,7 +490,7 @@
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid var(--suhana-rose-gold-light);
-  background: #fff;
+  background: var(--app-surface);
   color: var(--suhana-maroon);
   font: inherit;
   font-size: 0.8rem;
@@ -566,7 +566,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: white;
+  background: var(--app-surface);
   border: 1px solid var(--suhana-rose-gold-lighter);
   border-radius: 24px;
   padding: 8px 16px;
@@ -588,7 +588,7 @@
 // TABS
 // ─────────────────────────────────────────────────────────────────────────────
 .pm-tabs {
-  background: white;
+  background: var(--app-surface);
   border-radius: 20px;
   box-shadow: 0 4px 24px var(--suhana-shadow);
   border: 1px solid var(--suhana-rose-gold-lighter);
@@ -1012,7 +1012,7 @@ mat-divider[vertical] {
 .reco-score {
   flex-shrink: 0;
   display: flex; flex-direction: column; align-items: center;
-  background: white;
+  background: var(--app-surface);
   border-radius: 12px;
   padding: 12px 18px;
   box-shadow: 0 2px 12px var(--suhana-shadow);
@@ -1156,7 +1156,7 @@ mat-divider[vertical] {
   justify-content: center;
   gap: 10px;
   padding: 12px 24px;
-  background: white;
+  background: var(--app-surface);
   border-top: 1px solid var(--suhana-rose-gold-lighter);
   box-shadow: 0 -4px 24px var(--suhana-shadow);
 
@@ -1344,7 +1344,7 @@ mat-divider[vertical] {
   .pm-action-bar,
   .quick-stats-strip { display: none; }
 
-  .match-hero { box-shadow: none; border: 1px solid #ccc; }
+  .match-hero { box-shadow: none; border: 1px solid var(--dk-border, #ccc); }
   .pm-tabs { box-shadow: none; }
 }
 

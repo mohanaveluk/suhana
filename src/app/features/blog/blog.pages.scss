@@ -17,7 +17,7 @@ h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; 
 
 .bl-grid { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .bl-card {
-  display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background: #fff;
+  display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background: var(--app-surface);
   border: 1px solid var(--suhana-rose-gold-lighter, #f0d4d8); box-shadow: 0 4px 16px rgba(183, 110, 121, 0.08);
   h2 { margin: 6px 0 10px; font-size: 1.15rem; line-height: 1.35; }
   h2 a { color: var(--suhana-maroon, #800020); text-decoration: none; &:hover { text-decoration: underline; } }
@@ -50,7 +50,7 @@ h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; 
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   a {
     display: block; padding: 12px 16px; border-radius: 12px; text-decoration: none; font-weight: 500;
-    background: #fff; border: 1px solid var(--suhana-rose-gold-lighter, #f0d4d8); color: var(--suhana-maroon, #800020);
+    background: var(--app-surface); border: 1px solid var(--suhana-rose-gold-lighter, #f0d4d8); color: var(--suhana-maroon, #800020);
     &:hover { border-color: var(--suhana-rose-gold, #b76e79); }
   }
 }
@@ -62,7 +62,7 @@ h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; 
   p { margin: 0 0 20px; color: rgba(255, 255, 255, 0.9); }
 }
 .bl-btn {
-  --mat-button-filled-container-color: var(--suhana-maroon, #800020);
+  --mat-button-filled-container-color: var(--app-brand-fill);
   --mat-button-filled-label-text-color: #fff;
   border-radius: 999px; height: 46px; padding: 0 26px; font-weight: 600;
 }

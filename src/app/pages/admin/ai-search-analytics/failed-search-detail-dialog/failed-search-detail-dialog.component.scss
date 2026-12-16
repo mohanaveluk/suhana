@@ -10,7 +10,7 @@
   }
 
   &__title-icon { color: var(--suhana-rose-gold); }
-  &__close { margin-left: auto; color: #999; }
+  &__close { margin-left: auto; color: var(--dk-text-2, #999); }
 
   &__content {
     padding: 8px 24px 16px !important;
@@ -57,7 +57,7 @@
     padding: 12px 6px;
     border: 1px solid var(--suhana-rose-gold-lighter);
     border-radius: 10px;
-    background: #fff;
+    background: var(--app-surface);
   }
 
   &__stat-value {

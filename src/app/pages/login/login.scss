@@ -9,7 +9,7 @@
 }
 
 .login-card {
-  background: white;
+  background: var(--app-surface);
   border-radius: 20px;
   padding: 40px;
   max-width: 420px;
@@ -210,7 +210,7 @@ mat-divider { margin: 24px 0; }
     }
 
     &.active {
-      background: white;
+      background: var(--app-surface);
       color: var(--suhana-maroon);
       box-shadow: 0 1px 4px var(--suhana-shadow, rgba(0, 0, 0, 0.12));
     }

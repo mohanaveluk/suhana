@@ -1,6 +1,7 @@
 // ── Brand tokens ─────────────────────────────────────────────────────────────
-$cb-gradient:      linear-gradient(135deg, #a20000 0%, #b76e79 100%);
-$cb-gradient-user: linear-gradient(135deg, #800020 0%, #a20000 100%);
+// Follows the selected navigation theme (styles.scss tokens); both ends keep white text ≥ 4.5:1.
+$cb-gradient:      linear-gradient(135deg, var(--app-navigation-hover-bg) 0%, var(--app-navigation-bg) 100%);
+$cb-gradient-user: linear-gradient(135deg, var(--app-brand-fill) 0%, var(--app-brand-fill-strong) 100%);
 $cb-panel-w:       420px;
 $cb-panel-h:       800px;
 $cb-z:             1200;
@@ -25,14 +26,14 @@ $cb-radius:        20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 28px rgba(162, 0, 0, 0.38), 0 2px 8px rgba(0,0,0,0.12);
+  box-shadow: 0 6px 28px color-mix(in srgb, var(--app-navigation-bg) 38%, transparent), 0 2px 8px rgba(0,0,0,0.12);
   transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
   position: relative;
   outline: none;
 
   &:hover {
     transform: scale(1.1);
-    box-shadow: 0 8px 36px rgba(162, 0, 0, 0.5), 0 2px 10px rgba(0,0,0,0.15);
+    box-shadow: 0 8px 36px color-mix(in srgb, var(--app-navigation-bg) 50%, transparent), 0 2px 10px rgba(0,0,0,0.15);
   }
 
   &--open .cb-fab-icon { transform: rotate(90deg); }
@@ -78,14 +79,14 @@ $cb-radius:        20px;
   height: $cb-panel-h;
   z-index: $cb-z;
   border-radius: $cb-radius;
-  background: rgba(255, 255, 255, 0.97);
+  background: color-mix(in srgb, var(--app-surface) 97%, transparent);
   backdrop-filter: blur(24px) saturate(1.8);
   -webkit-backdrop-filter: blur(24px) saturate(1.8);
   box-shadow:
-    0 24px 64px rgba(162, 0, 0, 0.16),
+    0 24px 64px color-mix(in srgb, var(--app-navigation-bg) 16%, transparent),
     0 4px 24px rgba(0, 0, 0, 0.10),
-    inset 0 1px 0 rgba(255,255,255,0.8);
-  border: 1px solid rgba(183, 110, 121, 0.18);
+    inset 0 1px 0 color-mix(in srgb, var(--app-surface) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--app-icon) 18%, transparent);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -265,7 +266,7 @@ $cb-radius:        20px;
   height: 30px;
   border-radius: 50%;
   background: var(--suhana-rose-gold-lighter, #f0d4d8);
-  border: 1px solid rgba(183,110,121,0.2);
+  border: 1px solid color-mix(in srgb, var(--app-icon) 20%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -289,8 +290,8 @@ $cb-radius:        20px;
   position: relative;
 
   &--bot {
-    background: #fff;
-    border: 1px solid rgba(183,110,121,0.2);
+    background: var(--app-surface);
+    border: 1px solid color-mix(in srgb, var(--app-icon) 20%, transparent);
     border-bottom-left-radius: 4px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     color: var(--suhana-text-primary, #3d2c2e);
@@ -300,7 +301,7 @@ $cb-radius:        20px;
     background: $cb-gradient-user;
     color: #fff;
     border-bottom-right-radius: 4px;
-    box-shadow: 0 2px 10px rgba(162,0,0,0.25);
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--app-navigation-bg) 25%, transparent);
   }
 
   &--typing {
@@ -400,7 +401,7 @@ $cb-radius:        20px;
   gap: 10px;
   padding: 8px;
   background: var(--suhana-ivory-warm, #fdf8f4);
-  border: 1px solid rgba(183,110,121,0.2);
+  border: 1px solid color-mix(in srgb, var(--app-icon) 20%, transparent);
   border-radius: 14px;
   cursor: pointer;
   text-align: left;
@@ -491,12 +492,12 @@ $cb-radius:        20px;
   gap: 5px;
   margin-top: 8px;
   padding-top: 7px;
-  border-top: 1px solid rgba(183,110,121,0.12);
+  border-top: 1px solid color-mix(in srgb, var(--app-icon) 12%, transparent);
 }
 
 .cb-feedback-btn {
   background: transparent;
-  border: 1px solid rgba(183,110,121,0.2);
+  border: 1px solid color-mix(in srgb, var(--app-icon) 20%, transparent);
   border-radius: 50%;
   width:  24px;
   height: 24px;
@@ -564,8 +565,8 @@ $cb-radius:        20px;
 }
 
 .cb-suggestion-chip {
-  background: rgba(255,255,255,0.9);
-  border: 1px solid rgba(183,110,121,0.3);
+  background: color-mix(in srgb, var(--app-surface) 90%, transparent);
+  border: 1px solid color-mix(in srgb, var(--app-icon) 30%, transparent);
   border-radius: 14px;
   padding: 4px 11px;
   font-size: 0.72rem;
@@ -588,8 +589,8 @@ $cb-radius:        20px;
 // ── Suggested questions (initial panel) ───────────────────────────────────────
 .cb-suggestions {
   padding: 8px 12px 6px;
-  border-top: 1px solid rgba(183,110,121,0.12);
-  background: rgba(253,248,244,0.6);
+  border-top: 1px solid color-mix(in srgb, var(--app-icon) 12%, transparent);
+  background: color-mix(in srgb, var(--app-page-bg) 60%, transparent);
 }
 
 .cb-suggestions-label {
@@ -608,8 +609,8 @@ $cb-radius:        20px;
 }
 
 .cb-chip {
-  background: #fff;
-  border: 1px solid rgba(183,110,121,0.25);
+  background: var(--app-surface);
+  border: 1px solid color-mix(in srgb, var(--app-icon) 25%, transparent);
   border-radius: 16px;
   padding: 5px 12px;
   font-size: 0.73rem;
@@ -630,8 +631,8 @@ $cb-radius:        20px;
 // ── Input footer ──────────────────────────────────────────────────────────────
 .cb-footer {
   padding: 10px 12px 8px;
-  border-top: 1px solid rgba(183,110,121,0.12);
-  background: #fff;
+  border-top: 1px solid color-mix(in srgb, var(--app-icon) 12%, transparent);
+  background: var(--app-surface);
   flex-shrink: 0;
 }
 
@@ -640,14 +641,14 @@ $cb-radius:        20px;
   align-items: center;
   gap: 8px;
   background: var(--suhana-ivory-warm, #fdf8f4);
-  border: 1.5px solid rgba(183,110,121,0.22);
+  border: 1.5px solid color-mix(in srgb, var(--app-icon) 22%, transparent);
   border-radius: 16px;
   padding: 7px 7px 7px 14px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:focus-within {
     border-color: var(--suhana-rose-gold, #b76e79);
-    box-shadow: 0 0 0 3px rgba(183,110,121,0.1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-icon) 10%, transparent);
   }
 }
 
@@ -677,7 +678,7 @@ $cb-radius:        20px;
   height: 38px;
   border-radius: 50%;
   border: none;
-  background: rgba(183,110,121,0.15);
+  background: color-mix(in srgb, var(--app-icon) 15%, transparent);
   color: var(--suhana-text-secondary, #6b5557);
   cursor: pointer;
   display: flex;
@@ -696,9 +697,9 @@ $cb-radius:        20px;
   &--ready {
     background: $cb-gradient;
     color: #fff;
-    box-shadow: 0 3px 10px rgba(162,0,0,0.32);
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--app-navigation-bg) 32%, transparent);
 
-    &:hover { transform: scale(1.08); box-shadow: 0 4px 14px rgba(162,0,0,0.42); }
+    &:hover { transform: scale(1.08); box-shadow: 0 4px 14px color-mix(in srgb, var(--app-navigation-bg) 42%, transparent); }
     &:active { transform: scale(0.96); }
   }
 

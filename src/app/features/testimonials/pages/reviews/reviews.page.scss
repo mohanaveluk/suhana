@@ -10,7 +10,7 @@ $ivory  : var(--suhana-ivory-warm, #fdf8f4);
 
   &__hero {
     position: relative;
-    background: linear-gradient(135deg, #3d0010 0%, #800020 50%, #b76e79 100%);
+    background: linear-gradient(135deg, #3d0010 0%, var(--app-brand-fill) 50%, #b76e79 100%);
     padding: 72px 24px 64px;
     text-align: center;
     overflow: hidden;
@@ -45,7 +45,7 @@ $ivory  : var(--suhana-ivory-warm, #fdf8f4);
 
   &__filters {
     display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
-    background: white; border-radius: 16px; padding: 16px;
+    background: var(--app-surface); border-radius: 16px; padding: 16px;
     box-shadow: 0 2px 12px rgba(183,110,121,.1);
   }
 
@@ -65,7 +65,7 @@ $ivory  : var(--suhana-ivory-warm, #fdf8f4);
     display: flex; flex-direction: column;
     border: 1px solid rgba(183,110,121,.15);
     border-radius: 14px; overflow: hidden;
-    background: white;
+    background: var(--app-surface);
     box-shadow: 0 2px 12px rgba(183,110,121,.08);
 
     > div:last-child app-review-card .rc--row { border-bottom: none; }

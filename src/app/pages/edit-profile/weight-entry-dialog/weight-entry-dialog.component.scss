@@ -16,7 +16,7 @@ $rose:   var(--suhana-rose-gold, #b76e79);
 
   &__close-btn {
     margin-left: auto;
-    color: #888;
+    color: var(--dk-text-2, #888);
   }
 
   &__content {

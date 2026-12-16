@@ -62,7 +62,7 @@
 }
 
 .chev {
-  position: absolute; top: 40%; z-index: 2; background: #fff !important; color: var(--av2-maroon);
+  position: absolute; top: 40%; z-index: 2; background: var(--app-surface) !important; color: var(--av2-maroon);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
   &.left { left: -12px; } &.right { right: -12px; }
 }

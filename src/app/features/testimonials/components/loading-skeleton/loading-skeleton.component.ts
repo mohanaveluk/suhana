@@ -38,7 +38,7 @@ import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
     .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
     .skeleton-card {
       padding: 20px; border-radius: 16px;
-      border: 1px solid #f0d4d8; background: white;
+      border: 1px solid #f0d4d8; background: var(--app-surface);
       display: flex; flex-direction: column; gap: 10px;
     }
     .skeleton-row { display: flex; align-items: center; gap: 12px; }

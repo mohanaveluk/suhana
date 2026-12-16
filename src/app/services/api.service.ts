@@ -12,6 +12,7 @@ import {
 } from '../features/personality/models/personality.model';
 import { PublicBlogPost } from '../features/blog/blog.model';
 import { SmsSettings } from '../models/sms-settings.model';
+import { UpdateUserPreferencesDto, UserPreferencesDto } from '../features/preferences/models/preferences.model';
 import {
   InteractionDashboard, InteractionListResponse, InteractionQuery, InterestSource,
 } from '../features/my-interests/models/member-interaction.model';
@@ -584,6 +585,16 @@ export class ApiService {
     profileIndexed: boolean; allowMessageFrom: 'everyone' | 'matches' | 'none';
   }>): Observable<any> {
     return this.http.patch(`${this.baseUrl}/v1/settings/me/privacy`, data);
+  }
+
+  /** Appearance preferences (navigation theme + light/dark/system); defaults when never saved. */
+  getUserPreferences(): Observable<UserPreferencesDto> {
+    return this.http.get<UserPreferencesDto>(`${this.baseUrl}/v1/settings/me/preferences`);
+  }
+
+  /** Partial update; returns the persisted values. */
+  updateUserPreferences(patch: UpdateUserPreferencesDto): Observable<UserPreferencesDto> {
+    return this.http.patch<UserPreferencesDto>(`${this.baseUrl}/v1/settings/me/preferences`, patch);
   }
 
   deactivateAccount(): Observable<any> {

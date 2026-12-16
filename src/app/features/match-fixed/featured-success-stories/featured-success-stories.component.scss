@@ -89,7 +89,7 @@
 
 .fss-slide__content {
   padding: 36px 40px;
-  background: white;
+  background: var(--app-surface);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -146,7 +146,7 @@
 .fss-nav {
   position: absolute !important;
   top: 50%; transform: translateY(-50%);
-  background: white !important;
+  background: var(--app-surface) !important;
   box-shadow: 0 2px 12px var(--suhana-shadow) !important;
   color: var(--suhana-maroon) !important;
   width: 44px !important; height: 44px !important;
@@ -177,7 +177,7 @@
   padding: 0;
 
   &--active {
-    background: var(--suhana-maroon);
+    background: var(--app-brand-fill);
     width: 24px;
     border-radius: 4px;
   }

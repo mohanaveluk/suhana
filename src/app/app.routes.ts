@@ -48,6 +48,13 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/settings/settings').then(m => m.SettingsComponent),
   },
   {
+    // Personalised theming (navigation theme + Light/Dark/System). Member-only, never indexed.
+    path: 'settings/preferences',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/preferences/pages/preferences/preferences.page').then(m => m.PreferencesPage),
+  },
+  {
     // Public: guests browse a limited view and are nudged to register.
     path: 'search',
     loadComponent: () => import('./pages/search/search').then(m => m.SearchComponent),

@@ -20,7 +20,7 @@ $footer-h: 64px;
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0 0.75rem 0 1.5rem;
-  background: white;
+  background: var(--app-surface);
   border-bottom: 1px solid var(--suhana-rose-gold-lighter);
   position: relative;
 
@@ -144,7 +144,7 @@ $footer-h: 64px;
   flex-shrink: 0; height: $footer-h;
   display: flex; align-items: center; justify-content: flex-end;
   padding: 0 1.25rem;
-  background: white; border-top: 1px solid var(--suhana-rose-gold-lighter);
+  background: var(--app-surface); border-top: 1px solid var(--suhana-rose-gold-lighter);
 }
 .stm-cancel {
   border-color: var(--suhana-rose-gold-lighter) !important;

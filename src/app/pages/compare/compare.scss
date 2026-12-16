@@ -22,7 +22,7 @@
 .compare-table-wrapper {
   border-radius: 16px;
   box-shadow: 0 4px 24px var(--suhana-shadow);
-  background: white;
+  background: var(--app-surface);
   overflow: hidden;
 }
 
@@ -44,7 +44,7 @@
     font-weight: 500;
     color: var(--suhana-text-secondary);
     min-width: 100px;
-    background: #fdf8f4;
+    background: var(--dk-surface-2, #fdf8f4);
 
     mat-icon {
       font-size: 14px;
@@ -220,7 +220,7 @@
   }
 
   .trust-chip--unverified {
-    background: #f5f5f5;
+    background: var(--dk-surface-2, #f5f5f5);
     color: var(--suhana-text-secondary);
 
     mat-icon { color: var(--suhana-text-secondary); }
@@ -259,7 +259,7 @@
 }
 
 tfoot td {
-  background: white;
+  background: var(--app-surface);
   border-top: 2px solid var(--suhana-rose-gold-lighter);
   border-bottom: none;
 }
@@ -267,7 +267,7 @@ tfoot td {
 .empty-state {
   text-align: center;
   padding: 80px 24px;
-  background: white;
+  background: var(--app-surface);
   border-radius: 16px;
   box-shadow: 0 4px 24px var(--suhana-shadow);
 

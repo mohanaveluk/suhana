@@ -14,7 +14,7 @@ $text-s : var(--suhana-text-secondary, #6b5557);
   &__big-score {
     font-size: 4rem; font-weight: 900; color: $maroon;
     line-height: 1;
-    background: linear-gradient(135deg, #800020, #b76e79);
+    background: linear-gradient(135deg, var(--app-brand-fill), #b76e79);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     background-clip: text;
   }
@@ -43,7 +43,7 @@ $text-s : var(--suhana-text-secondary, #6b5557);
 
   &__bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, #b76e79, #800020);
+    background: linear-gradient(90deg, #b76e79, var(--app-brand-fill));
     border-radius: 4px;
     transition: width 0.6s cubic-bezier(.4,0,.2,1);
   }

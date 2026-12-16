@@ -11,7 +11,7 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: white;
+  background: var(--app-surface);
   border-bottom: 1px solid var(--suhana-rose-gold-lighter);
   box-shadow: 0 2px 8px rgba(0,0,0,0.04);
   padding: 16px 24px 0;
@@ -161,7 +161,7 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  background: white;
+  background: var(--app-surface);
   border-radius: 12px;
   padding: 18px 20px;
   border: 1px solid var(--suhana-rose-gold-lighter);
@@ -198,7 +198,7 @@
   align-items: center;
   text-align: center;
   padding: 80px 24px;
-  background: white;
+  background: var(--app-surface);
   border-radius: 20px;
   border: 1px solid var(--suhana-rose-gold-lighter);
   margin-top: 8px;
@@ -249,7 +249,7 @@
 
 // ─── Notification panel ──────────────────────────────────────────────────────
 .notif-panel {
-  background: white;
+  background: var(--app-surface);
   transition: border-color 0.2s, box-shadow 0.2s;
 
   &--unread {
@@ -311,8 +311,8 @@
     mat-icon { color: var(--suhana-maroon); }
   }
   &--interest_rejected {
-    background: #f5f5f5;
-    mat-icon { color: #757575; }
+    background: var(--dk-surface-2, #f5f5f5);
+    mat-icon { color: var(--dk-text-2, #757575); }
   }
   &--offline_message_sent {
     background: #e3f2fd;
