@@ -30,6 +30,7 @@ $cb-radius:        20px;
   transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
   position: relative;
   outline: none;
+  top: -78px;
 
   &:hover {
     transform: scale(1.1);
