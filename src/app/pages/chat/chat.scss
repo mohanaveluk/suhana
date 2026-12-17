@@ -978,6 +978,9 @@ a.attachment-file {
     }
   }
 
+  .rec-stop { margin-left: auto; flex-shrink: 0; }
+  .rec-stop mat-icon { color: #c62828; }
+
   .rec-hint {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -986,6 +989,11 @@ a.attachment-file {
     color: var(--suhana-text-secondary);
     &.warn { color: #c62828; font-weight: 500; }
   }
+}
+
+.review-bar {
+  padding-right: 16px;
+  .review-player { flex: 1; min-width: 0; color: var(--suhana-maroon); }
 }
 
 @keyframes rec-blink { to { visibility: hidden; } }

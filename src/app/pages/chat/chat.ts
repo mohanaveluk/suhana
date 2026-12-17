@@ -119,6 +119,8 @@ export class ChatComponent implements OnInit, OnDestroy {
   /** No sound for 2 s or more: probably a muted or wrong microphone. */
   protected readonly recQuiet = signal(false);
   private recPeakDb = -100;
+  /** A stopped recording waiting to be listened to, then sent or discarded. */
+  protected readonly recReview = signal<{ file: File; url: string; durationMs: number } | null>(null);
   private recQuietSince = 0;
   /** Five bars lit by the current level, like the app's meter. */
   protected readonly meterBars = computed(() => {
@@ -618,41 +620,74 @@ export class ChatComponent implements OnInit, OnDestroy {
     if (db >= SILENCE_DB) this.recQuietSince = Date.now();
     this.recQuiet.set(Date.now() - this.recQuietSince >= 2000);
     this.recElapsedMs.set(rec.elapsedMs);
-    if (rec.elapsedMs >= MAX_VOICE_MESSAGE_MS) void this.sendRecording();
+    // At the 5-minute limit, stop and let the member listen before sending.
+    if (rec.elapsedMs >= MAX_VOICE_MESSAGE_MS) void this.stopRecording();
   }
 
-  /** Sends the recording at once — no extra confirmation, as in WhatsApp. */
-  async sendRecording(): Promise<void> {
+  /** Stops the recorder and checks the result; null (with a note) when it is too short or silent. */
+  private async finishRecording(): Promise<{ file: File; durationMs: number } | null> {
     const rec = this.recorder;
-    const conv = this.activeConv();
-    if (!rec) return;
+    if (!rec) return null;
     const peak = this.recPeakDb;
     this.stopRecordingUi();
     const result = await rec.stop();
-    if (!result || !conv) return;
+    if (!result) return null;
     if (result.durationMs < MIN_VOICE_MESSAGE_MS) {
       this.snackBar.open('That was too short to send. Record for at least a second.', 'OK', { duration: 4000 });
-      return;
+      return null;
     }
     if (peak < SILENCE_DB) {
       this.snackBar.open(
         'No sound was picked up, so the voice message wasn’t sent. Check that the microphone isn’t muted or being used by another app, then try again.',
         'OK', { duration: 8000 },
       );
-      return;
+      return null;
     }
+    return result;
+  }
+
+  /** ■ Stop: ends the recording so it can be played back before sending. */
+  async stopRecording(): Promise<void> {
+    const result = await this.finishRecording();
+    if (!result) return;
+    this.recReview.set({ ...result, url: URL.createObjectURL(result.file) });
+  }
+
+  /**
+   * Send: while recording, stops and sends at once (no extra step, as in WhatsApp);
+   * after Stop, sends the recording that was just played back.
+   */
+  async sendRecording(): Promise<void> {
+    const conv = this.activeConv();
+    let file: File | null = null;
+    const review = this.recReview();
+    if (review) {
+      file = review.file;
+      this.discardReview();
+    } else {
+      file = (await this.finishRecording())?.file ?? null;
+    }
+    if (!file || !conv) return;
     const partnerId = conv.partnerProfile?.userId ?? conv.participants.find(p => p !== this.currentUserId()) ?? '';
     const replyTo = this.replyTo();
     this.replyTo.set(null);
     this.showIcebreakers.set(false);
-    await this.chatService.sendAttachment(conv.id, this.currentUserId(), partnerId, result.file, replyTo);
+    await this.chatService.sendAttachment(conv.id, this.currentUserId(), partnerId, file, replyTo);
   }
 
-  /** Discards a recording in progress (🗑, Esc, leaving the page or the chat). */
+  /** Discards a recording in progress or waiting to be sent (🗑, Esc, leaving the page or the chat). */
   cancelRecording(): void {
+    this.discardReview();
     if (!this.recorder) return;
     this.recorder.cancel();
     this.stopRecordingUi();
+  }
+
+  private discardReview(): void {
+    const review = this.recReview();
+    if (!review) return;
+    URL.revokeObjectURL(review.url);
+    this.recReview.set(null);
   }
 
   private stopRecordingUi(): void {
@@ -676,7 +711,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   @HostListener('document:keydown.escape')
   onEscape(): void {
     if (this.dialog.openDialogs.length) return;
-    if (this.recorder) this.cancelRecording();
+    if (this.recorder || this.recReview()) this.cancelRecording();
     else if (this.selecting()) this.clearSelection();
     else if (this.replyTo()) this.replyTo.set(null);
   }

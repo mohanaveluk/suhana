@@ -476,7 +476,18 @@
         <input #audioFileInput type="file" [accept]="acceptedFileTypes.audio"
                (change)="onFileSelected($event)" hidden />
 
-        @if (recording()) {
+        @if (recReview(); as review) {
+          <!-- Listening back to a stopped voice message before sending it -->
+          <div class="recording-bar review-bar">
+            <button mat-icon-button class="rec-discard" (click)="cancelRecording()" matTooltip="Delete (Esc)" aria-label="Delete voice message">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+            <app-chat-audio class="review-player" [url]="review.url" title="Voice message" [voice]="true"></app-chat-audio>
+          </div>
+          <button mat-icon-button class="send-btn" (click)="sendRecording()" matTooltip="Send voice message" aria-label="Send voice message">
+            <mat-icon>send</mat-icon>
+          </button>
+        } @else if (recording()) {
           <!-- Recording a voice message -->
           <div class="recording-bar" role="status" aria-live="polite">
             <button mat-icon-button class="rec-discard" (click)="cancelRecording()" matTooltip="Discard (Esc)" aria-label="Discard voice message">
@@ -490,6 +501,9 @@
             <span class="rec-hint" [class.warn]="recQuiet()">
               {{ recQuiet() ? 'Can’t hear you. Is the mic muted?' : 'Recording…' }}
             </span>
+            <button mat-icon-button class="rec-stop" (click)="stopRecording()" matTooltip="Stop and listen before sending" aria-label="Stop recording">
+              <mat-icon>stop_circle</mat-icon>
+            </button>
           </div>
           <button mat-icon-button class="send-btn" (click)="sendRecording()" matTooltip="Send voice message" aria-label="Send voice message">
             <mat-icon>send</mat-icon>
