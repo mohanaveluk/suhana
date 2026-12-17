@@ -84,7 +84,10 @@
                     </span>
                   } @else {
                     <p class="conv-preview">
-                      {{ conv.lastMessage?.content ?? 'Start a conversation…' }}
+                      @if (conv.lastMessage && summary(conv.lastMessage).icon; as icon) {
+                        <mat-icon class="preview-icon">{{ icon }}</mat-icon>
+                      }
+                      {{ conv.lastMessage ? (summary(conv.lastMessage).text || '…') : 'Start a conversation…' }}
                     </p>
                   }
                   @if (conv.unreadCount > 0) {
@@ -149,7 +152,35 @@
 
     @if (activeConvLive(); as conv) {
 
-      <!-- ── CHAT HEADER ── -->
+      <!-- ── CHAT HEADER (or the selection bar while messages are selected) ── -->
+      @if (selecting()) {
+        <div class="chat-header selection-bar" role="toolbar" aria-label="Selected messages">
+          <button mat-icon-button (click)="clearSelection()" matTooltip="Cancel selection (Esc)" aria-label="Cancel selection">
+            <mat-icon>close</mat-icon>
+          </button>
+          <h3 class="selection-count">{{ selectedIds().size }} selected</h3>
+          <div class="header-actions">
+            @if (selectionCanReply()) {
+              <button mat-icon-button (click)="startReply(selectedMessages()[0])" matTooltip="Reply" aria-label="Reply">
+                <mat-icon>reply</mat-icon>
+              </button>
+            }
+            @if (selectionCanCopy()) {
+              <button mat-icon-button (click)="copy(selectedMessages())" matTooltip="Copy" aria-label="Copy">
+                <mat-icon>content_copy</mat-icon>
+              </button>
+            }
+            @if (selectionCanForward()) {
+              <button mat-icon-button (click)="forward(selectedMessages())" matTooltip="Forward" aria-label="Forward">
+                <mat-icon>shortcut</mat-icon>
+              </button>
+            }
+            <button mat-icon-button class="danger-icon" (click)="deleteFromSelection()" matTooltip="Delete" aria-label="Delete">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </div>
+      } @else {
       <div class="chat-header">
         <button mat-icon-button class="back-btn" (click)="openMobileSidebar()" matTooltip="Back">
           <mat-icon>arrow_back</mat-icon>
@@ -222,6 +253,7 @@
           </mat-menu>
         </div>
       </div>
+      }
 
       <!-- Phone number banner (revealed) -->
       @if (revealedPhone()) {
@@ -258,87 +290,137 @@
             </div>
           }
 
-          @if (msg.deletedAt) {
-            <!-- Deleted message tombstone -->
-            <div class="message-bubble" [class.sent]="msg.senderId === currentUserId()" [class.received]="msg.senderId !== currentUserId()">
-              <div class="bubble-content deleted">
-                <mat-icon>do_not_disturb</mat-icon>
-                <span>This message was deleted</span>
-              </div>
-            </div>
-          } @else {
-            <div class="message-bubble"
-                 [class.sent]="msg.senderId === currentUserId()"
-                 [class.received]="msg.senderId !== currentUserId()">
-
-              <div class="bubble-content" [class.has-attachment]="msg.type === 'attachment'">
-
-                <!-- Icebreaker tag -->
-                @if (msg.type === 'icebreaker') {
-                  <span class="icebreaker-tag">
-                    <mat-icon>auto_awesome</mat-icon> Icebreaker
-                  </span>
-                }
-
-                <!-- Attachments -->
-                @if (msg.attachments?.length) {
-                  @for (att of msg.attachments; track att.id) {
-                    @if (att.type === 'image') {
-                      <div class="attachment-image-wrap">
-                        <img [src]="att.url" [alt]="att.name" class="attachment-image"
-                             (click)="$any($event.target).requestFullscreen?.() || $any($event.target).webkitRequestFullscreen?.()" />
-                      </div>
-                    } @else if (att.type === 'video') {
-                      <div class="attachment-video-wrap">
-                        <video [src]="att.url" controls class="attachment-video" preload="metadata"></video>
-                      </div>
-                    } @else if (att.type === 'audio') {
-                      <div class="attachment-audio-wrap">
-                        <mat-icon>audiotrack</mat-icon>
-                        <audio [src]="att.url" controls class="attachment-audio"></audio>
-                      </div>
-                    } @else {
-                      <a class="attachment-file" [href]="att.url" [download]="att.name" target="_blank">
-                        <mat-icon class="file-icon">{{ att.mimeType.includes('pdf') ? 'picture_as_pdf' : 'description' }}</mat-icon>
-                        <div class="file-details">
-                          <span class="file-name">{{ att.name }}</span>
-                          <span class="file-size">{{ formatFileSize(att.size) }}</span>
-                        </div>
-                        <mat-icon class="download-icon">download</mat-icon>
-                      </a>
-                    }
-                  }
-                }
-
-                <!-- Text content (skip for attachment-only messages with no caption) -->
-                @if (msg.content && msg.type !== 'attachment') {
-                  <p>{{ msg.content }}</p>
-                }
-                @if (msg.content && msg.type === 'attachment' && msg.attachments?.length && msg.content !== msg.attachments![0].name) {
-                  <!-- <p class="attachment-caption">{{ msg.content }}</p> -->
-                }
-
-                <!-- Timestamp + delivery status -->
-                <div class="msg-meta">
-                  <span class="msg-time">{{ msg.timestamp | date:'shortTime' }}</span>
-                  @if (msg.senderId === currentUserId()) {
-                    <mat-icon class="delivery-icon" [class]="deliveryClass(msg.deliveryStatus)">
-                      {{ deliveryIcon(msg.deliveryStatus) }}
-                    </mat-icon>
+          <div class="message-row" [id]="'msg-' + msg.id"
+               [class.mine]="isMine(msg)"
+               [class.selecting]="selecting()"
+               [class.selected]="selectedIds().has(msg.id)"
+               [class.highlighted]="highlightId() === msg.id"
+               (click)="onRowClick(msg, $event)">
+            @if (selecting()) {
+              <mat-checkbox class="row-check" [checked]="selectedIds().has(msg.id)" [disabled]="isLocal(msg)"
+                            (click)="$event.stopPropagation()" (change)="toggleSelected(msg)"
+                            aria-label="Select message"></mat-checkbox>
+            }
+            <div class="message-bubble" [class.sent]="isMine(msg)" [class.received]="!isMine(msg)">
+              @if (isDeleted(msg)) {
+                <!-- Deleted for everyone: the row stays, the content is gone -->
+                <div class="bubble-content deleted">
+                  <mat-icon>block</mat-icon>
+                  <span>{{ isMine(msg) ? 'You deleted this message' : 'This message was deleted' }}</span>
+                  <span class="msg-time deleted-time">{{ msg.timestamp | date:'shortTime' }}</span>
+                  @if (!selecting()) {
+                    <button type="button" class="msg-menu-btn" [matMenuTriggerFor]="msgMenu" [matMenuTriggerData]="{ msg: msg }"
+                            (click)="$event.stopPropagation()" aria-label="Message options">
+                      <mat-icon>expand_more</mat-icon>
+                    </button>
                   }
                 </div>
-              </div>
+              } @else {
+                <div class="bubble-content" [class.has-attachment]="msg.type === 'attachment'">
+                  @if (!selecting() && !isLocal(msg)) {
+                    <button type="button" class="msg-menu-btn" [matMenuTriggerFor]="msgMenu" [matMenuTriggerData]="{ msg: msg }"
+                            (click)="$event.stopPropagation()" aria-label="Message options" matTooltip="Options">
+                      <mat-icon>expand_more</mat-icon>
+                    </button>
+                  }
 
-              <!-- Delete own message -->
-              @if (msg.senderId === currentUserId() && !msg.deletedAt) {
-                <button mat-icon-button class="msg-delete-btn"
-                        (click)="deleteMessage(msg.id)" matTooltip="Delete message">
-                  <mat-icon>delete_outline</mat-icon>
-                </button>
+                  @if (msg.isForwarded) {
+                    <span class="forwarded-tag"><mat-icon>shortcut</mat-icon> Forwarded</span>
+                  }
+
+                  <!-- Quoted message (this one is a reply) -->
+                  @if (msg.replyTo; as q) {
+                    <button type="button" class="quote" [class.quote-mine]="isMine(q)"
+                            (click)="$event.stopPropagation(); selecting() ? toggleSelected(msg) : jumpTo(q.id)"
+                            [attr.aria-label]="'Go to the message from ' + authorOf(q.senderId)">
+                      <span class="quote-author">{{ authorOf(q.senderId) }}</span>
+                      <span class="quote-text">
+                        @if (summary(q).icon; as icon) { <mat-icon>{{ icon }}</mat-icon> }
+                        {{ summary(q).text }}
+                      </span>
+                    </button>
+                  }
+
+                  <!-- Icebreaker tag -->
+                  @if (msg.type === 'icebreaker') {
+                    <span class="icebreaker-tag">
+                      <mat-icon>auto_awesome</mat-icon> Icebreaker
+                    </span>
+                  }
+
+                  <!-- Attachments -->
+                  @if (msg.attachments?.length) {
+                    @for (att of msg.attachments; track att.id) {
+                      @if (att.type === 'image') {
+                        <div class="attachment-image-wrap">
+                          <img [src]="att.url" [alt]="att.name" class="attachment-image"
+                               (click)="$any($event.target).requestFullscreen?.() || $any($event.target).webkitRequestFullscreen?.()" />
+                        </div>
+                      } @else if (att.type === 'video') {
+                        <app-chat-video [url]="att.url" [title]="attName(att.name, att.url) || 'Video'" />
+                      } @else if (att.type === 'audio') {
+                        <app-chat-audio [url]="att.url"
+                                        [voice]="isVoice(att.name) || isVoice(att.url)"
+                                        [title]="isVoice(att.name) || isVoice(att.url) ? 'Voice message' : (attName(att.name, att.url) || 'Audio')" />
+                      } @else {
+                        <a class="attachment-file" [href]="att.url" [download]="attName(att.name, att.url)" target="_blank" rel="noopener">
+                          <app-file-badge [name]="attName(att.name, att.url) || att.url" [size]="32" />
+                          <div class="file-details">
+                            <span class="file-name">{{ attName(att.name, att.url) || 'File' }}</span>
+                            @if (att.size) {
+                              <span class="file-size">{{ formatFileSize(att.size) }}</span>
+                            }
+                          </div>
+                          <mat-icon class="download-icon">download</mat-icon>
+                        </a>
+                      }
+                    }
+                  }
+
+                  <!-- Text content (skip for attachment-only messages with no caption) -->
+                  @if (msg.content && msg.type !== 'attachment') {
+                    <p>{{ msg.content }}</p>
+                  }
+                  @if (msg.content && msg.type === 'attachment' && msg.attachments?.length && msg.content !== msg.attachments![0].name) {
+                    <!-- <p class="attachment-caption">{{ msg.content }}</p> -->
+                  }
+
+                  <!-- Timestamp + delivery status -->
+                  <div class="msg-meta">
+                    <span class="msg-time">{{ msg.timestamp | date:'shortTime' }}</span>
+                    @if (msg.senderId === currentUserId()) {
+                      <mat-icon class="delivery-icon" [class]="deliveryClass(msg.deliveryStatus)">
+                        {{ deliveryIcon(msg.deliveryStatus) }}
+                      </mat-icon>
+                    }
+                  </div>
+                </div>
               }
             </div>
-          }
+          </div>
         }
+
+        <!-- One menu for every message; the clicked message arrives as `msg`. -->
+        <mat-menu #msgMenu="matMenu" class="msg-menu" xPosition="before">
+          <ng-template matMenuContent let-msg="msg">
+            @if (canReply(msg)) {
+              <button mat-menu-item (click)="startReply(msg)"><mat-icon>reply</mat-icon> Reply</button>
+            }
+            @if (canCopy(msg)) {
+              <button mat-menu-item (click)="copy([msg])"><mat-icon>content_copy</mat-icon> Copy</button>
+            }
+            @if (canForward(msg)) {
+              <button mat-menu-item (click)="forward([msg])"><mat-icon>shortcut</mat-icon> Forward</button>
+            }
+            @if (msg.type === 'attachment' && !isDeleted(msg)) {
+              <button mat-menu-item (click)="download(msg)"><mat-icon>download</mat-icon> Download</button>
+            }
+            <button mat-menu-item (click)="startSelect(msg)"><mat-icon>check_box</mat-icon> Select</button>
+            <button mat-menu-item (click)="showInfo(msg)"><mat-icon>info_outline</mat-icon> Message info</button>
+            <mat-divider></mat-divider>
+            <button mat-menu-item class="danger-item" (click)="delete([msg])"><mat-icon>delete_outline</mat-icon> Delete</button>
+          </ng-template>
+        </mat-menu>
 
         <!-- Typing indicator -->
         @if (conv.isTyping) {
@@ -366,6 +448,23 @@
         </div>
       }
 
+      <!-- ── REPLYING TO ── -->
+      @if (replyTo(); as r) {
+        <div class="reply-bar" role="status">
+          <mat-icon class="reply-bar-icon">reply</mat-icon>
+          <div class="reply-bar-quote" [class.quote-mine]="isMine(r)">
+            <span class="quote-author">Replying to {{ isMine(r) ? 'yourself' : authorOf(r.senderId) }}</span>
+            <span class="quote-text">
+              @if (summary(r).icon; as icon) { <mat-icon>{{ icon }}</mat-icon> }
+              {{ summary(r).text }}
+            </span>
+          </div>
+          <button mat-icon-button (click)="replyTo.set(null)" matTooltip="Cancel reply (Esc)" aria-label="Cancel reply">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      }
+
       <!-- ── INPUT AREA ── -->
       <div class="message-input-area">
 
@@ -377,51 +476,79 @@
         <input #audioFileInput type="file" [accept]="acceptedFileTypes.audio"
                (change)="onFileSelected($event)" hidden />
 
-        <!-- Attach button -->
-        <button mat-icon-button [matMenuTriggerFor]="attachMenu" matTooltip="Attach file"
-                [disabled]="isUploading()">
-          <mat-icon>attach_file</mat-icon>
-        </button>
-        <mat-menu #attachMenu="matMenu" class="attach-menu">
-          <button mat-menu-item (click)="triggerFileInput('image')">
-            <mat-icon>image</mat-icon> Photo / Video
+        @if (recording()) {
+          <!-- Recording a voice message -->
+          <div class="recording-bar" role="status" aria-live="polite">
+            <button mat-icon-button class="rec-discard" (click)="cancelRecording()" matTooltip="Discard (Esc)" aria-label="Discard voice message">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span class="rec-timer">{{ clock(recElapsedMs() / 1000) }}</span>
+            <span class="rec-meter" aria-hidden="true">
+              @for (on of meterBars(); track $index) { <i [class.on]="on"></i> }
+            </span>
+            <span class="rec-hint" [class.warn]="recQuiet()">
+              {{ recQuiet() ? 'Can’t hear you. Is the mic muted?' : 'Recording…' }}
+            </span>
+          </div>
+          <button mat-icon-button class="send-btn" (click)="sendRecording()" matTooltip="Send voice message" aria-label="Send voice message">
+            <mat-icon>send</mat-icon>
           </button>
-          <button mat-menu-item (click)="triggerFileInput('doc')">
-            <mat-icon>description</mat-icon> Document
+        } @else {
+          <!-- Attach button -->
+          <button mat-icon-button [matMenuTriggerFor]="attachMenu" matTooltip="Attach file"
+                  [disabled]="isUploading()">
+            <mat-icon>attach_file</mat-icon>
           </button>
-          <button mat-menu-item (click)="triggerFileInput('audio')">
-            <mat-icon>audiotrack</mat-icon> Audio
-          </button>
-        </mat-menu>
+          <mat-menu #attachMenu="matMenu" class="attach-menu">
+            <button mat-menu-item (click)="triggerFileInput('image')">
+              <mat-icon>image</mat-icon> Photo / Video
+            </button>
+            <button mat-menu-item (click)="triggerFileInput('doc')">
+              <mat-icon>description</mat-icon> Document
+            </button>
+            <button mat-menu-item (click)="triggerFileInput('audio')">
+              <mat-icon>audiotrack</mat-icon> Audio
+            </button>
+          </mat-menu>
 
-        <!-- Icebreaker toggle -->
-        <button mat-icon-button (click)="showIcebreakers.set(!showIcebreakers())"
-                matTooltip="Icebreakers" [class.active]="showIcebreakers()">
-          <mat-icon>lightbulb</mat-icon>
-        </button>
+          <!-- Icebreaker toggle -->
+          <button mat-icon-button (click)="showIcebreakers.set(!showIcebreakers())"
+                  matTooltip="Icebreakers" [class.active]="showIcebreakers()">
+            <mat-icon>lightbulb</mat-icon>
+          </button>
 
-        <!-- Text input -->
-        <div class="text-wrap">
-          <textarea #messageInput
-                    class="message-textarea"
-                    placeholder="Type a message… (Shift+Enter for new line)"
-                    rows="3"
-                    [value]="messageText()"
-                    (input)="onMessageInput($event)"
-                    (keydown.enter)="onEnterKey($event)">
-          </textarea>
-          @if (isUploading()) {
-            <mat-progress-bar mode="indeterminate" class="upload-progress"></mat-progress-bar>
+          <!-- Text input -->
+          <div class="text-wrap">
+            <textarea #messageInput
+                      class="message-textarea"
+                      placeholder="Type a message… (Shift+Enter for new line)"
+                      rows="2"
+                      [value]="messageText()"
+                      (input)="onMessageInput($event)"
+                      (keydown.enter)="onEnterKey($event)">
+            </textarea>
+            @if (isUploading()) {
+              <mat-progress-bar mode="indeterminate" class="upload-progress"></mat-progress-bar>
+            }
+          </div>
+
+          @if (messageText().trim() || isUploading()) {
+            <button mat-icon-button class="send-btn"
+                    (click)="sendMessage()"
+                    [disabled]="!canSend() || isUploading()"
+                    matTooltip="Send (Enter)" aria-label="Send">
+              <mat-icon>send</mat-icon>
+            </button>
+          } @else {
+            <button mat-icon-button class="send-btn mic-btn"
+                    (click)="startRecording()"
+                    [disabled]="recStarting()"
+                    matTooltip="Record a voice message" aria-label="Record a voice message">
+              <mat-icon>mic</mat-icon>
+            </button>
           }
-        </div>
-
-        <!-- Send button -->
-        <button mat-icon-button class="send-btn"
-                (click)="sendMessage()"
-                [disabled]="!canSend() || isUploading()"
-                matTooltip="Send (Enter)">
-          <mat-icon>send</mat-icon>
-        </button>
+        }
       </div>
 
     } @else {

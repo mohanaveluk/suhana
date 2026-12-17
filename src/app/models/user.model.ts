@@ -240,7 +240,24 @@ export interface ChatMessage {
   deliveryStatus?: MessageDeliveryStatus;
   attachments?: ChatAttachment[];
   reactions?: MessageReaction[];
-  deletedAt?: Date;
+  /** Set when the sender deleted it for everyone; content and attachment are then withheld. */
+  deletedAt?: Date | null;
+  isDeleted?: boolean;
+  isForwarded?: boolean;
+  replyToId?: string | null;
+  /** The quoted message, when this one is a reply. */
+  replyTo?: ChatReplyPreview | null;
+  attachmentUrl?: string | null;
+}
+
+/** Mirrors suhana-api `chat.service.ts` ReplyPreview. */
+export interface ChatReplyPreview {
+  id: string;
+  senderId: string;
+  type: ChatMessage['type'];
+  content: string;
+  attachmentUrl: string | null;
+  isDeleted: boolean;
 }
 
 export interface InterestRequest {

@@ -307,8 +307,11 @@ export class ApiService {
     return this.http.post(`${this.baseUrl}/v1/chat/conversations`, { receiverId });
   }
 
-  sendMessage(conversationId: string, content: string, type = 'text'): Observable<any> {
-    return this.http.post(`${this.baseUrl}/v1/chat/conversations/${conversationId}/messages`, { content, type });
+  /** `replyToId` quotes an earlier message of the same conversation. */
+  sendMessage(conversationId: string, content: string, type = 'text', replyToId?: string): Observable<any> {
+    return this.http.post(`${this.baseUrl}/v1/chat/conversations/${conversationId}/messages`, {
+      content, type, ...(replyToId ? { replyToId } : {}),
+    });
   }
 
   markAsRead(conversationId: string): Observable<any> {
@@ -319,9 +322,10 @@ export class ApiService {
     return this.http.get<string[]>(`${this.baseUrl}/v1/chat/icebreakers`);
   }
 
-  sendAttachment(conversationId: string, file: File): Observable<any> {
+  sendAttachment(conversationId: string, file: File, replyToId?: string): Observable<any> {
     const formData = new FormData();
     formData.append('file', file, file.name);
+    if (replyToId) formData.append('replyToId', replyToId);
     return this.http.post(`${this.baseUrl}/v1/chat/conversations/${conversationId}/attachments`, formData);
   }
 
@@ -333,8 +337,26 @@ export class ApiService {
     return this.http.get(`${this.baseUrl}/v1/chat/conversations/${conversationId}/typing`);
   }
 
-  deleteMessage(conversationId: string, messageId: string): Observable<any> {
-    return this.http.delete(`${this.baseUrl}/v1/chat/conversations/${conversationId}/messages/${messageId}`);
+  /**
+   * Soft delete. `everyone` (sender only, within an hour of sending) leaves "This message was
+   * deleted" for both members; `me` hides the message from the caller only.
+   */
+  deleteMessage(conversationId: string, messageId: string, scope: 'everyone' | 'me' = 'everyone'): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/v1/chat/conversations/${conversationId}/messages/${messageId}`, {
+      params: { for: scope },
+    });
+  }
+
+  /** Deletes up to 100 messages of one conversation at once — all or nothing. */
+  deleteMessages(conversationId: string, messageIds: string[], scope: 'everyone' | 'me'): Observable<any> {
+    return this.http.post(`${this.baseUrl}/v1/chat/conversations/${conversationId}/messages/delete`, {
+      messageIds, for: scope,
+    });
+  }
+
+  /** Copies up to 10 messages into up to 5 conversations, marked as forwarded. */
+  forwardMessages(messageIds: string[], conversationIds: string[]): Observable<{ forwarded: number }> {
+    return this.http.post<{ forwarded: number }>(`${this.baseUrl}/v1/chat/messages/forward`, { messageIds, conversationIds });
   }
 
   // Interests

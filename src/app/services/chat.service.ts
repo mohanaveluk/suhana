@@ -3,11 +3,16 @@ import { ChatMessage, Conversation, User, UserProfile } from '../models/user.mod
 import { ApiService } from './api.service';
 import { WebSocketService, WS_EVENTS } from './websocket.service';
 import { firstValueFrom, Subscription } from 'rxjs';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { isVoiceMessage, replyPreviewOf } from '../pages/chat/message-actions.util';
+
+export type DeleteScope = 'everyone' | 'me';
 
 @Injectable({ providedIn: 'root' })
 export class ChatService {
   private readonly api = inject(ApiService);
   private readonly ws = inject(WebSocketService);
+  private readonly snackBar = inject(MatSnackBar);
 
   private readonly conversations = signal<Conversation[]>([]);
   private readonly messagesMap = signal<Map<string, ChatMessage[]>>(new Map());
@@ -323,20 +328,25 @@ export class ChatService {
     }
   }
 
-  async sendTextMessage(conversationId: string, senderId: string, receiverId: string, content: string, type: 'text' | 'icebreaker' = 'text'): Promise<void> {
+  async sendTextMessage(
+    conversationId: string, senderId: string, receiverId: string, content: string,
+    type: 'text' | 'icebreaker' = 'text', replyTo?: ChatMessage | null,
+  ): Promise<void> {
     const tempId = `msg_${Date.now()}`;
     const message: ChatMessage = {
       id: tempId, senderId, receiverId, content,
       timestamp: new Date(), isRead: false, type,
       deliveryStatus: 'sending',
+      replyToId: replyTo?.id ?? null,
+      replyTo: replyTo ? replyPreviewOf(replyTo) : null,
     };
 
     this.addMessageToMap(conversationId, message);
     this.updateConvLastMessage(conversationId, message);
 
     try {
-      const res = await firstValueFrom(this.api.sendMessage(conversationId, content, type));
-      const saved: ChatMessage = res?.data ?? res;
+      const res = await firstValueFrom(this.api.sendMessage(conversationId, content, type, replyTo?.id));
+      const saved: ChatMessage = this.normalizeMessage(res?.data ?? res);
       // Replace temp message with server response
       this.messagesMap.update(map => {
         const newMap = new Map(map);
@@ -358,7 +368,9 @@ export class ChatService {
     }
   }
 
-  async sendAttachment(conversationId: string, senderId: string, receiverId: string, file: File): Promise<void> {
+  async sendAttachment(
+    conversationId: string, senderId: string, receiverId: string, file: File, replyTo?: ChatMessage | null,
+  ): Promise<void> {
     const tempId = `msg_${Date.now()}`;
     const objectUrl = URL.createObjectURL(file);
     const attType = this.getAttachmentType(file.type, file.name);
@@ -370,13 +382,15 @@ export class ChatService {
         id: `att_${Date.now()}`, type: attType, url: objectUrl,
         name: file.name, size: file.size, mimeType: file.type,
       }],
+      replyToId: replyTo?.id ?? null,
+      replyTo: replyTo ? replyPreviewOf(replyTo) : null,
     };
 
     this.addMessageToMap(conversationId, message);
     this.updateConvLastMessage(conversationId, message);
 
     try {
-      const res = await firstValueFrom(this.api.sendAttachment(conversationId, file));
+      const res = await firstValueFrom(this.api.sendAttachment(conversationId, file, replyTo?.id));
       const saved: ChatMessage = this.normalizeMessage(res?.data ?? res);
       this.messagesMap.update(map => {
         const newMap = new Map(map);
@@ -401,16 +415,88 @@ export class ChatService {
     }
   }
 
-  async deleteMessage(conversationId: string, messageId: string): Promise<void> {
+  /**
+   * Soft-deletes messages (the API keeps the rows). `everyone` replaces them with "This message was
+   * deleted" for both members — sender only, within an hour of sending; `me` hides them from this
+   * member only. Applied at once; rolled back with the server's reason if the API refuses (it
+   * refuses the whole batch, never part of it).
+   */
+  async deleteMessages(conversationId: string, messageIds: string[], scope: DeleteScope): Promise<boolean> {
+    const ids = new Set(messageIds);
+    if (!ids.size) return false;
+    const before = this.messagesMap().get(conversationId) ?? [];
+    this.setMessages(conversationId, scope === 'everyone'
+      ? before.map(m => ids.has(m.id)
+        ? { ...m, deletedAt: new Date(), isDeleted: true, content: '', attachments: [], attachmentUrl: null, replyTo: null }
+        : m)
+      : before.filter(m => !ids.has(m.id)));
+    const lastAffected = this.conversations().some(c => c.id === conversationId && !!c.lastMessage && ids.has(c.lastMessage.id));
+
+    try {
+      await firstValueFrom(ids.size === 1
+        ? this.api.deleteMessage(conversationId, [...ids][0], scope)
+        : this.api.deleteMessages(conversationId, [...ids], scope));
+      if (lastAffected) void this.refreshConversations();
+      return true;
+    } catch (err: unknown) {
+      // Put back only what this call changed; other updates (new messages) stay.
+      const original = new Map(before.filter(m => ids.has(m.id)).map(m => [m.id, m]));
+      const current = this.messagesMap().get(conversationId) ?? [];
+      const restored = scope === 'everyone'
+        ? current.map(m => original.get(m.id) ?? m)
+        : [...current.filter(m => !ids.has(m.id)), ...original.values()]
+          .sort((x, y) => new Date(x.timestamp).getTime() - new Date(y.timestamp).getTime());
+      this.setMessages(conversationId, restored);
+      this.snackBar.open(this.errorMessage(err, "Couldn't delete. Please try again."), 'OK', { duration: 5000 });
+      return false;
+    }
+  }
+
+  /** Forwards messages into other conversations; returns how many copies were created, or null. */
+  async forwardMessages(messageIds: string[], conversationIds: string[]): Promise<number | null> {
+    try {
+      const res = await firstValueFrom(this.api.forwardMessages(messageIds, conversationIds));
+      const active = this.activeConversationId();
+      if (active && conversationIds.includes(active)) await this.loadMessages(active);
+      void this.refreshConversations();
+      return res?.forwarded ?? 0;
+    } catch (err: unknown) {
+      this.snackBar.open(this.errorMessage(err, "Couldn't forward. Please try again."), 'OK', { duration: 5000 });
+      return null;
+    }
+  }
+
+  /** Re-reads the chat list (last message, unread counts) without clearing it on failure. */
+  private async refreshConversations(): Promise<void> {
+    try {
+      const res = await firstValueFrom(this.api.getConversations());
+      const list: Conversation[] = res?.data ?? res;
+      if (!Array.isArray(list)) return;
+      // Keep live fields (typing/online) that the list endpoint doesn't carry.
+      const live = new Map(this.conversations().map(c => [c.id, c]));
+      const active = this.activeConversationId();
+      this.conversations.set(list.map(c => {
+        const old = live.get(c.id);
+        const merged = old ? { ...c, isTyping: old.isTyping, isOnline: old.isOnline ?? c.isOnline, lastSeen: old.lastSeen ?? c.lastSeen } : c;
+        // The open chat is being read, whatever the server's counter says.
+        return c.id === active ? { ...merged, unreadCount: 0 } : merged;
+      }));
+    } catch { /* keep the current list */ }
+  }
+
+  private setMessages(conversationId: string, msgs: ChatMessage[]): void {
     this.messagesMap.update(map => {
       const newMap = new Map(map);
-      const msgs = (newMap.get(conversationId) ?? []).map(m =>
-        m.id === messageId ? { ...m, deletedAt: new Date(), content: 'This message was deleted' } : m,
-      );
       newMap.set(conversationId, msgs);
       return newMap;
     });
-    this.api.deleteMessage(conversationId, messageId).subscribe({ error: () => {} });
+  }
+
+  private errorMessage(err: unknown, fallback: string): string {
+    const reason = (err as { error?: { message?: unknown } })?.error?.message;
+    if (typeof reason === 'string' && reason) return reason;
+    if (Array.isArray(reason) && typeof reason[0] === 'string') return reason[0];
+    return fallback;
   }
 
   sendTypingIndicator(conversationId: string, isTyping: boolean): void {
@@ -486,14 +572,16 @@ export class ChatService {
   }
 
   private getAttachmentType(mimeType: string, url = ''): 'image' | 'video' | 'audio' | 'document' {
+    // A voice message is audio even when recorded as WebM.
+    if (isVoiceMessage(url)) return 'audio';
     if (mimeType.startsWith('image/')) return 'image';
     if (mimeType.startsWith('video/')) return 'video';
     if (mimeType.startsWith('audio/')) return 'audio';
     // Fallback: infer from file extension when mimeType is missing
     const ext = url.split('?')[0].split('.').pop()?.toLowerCase() ?? '';
     if (['jpg','jpeg','png','gif','webp','svg','bmp'].includes(ext)) return 'image';
-    if (['mp4','webm','mov','avi','mkv'].includes(ext)) return 'video';
-    if (['mp3','wav','ogg','aac','flac'].includes(ext)) return 'audio';
+    if (['mp4','webm','mov','avi','mkv','3gp'].includes(ext)) return 'video';
+    if (['mp3','wav','ogg','aac','flac','m4a','opus'].includes(ext)) return 'audio';
     return 'document';
   }
 
@@ -505,6 +593,12 @@ export class ChatService {
    */
   private normalizeMessage(raw: unknown): ChatMessage {
     const msg = raw as ChatMessage & Record<string, unknown>;
+    if (!msg || typeof msg !== 'object') return msg;
+
+    // Deleted for everyone: the API withholds content and attachment.
+    if (msg.isDeleted || msg.deletedAt) {
+      return { ...msg, isDeleted: true, deletedAt: msg.deletedAt ?? new Date(), content: '', attachments: [], attachmentUrl: null, replyTo: null };
+    }
 
     // Already has a populated attachments array — nothing to do
     if (msg.attachments && (msg.attachments as unknown[]).length > 0) {

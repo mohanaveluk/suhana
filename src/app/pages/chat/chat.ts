@@ -1,6 +1,6 @@
 import {
   Component, ChangeDetectionStrategy, inject, signal, computed,
-  OnInit, OnDestroy, ViewChild, ElementRef, effect, DestroyRef,
+  OnInit, OnDestroy, ViewChild, ElementRef, effect, DestroyRef, HostListener,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -8,23 +8,40 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { MaterialModule } from '../../shared/modules/material.module';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatDialog } from '@angular/material/dialog';
 import { ChatService } from '../../services/chat.service';
 import { AuthService } from '../../services/auth.service';
 import { InterestService } from '../../services/interest.service';
 import { ApiService } from '../../services/api.service';
 import { CallingService } from '../../services/calling.service';
-import { Conversation, InterestRequest, CallType, MessageDeliveryStatus } from '../../models/user.model';
+import { Conversation, InterestRequest, CallType, MessageDeliveryStatus, ChatMessage, ChatReplyPreview } from '../../models/user.model';
+import { DeleteScope } from '../../services/chat.service';
+import {
+  MAX_FORWARD_MESSAGES, attachmentName, canCopy, canDeleteForEveryone, canForward, canReply,
+  isDeletedMessage, isLocalMessage, isVoiceMessage, messageSummary,
+} from './message-actions.util';
+import { ChatAudioComponent, ChatVideoComponent, FileBadgeComponent, formatClock } from './chat-media';
+import {
+  METER_CEIL_DB, METER_FLOOR_DB, MAX_VOICE_MESSAGE_MS, MIN_VOICE_MESSAGE_MS, SILENCE_DB,
+  VoiceRecorder, VoiceRecorderStartError, describeRecorderError,
+} from './voice-recorder';
+import {
+  DeleteMessagesDialogComponent, DeleteMessagesDialogData, DeleteMessagesDialogResult,
+  ForwardMessagesDialogComponent, ForwardMessagesDialogData,
+  MessageInfoDialogComponent, MessageInfoDialogData,
+  SendFilesDialogComponent, SendFilesDialogData,
+} from './message-dialogs';
 
 type SidebarTab = 'chats' | 'interests';
 
 const ACCEPTED_IMAGE_VIDEO = 'image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm';
 const ACCEPTED_DOCS = '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip';
-const ACCEPTED_AUDIO = 'audio/mpeg,audio/wav,audio/ogg,audio/aac';
+const ACCEPTED_AUDIO = 'audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/ogg,audio/aac,.m4a';
 
 @Component({
   selector: 'app-chat',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, DatePipe, MaterialModule, RouterLink],
+  imports: [FormsModule, DatePipe, MaterialModule, RouterLink, ChatVideoComponent, ChatAudioComponent, FileBadgeComponent],
   templateUrl: './chat.html',
   styleUrl: './chat.scss',
 })
@@ -35,6 +52,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   private readonly api = inject(ApiService);
   private readonly callingService = inject(CallingService);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly dialog = inject(MatDialog);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -42,6 +60,7 @@ export class ChatComponent implements OnInit, OnDestroy {
   @ViewChild('imageFileInput') private imageFileInput!: ElementRef<HTMLInputElement>;
   @ViewChild('docFileInput') private docFileInput!: ElementRef<HTMLInputElement>;
   @ViewChild('audioFileInput') private audioFileInput!: ElementRef<HTMLInputElement>;
+  @ViewChild('messageInput') private messageInputRef?: ElementRef<HTMLTextAreaElement>;
 
   // ─── Sidebar state ───
   protected readonly activeTab = signal<SidebarTab>('chats');
@@ -62,6 +81,54 @@ export class ChatComponent implements OnInit, OnDestroy {
   // ─── Premium modal ───
   protected readonly showPremiumModal = signal(false);
   protected readonly premiumModalReason = signal('');
+
+  // ─── Message actions (menu, reply, select, forward, delete, info) ───
+  /** The message being replied to; shown above the input box. */
+  protected readonly replyTo = signal<ChatMessage | null>(null);
+  protected readonly selectedIds = signal<ReadonlySet<string>>(new Set());
+  protected readonly selecting = computed(() => this.selectedIds().size > 0);
+  /** Briefly highlighted after jumping to a quoted message. */
+  protected readonly highlightId = signal<string | null>(null);
+  private highlightTimer: ReturnType<typeof setTimeout> | null = null;
+  protected readonly selectedMessages = computed(() => {
+    const ids = this.selectedIds();
+    return this.messages().filter(m => ids.has(m.id));
+  });
+  protected readonly selectionCanReply = computed(() =>
+    this.selectedMessages().length === 1 && canReply(this.selectedMessages()[0]));
+  protected readonly selectionCanCopy = computed(() => this.selectedMessages().some(canCopy));
+  protected readonly selectionCanForward = computed(() => {
+    const msgs = this.selectedMessages();
+    return msgs.length > 0 && msgs.length <= MAX_FORWARD_MESSAGES && msgs.every(canForward);
+  });
+  protected readonly canReply = canReply;
+  protected readonly canCopy = canCopy;
+  protected readonly canForward = canForward;
+  protected readonly isDeleted = isDeletedMessage;
+  protected readonly isLocal = isLocalMessage;
+  protected readonly summary = messageSummary;
+
+  // ─── Voice message recording ───
+  private recorder: VoiceRecorder | null = null;
+  private recTimer: ReturnType<typeof setInterval> | null = null;
+  protected readonly recording = signal(false);
+  /** Starting: waiting for the microphone permission prompt. */
+  protected readonly recStarting = signal(false);
+  protected readonly recElapsedMs = signal(0);
+  protected readonly recLevelDb = signal(-100);
+  /** No sound for 2 s or more: probably a muted or wrong microphone. */
+  protected readonly recQuiet = signal(false);
+  private recPeakDb = -100;
+  private recQuietSince = 0;
+  /** Five bars lit by the current level, like the app's meter. */
+  protected readonly meterBars = computed(() => {
+    const db = this.recLevelDb();
+    const lit = Math.round(((db - METER_FLOOR_DB) / (METER_CEIL_DB - METER_FLOOR_DB)) * 5);
+    return [0, 1, 2, 3, 4].map(i => i < lit);
+  });
+  protected readonly clock = formatClock;
+  protected readonly isVoice = isVoiceMessage;
+  protected readonly attName = attachmentName;
 
   // ─── Phone reveal ───
   protected readonly revealedPhone = signal<string | null>(null);
@@ -125,12 +192,13 @@ export class ChatComponent implements OnInit, OnDestroy {
   };
 
   constructor() {
-    // Scroll to bottom whenever messages change
+    // Scroll to the bottom when a message arrives at the end — not when one is deleted or selected.
+    let lastId: string | undefined;
     effect(() => {
       const msgs = this.messages();
-      if (msgs.length > 0) {
-        setTimeout(() => this.scrollToBottom(), 50);
-      }
+      const id = msgs[msgs.length - 1]?.id;
+      if (id && id !== lastId) setTimeout(() => this.scrollToBottom(), 50);
+      lastId = id;
     });
   }
 
@@ -182,12 +250,17 @@ export class ChatComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.cancelRecording();
     if (this.typingTimer) clearTimeout(this.typingTimer);
+    if (this.highlightTimer) clearTimeout(this.highlightTimer);
     this.chatService.disconnectWebSocket();
   }
 
   async openConversation(conv: Conversation): Promise<void> {
+    this.cancelRecording();
     this.activeConv.set(conv);
+    this.replyTo.set(null);
+    this.selectedIds.set(new Set());
     this.mobileSidebarOpen.set(false);
     this.isLoadingMessages.set(true);
     this.revealedPhone.set(null);
@@ -206,11 +279,13 @@ export class ChatComponent implements OnInit, OnDestroy {
     const conv = this.activeConv()!;
     const partnerId = conv.partnerProfile?.userId ?? conv.participants.find(p => p !== this.currentUserId()) ?? '';
 
+    const replyTo = this.replyTo();
     this.messageText.set('');
+    this.replyTo.set(null);
     this.showIcebreakers.set(false);
     this.stopTypingIndicator(conv.id);
 
-    await this.chatService.sendTextMessage(conv.id, this.currentUserId(), partnerId, text);
+    await this.chatService.sendTextMessage(conv.id, this.currentUserId(), partnerId, text, 'text', replyTo);
   }
 
   async sendIcebreaker(text: string): Promise<void> {
@@ -256,19 +331,31 @@ export class ChatComponent implements OnInit, OnDestroy {
 
     const conv = this.activeConv()!;
     const partnerId = conv.partnerProfile?.userId ?? conv.participants.find(p => p !== this.currentUserId()) ?? '';
-    this.isUploading.set(true);
+    const picked = Array.from(files);
+    input.value = '';
+    const tooBig = picked.filter(f => f.size > 25 * 1024 * 1024);
+    tooBig.forEach(f => this.snackBar.open(`${f.name} is over the 25 MB limit`, 'OK', { duration: 3000 }));
+    const toSend = picked.filter(f => f.size <= 25 * 1024 * 1024 && f.size > 0);
+    if (!toSend.length) return;
 
+    const confirmed = await new Promise<boolean | undefined>(resolve =>
+      this.dialog.open<SendFilesDialogComponent, SendFilesDialogData, boolean>(SendFilesDialogComponent, {
+        data: { files: toSend, partnerName: conv.partnerProfile?.firstName ?? 'them' },
+        autoFocus: 'dialog', width: '460px', maxWidth: '95vw',
+      }).afterClosed().subscribe(resolve));
+    if (!confirmed || this.activeConv()?.id !== conv.id) return;
+
+    this.isUploading.set(true);
+    // A reply applies to the first file only, as in other chat apps.
+    let replyTo = this.replyTo();
+    this.replyTo.set(null);
     try {
-      for (const file of Array.from(files)) {
-        if (file.size > 25 * 1024 * 1024) {
-          this.snackBar.open(`${file.name} exceeds 25MB limit`, 'OK', { duration: 3000 });
-          continue;
-        }
-        await this.chatService.sendAttachment(conv.id, this.currentUserId(), partnerId, file);
+      for (const file of toSend) {
+        await this.chatService.sendAttachment(conv.id, this.currentUserId(), partnerId, file, replyTo);
+        replyTo = null;
       }
     } finally {
       this.isUploading.set(false);
-      input.value = '';
     }
   }
 
@@ -333,10 +420,265 @@ export class ChatComponent implements OnInit, OnDestroy {
     }
   }
 
-  async deleteMessage(messageId: string): Promise<void> {
+  // ─── Message actions ───
+
+  isMine(m: { senderId: string }): boolean {
+    return m.senderId === this.currentUserId();
+  }
+
+  /** "You" or the partner's first name, for quotes and the reply bar. */
+  authorOf(senderId: string): string {
+    if (senderId === this.currentUserId()) return 'You';
+    return this.activeConv()?.partnerProfile?.firstName ?? 'Them';
+  }
+
+  quoteSummary(q: ChatReplyPreview): string {
+    return messageSummary(q).text;
+  }
+
+  startReply(m: ChatMessage): void {
+    if (!canReply(m)) return;
+    this.replyTo.set(m);
+    this.selectedIds.set(new Set());
+    setTimeout(() => this.messageInputRef?.nativeElement.focus());
+  }
+
+  async copy(msgs: ChatMessage[]): Promise<void> {
+    const texts = msgs.filter(canCopy).map(m => m.content);
+    if (!texts.length) return;
+    try {
+      await navigator.clipboard.writeText(texts.join('\n'));
+      this.selectedIds.set(new Set());
+      this.snackBar.open(texts.length === 1 ? 'Message copied' : `${texts.length} messages copied`, undefined, { duration: 2000 });
+    } catch {
+      this.snackBar.open("Couldn't copy — your browser blocked clipboard access.", 'OK', { duration: 4000 });
+    }
+  }
+
+  startSelect(m: ChatMessage): void {
+    if (isLocalMessage(m)) return;
+    this.selectedIds.set(new Set([m.id]));
+  }
+
+  toggleSelected(m: ChatMessage): void {
+    if (isLocalMessage(m)) return;
+    this.selectedIds.update(set => {
+      const next = new Set(set);
+      if (!next.delete(m.id)) next.add(m.id);
+      return next;
+    });
+  }
+
+  clearSelection(): void {
+    this.selectedIds.set(new Set());
+  }
+
+  /** While selecting, a click anywhere on a message row ticks or unticks it. */
+  onRowClick(m: ChatMessage, event: Event): void {
+    if (!this.selecting()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.toggleSelected(m);
+  }
+
+  deleteFromSelection(): void {
+    void this.delete(this.selectedMessages());
+  }
+
+  async delete(msgs: ChatMessage[]): Promise<void> {
     const conv = this.activeConv();
-    if (!conv) return;
-    await this.chatService.deleteMessage(conv.id, messageId);
+    const list = msgs.filter(m => !isLocalMessage(m));
+    if (!conv || !list.length) return;
+    const me = this.currentUserId();
+    const data: DeleteMessagesDialogData = {
+      count: list.length,
+      canDeleteForEveryone: list.every(m => canDeleteForEveryone(m, me)),
+    };
+    const scope = await new Promise<DeleteMessagesDialogResult>(resolve =>
+      this.dialog.open<DeleteMessagesDialogComponent, DeleteMessagesDialogData, DeleteScope>(
+        DeleteMessagesDialogComponent, { data, autoFocus: 'dialog', maxWidth: '440px' },
+      ).afterClosed().subscribe(resolve));
+    if (!scope) return;
+    const ids = list.map(m => m.id);
+    this.selectedIds.set(new Set());
+    if (this.replyTo() && ids.includes(this.replyTo()!.id)) this.replyTo.set(null);
+    const ok = await this.chatService.deleteMessages(conv.id, ids, scope);
+    if (ok) {
+      this.snackBar.open(
+        ids.length === 1 ? 'Message deleted' : `${ids.length} messages deleted`,
+        undefined, { duration: 2000 },
+      );
+    }
+  }
+
+  async forward(msgs: ChatMessage[]): Promise<void> {
+    const list = msgs.filter(canForward);
+    if (!list.length) return;
+    if (list.length > MAX_FORWARD_MESSAGES) {
+      this.snackBar.open(`You can forward up to ${MAX_FORWARD_MESSAGES} messages at a time.`, 'OK', { duration: 4000 });
+      return;
+    }
+    const data: ForwardMessagesDialogData = {
+      count: list.length,
+      conversations: this.chatService.allConversations(),
+    };
+    const targets = await new Promise<string[] | undefined>(resolve =>
+      this.dialog.open<ForwardMessagesDialogComponent, ForwardMessagesDialogData, string[]>(
+        ForwardMessagesDialogComponent, { data, autoFocus: 'dialog', width: '480px', maxWidth: '95vw' },
+      ).afterClosed().subscribe(resolve));
+    if (!targets?.length) return;
+    this.selectedIds.set(new Set());
+    const sent = await this.chatService.forwardMessages(list.map(m => m.id), targets);
+    if (sent !== null) {
+      this.snackBar.open(
+        targets.length === 1 ? 'Forwarded' : `Forwarded to ${targets.length} chats`,
+        undefined, { duration: 2500 },
+      );
+    }
+  }
+
+  showInfo(m: ChatMessage): void {
+    this.dialog.open<MessageInfoDialogComponent, MessageInfoDialogData>(MessageInfoDialogComponent, {
+      data: {
+        message: m,
+        mine: this.isMine(m),
+        partnerName: this.activeConv()?.partnerProfile?.firstName ?? 'them',
+      },
+      autoFocus: 'dialog',
+    });
+  }
+
+  /** Saves an attachment. Fetched as a blob so cross-origin files keep their name. */
+  async download(m: ChatMessage): Promise<void> {
+    const att = m.attachments?.[0];
+    const url = att?.url ?? m.attachmentUrl;
+    if (!url) return;
+    const name = att?.name || messageSummary(m).text || 'attachment';
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(String(res.status));
+      const blobUrl = URL.createObjectURL(await res.blob());
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 10_000);
+    } catch {
+      // The storage host may not allow fetches from this site; open it instead.
+      window.open(url, '_blank', 'noopener');
+    }
+  }
+
+  /** Scrolls to a quoted message and highlights it for a moment. */
+  jumpTo(id: string): void {
+    const el = document.getElementById(`msg-${id}`);
+    if (!el) {
+      this.snackBar.open('That message is no longer in this chat.', undefined, { duration: 2500 });
+      return;
+    }
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    this.highlightId.set(id);
+    if (this.highlightTimer) clearTimeout(this.highlightTimer);
+    this.highlightTimer = setTimeout(() => this.highlightId.set(null), 1600);
+  }
+
+  // ─── Voice messages ───
+
+  async startRecording(): Promise<void> {
+    if (this.recording() || this.recStarting() || !this.activeConv()) return;
+    const recorder = new VoiceRecorder();
+    this.recStarting.set(true);
+    try {
+      await recorder.start();
+    } catch (e: unknown) {
+      this.recStarting.set(false);
+      const reason = e instanceof VoiceRecorderStartError ? e.reason : 'failed';
+      this.snackBar.open(describeRecorderError(reason), 'OK', { duration: 8000 });
+      return;
+    }
+    this.recStarting.set(false);
+    this.recorder = recorder;
+    this.recPeakDb = -100;
+    this.recQuietSince = Date.now();
+    this.recElapsedMs.set(0);
+    this.recLevelDb.set(-100);
+    this.recQuiet.set(false);
+    this.recording.set(true);
+    this.recTimer = setInterval(() => this.onRecordingTick(), 250);
+  }
+
+  private onRecordingTick(): void {
+    const rec = this.recorder;
+    if (!rec) return;
+    const db = rec.level();
+    this.recLevelDb.set(db);
+    this.recPeakDb = Math.max(this.recPeakDb, db);
+    if (db >= SILENCE_DB) this.recQuietSince = Date.now();
+    this.recQuiet.set(Date.now() - this.recQuietSince >= 2000);
+    this.recElapsedMs.set(rec.elapsedMs);
+    if (rec.elapsedMs >= MAX_VOICE_MESSAGE_MS) void this.sendRecording();
+  }
+
+  /** Sends the recording at once — no extra confirmation, as in WhatsApp. */
+  async sendRecording(): Promise<void> {
+    const rec = this.recorder;
+    const conv = this.activeConv();
+    if (!rec) return;
+    const peak = this.recPeakDb;
+    this.stopRecordingUi();
+    const result = await rec.stop();
+    if (!result || !conv) return;
+    if (result.durationMs < MIN_VOICE_MESSAGE_MS) {
+      this.snackBar.open('That was too short to send. Record for at least a second.', 'OK', { duration: 4000 });
+      return;
+    }
+    if (peak < SILENCE_DB) {
+      this.snackBar.open(
+        'No sound was picked up, so the voice message wasn’t sent. Check that the microphone isn’t muted or being used by another app, then try again.',
+        'OK', { duration: 8000 },
+      );
+      return;
+    }
+    const partnerId = conv.partnerProfile?.userId ?? conv.participants.find(p => p !== this.currentUserId()) ?? '';
+    const replyTo = this.replyTo();
+    this.replyTo.set(null);
+    this.showIcebreakers.set(false);
+    await this.chatService.sendAttachment(conv.id, this.currentUserId(), partnerId, result.file, replyTo);
+  }
+
+  /** Discards a recording in progress (🗑, Esc, leaving the page or the chat). */
+  cancelRecording(): void {
+    if (!this.recorder) return;
+    this.recorder.cancel();
+    this.stopRecordingUi();
+  }
+
+  private stopRecordingUi(): void {
+    if (this.recTimer) clearInterval(this.recTimer);
+    this.recTimer = null;
+    this.recorder = null;
+    this.recording.set(false);
+    this.recQuiet.set(false);
+  }
+
+  /** Leaving the page mid-recording discards it, like leaving the app. */
+  @HostListener('document:visibilitychange')
+  onVisibilityChange(): void {
+    if (document.visibilityState === 'hidden' && this.recorder) {
+      this.cancelRecording();
+      this.snackBar.open('Recording discarded because you left the page.', 'OK', { duration: 4000 });
+    }
+  }
+
+  /** Esc discards a recording, leaves selection, then cancels a reply (when no dialog or menu is open). */
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.dialog.openDialogs.length) return;
+    if (this.recorder) this.cancelRecording();
+    else if (this.selecting()) this.clearSelection();
+    else if (this.replyTo()) this.replyTo.set(null);
   }
 
   toggleSearch(): void {
