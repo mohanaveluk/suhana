@@ -21,17 +21,73 @@
     margin-bottom: 8px;
   }
 
-  p { color: var(--suhana-text-secondary); font-size: 1.05rem; }
+  p { color: var(--suhana-text-secondary); font-size: 1.05rem; margin: 0; }
+
+  .premium-brand-tagline {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--suhana-maroon);
+    margin-bottom: 6px;
+  }
+}
+
+// ─── Launch offer ───
+.launch-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 720px;
+  margin: -24px auto 28px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--dk-surface-2, linear-gradient(135deg, #fffaeb 0%, #f8edd2 100%));
+  border: 1px solid var(--dk-border, #e8d29c);
+
+  &__tile { --mb-size: 36px; }
+  p { margin: 0; font-size: 0.92rem; color: var(--app-text-primary, #3d2c2e); }
+}
+
+// ─── Monthly / yearly switch ───
+.billing-switch {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 36px;
+
+  mat-button-toggle-group {
+    border-radius: 999px;
+    border-color: var(--app-border, #f0d4d8);
+  }
+
+  .mat-button-toggle {
+    min-width: 120px;
+    font-weight: 600;
+  }
+
+  .mat-button-toggle-checked {
+    background: var(--app-brand-fill, #800020);
+    color: #fff;
+  }
+
+  .billing-save {
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: #e8d5a0;
+    color: #5c3d00;
+  }
 }
 
 .plans-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  margin-bottom: 64px;
+  margin-bottom: 20px;
+  align-items: stretch;
 
-  @media (max-width: 1100px) { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 600px) { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto 64px; }
+  @media (max-width: 960px) { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto 20px; }
 }
 
 .plan-card {
@@ -61,8 +117,65 @@
     border-color: var(--suhana-maroon) !important;
   }
 
-  mat-card-header { padding: 24px 24px 0; }
-  mat-card-title { font-size: 1.2rem; color: var(--suhana-maroon); }
+  mat-card-header {
+    padding: 12px 24px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  mat-card-title { font-size: 1.2rem; color: var(--suhana-maroon); margin: 4px 0 0; }
+  .plan-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 26px 24px 0;
+  }
+  .plan-badge { --mb-size: 52px; }
+  .plan-level {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--suhana-text-secondary);
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--app-border, #f0d4d8);
+  }
+  .plan-name {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800 !important;
+  }
+  .plan-headline {
+    margin: 0 !important;
+    font-weight: 600;
+    color: var(--suhana-rose-gold) !important;
+  }
+  .plan-description {
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--suhana-text-primary);
+  }
+  .plan-tagline {
+    margin: 0 !important;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--suhana-text-secondary);
+  }
+  .current-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px 2px 6px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--app-brand-fill, #800020);
+    mat-icon { font-size: 14px; width: 14px; height: 14px; }
+  }
   mat-card-content { flex: 1; padding: 16px 24px; }
   mat-card-actions { padding: 0 24px 24px; }
 }
@@ -104,6 +217,79 @@
     font-size: 0.85rem;
     color: var(--suhana-text-secondary);
     margin-left: 4px;
+  }
+
+  .price-was {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--suhana-text-secondary);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    margin-right: 8px;
+  }
+}
+
+.price-note {
+  margin: -18px 0 18px;
+  font-size: 0.8rem;
+  color: var(--suhana-text-secondary);
+}
+
+.price-disclaimer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 56px;
+  font-size: 0.85rem;
+  color: var(--suhana-text-secondary);
+
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+}
+
+// ─── Royal Concierge ───
+.concierge {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 36px 40px;
+  margin-bottom: 56px;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(135deg, #2c0511 0%, #5c0018 55%, #800020 100%);
+  border: 1.5px solid #c9a84c;
+  box-shadow: 0 12px 40px rgba(92, 0, 24, 0.25);
+
+  @media (max-width: 760px) { grid-template-columns: 1fr; padding: 28px 22px; }
+
+  h2 { color: #f6e3b0; font-size: 1.8rem; margin: 4px 0; letter-spacing: 1px; }
+
+  &__eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #e8d5a0;
+  }
+  &__headline { margin: 0 0 10px; font-weight: 500; color: #fff4dc; }
+  &__text { margin: 0 0 18px; line-height: 1.55; color: #f3d9df; font-size: 0.92rem; }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+    mat-icon { color: #e8d5a0; }
   }
 }
 
@@ -167,4 +353,9 @@
 
   h3 { font-size: 1rem; color: var(--suhana-maroon); margin-bottom: 8px; }
   p { font-size: 0.85rem; color: var(--suhana-text-secondary); line-height: 1.5; }
+}
+
+.concierge__btn.suhana-btn-primary {
+  background: linear-gradient(135deg, #e8d5a0, #c9a84c) !important;
+  color: #3e2a00 !important;
 }

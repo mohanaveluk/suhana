@@ -13,10 +13,7 @@
         </div>
         <div class="header-info">
           <h1>{{ p.firstName }} {{ p.lastName }}</h1>
-          <span class="membership-badge membership-badge--{{ membership() }}">
-            <mat-icon class="membership-badge__icon">{{ membershipIcon(membership()) }}</mat-icon>
-            {{ membership() | titlecase }} Member
-          </span>
+          <app-membership-badge class="membership-badge" [tier]="membership()" variant="chip" />
           <p class="profile-meta">{{ p.age }} yrs &middot; {{ p.height }} &middot; {{ p.location.city }}, {{ p.location.state }}</p>
           <p class="profile-profession">{{ p.occupation.title }} at {{ p.occupation.company }}</p>
 
@@ -63,39 +60,34 @@
     <!-- ── Membership Banner ── -->
     <div class="membership-card membership-card--{{ membership() }}">
       <div class="mc-shimmer"></div>
-      <div class="mc-icon-wrap">
-        <mat-icon class="mc-icon">{{ membershipIcon(membership()) }}</mat-icon>
-      </div>
+      <app-membership-badge class="mc-icon-wrap" [tier]="membership()" variant="tile" />
       <div class="mc-body">
-        <div class="mc-tier">{{ membership() | titlecase }} Member</div>
+        <div class="mc-tier">{{ membershipInfo().label }} Member</div>
+        <div class="mc-tagline">{{ membershipInfo().tagline }}</div>
         <div class="mc-perks">
           @switch (membership()) {
-            @case ('platinum') {
+            @case ('prestige') {
               <span>Unlimited matches &middot; Video &amp; audio calls &middot; Phone reveal &middot; Priority support &middot; All features unlocked</span>
             }
-            @case ('gold') {
-              <span>50 interests/month &middot; Audio calls &middot; Advanced filters &middot; Phone reveal &middot; Profile boost</span>
-            }
-            @case ('silver') {
-              <span>20 interests/month &middot; Profile boost &middot; Basic filters &middot; Priority match visibility</span>
+            @case ('signature') {
+              <span>AI horoscope match &middot; Audio calls &middot; Advanced filters &middot; Phone reveal &middot; Profile boost</span>
             }
             @default {
-              <span>Limited access — upgrade to connect with more profiles and unlock premium features</span>
+              <span>Upgrade to Signature to unlock the AI horoscope match, calls and phone numbers</span>
             }
           }
         </div>
       </div>
       <div class="mc-actions">
-        @if (membership() === 'platinum') {
+        @if (membershipUpgrade(); as next) {
+          <button mat-raised-button class="mc-upgrade-btn mc-upgrade-btn--{{ next.id }}"
+                  routerLink="/premium">
+            Go {{ next.label }}
+          </button>
+        } @else {
           <div class="mc-active-badge">
             <mat-icon>verified</mat-icon> Active
           </div>
-        } @else {
-          <button mat-raised-button class="mc-upgrade-btn mc-upgrade-btn--{{ membershipUpgradeTarget(membership()) }}"
-                  routerLink="/premium">
-            <mat-icon>{{ membershipIcon(membershipUpgradeTarget(membership())) }}</mat-icon>
-            Go {{ membershipUpgradeTarget(membership()) | titlecase }}
-          </button>
         }
       </div>
     </div>

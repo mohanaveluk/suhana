@@ -1,33 +1,90 @@
 <div class="premium-page suhana-container">
   <div class="premium-header">
-    <mat-icon class="crown-icon">star</mat-icon>
-    <h1>Premium Membership</h1>
-    <p>Unlock premium features and find your perfect match faster</p>
+    <mat-icon class="crown-icon">workspace_premium</mat-icon>
+    <h1>Membership Plans</h1>
+    <p class="premium-brand-tagline">Where Traditions Meet Timeless Connections.</p>
+    <p>Choose the membership that suits your journey.</p>
+  </div>
+
+  @if (launchFreeTier) {
+    <div class="launch-banner" role="note">
+      <app-membership-badge [tier]="launchFreeTier" variant="tile" class="launch-banner__tile" />
+      <p>
+        <strong>Launch offer:</strong> every member enjoys
+        {{ tierInfo(launchFreeTier).label }} free while Aurora is in its launch period.
+      </p>
+    </div>
+  }
+
+  <!-- Monthly / yearly -->
+  <div class="billing-switch">
+    <mat-button-toggle-group [value]="billing()" (change)="billing.set($event.value)"
+                             hideSingleSelectionIndicator aria-label="Billing period">
+      <mat-button-toggle value="monthly">Monthly</mat-button-toggle>
+      <mat-button-toggle value="yearly">
+        Yearly
+        @if (yearlySaving > 0) {
+          <span class="billing-save">Save {{ yearlySaving }}%</span>
+        }
+      </mat-button-toggle>
+    </mat-button-toggle-group>
   </div>
 
   <div class="plans-grid">
-    @for (plan of plans(); track plan.id) {
-      <mat-card class="plan-card" appearance="outlined"
+    @for (plan of plans(); track plan.id; let i = $index) {
+      <mat-card class="plan-card plan-card--{{ tierOf(plan) }}" appearance="outlined"
                 [class.popular]="plan.isPopular"
                 [class.selected]="selectedPlan() === plan.id">
         @if (plan.isPopular) {
           <div class="popular-badge">Most Popular</div>
         }
 
+        <div class="plan-top">
+          <app-membership-badge class="plan-badge" [tier]="plan.tier" variant="tile" />
+          <span class="plan-level">Tier {{ tierInfo(plan.tier).rank + 1 }}</span>
+        </div>
         <mat-card-header>
-          <mat-card-title>{{ plan.name }}</mat-card-title>
+          <mat-card-title class="plan-name">{{ tierInfo(plan.tier).label }}</mat-card-title>
+          <mat-card-subtitle class="plan-headline">{{ tierInfo(plan.tier).headline }}</mat-card-subtitle>
+          @if (currentTier() === tierOf(plan)) {
+            <span class="current-chip"><mat-icon>check</mat-icon> Your plan</span>
+          }
         </mat-card-header>
 
         <mat-card-content>
+          <p class="plan-description">{{ tierInfo(plan.tier).description }}</p>
+          <p class="plan-tagline">{{ tierInfo(plan.tier).tagline }}</p>
+
           <div class="price-section">
-            @if (plan.price === 0) {
+            @if (listPrice(plan) === 0) {
               <span class="price">Free</span>
+            } @else if (isLaunchFree(plan)) {
+              <span class="price-was" [attr.aria-label]="'Was ₹' + listPrice(plan) + ' per ' + periodLabel()">
+                &#8377;{{ listPrice(plan) | number:'1.0-0' }}
+              </span>
+              <span class="price-currency">&#8377;</span>
+              <span class="price">0</span>
+              <span class="price-duration">/ {{ periodLabel() }}</span>
             } @else {
               <span class="price-currency">&#8377;</span>
-              <span class="price">{{ plan.price }}</span>
-              <span class="price-duration">/ {{ plan.duration }}</span>
+              <span class="price">{{ listPrice(plan) | number:'1.0-0' }}</span>
+              <span class="price-duration">/ {{ periodLabel() }}</span>
             }
           </div>
+          <p class="price-note">
+            @if (isLaunchFree(plan)) {
+              Free during our launch
+            } @else if (listPrice(plan) > 0 && billing() === 'yearly') {
+              That's &#8377;{{ perMonthOfYearly(plan) | number:'1.0-0' }} a month
+              @if (yearlySavingPercent(tierOf(plan)) > 0) {
+                · save {{ yearlySavingPercent(tierOf(plan)) }}%
+              }
+            } @else if (listPrice(plan) > 0) {
+              Billed monthly
+            } @else {
+              Always free
+            }
+          </p>
 
           <ul class="feature-list">
             @for (feature of plan.features; track feature) {
@@ -40,22 +97,55 @@
         </mat-card-content>
 
         <mat-card-actions>
-          <button mat-raised-button
-                  [class.suhana-btn-primary]="plan.isPopular"
-                  [class.suhana-btn-outline]="!plan.isPopular"
-                  [disabled]="plan.price.toString() === '0' || plan.price.toString() === '0.00'"
-                  (click)="selectPlan(plan)"
-                  class="plan-btn">
-            @if (plan.price === 0) {
-              Current Plan
-            } @else {
-              Choose {{ plan.name }}
-            }
-          </button>
+          @if (currentTier() === tierOf(plan)) {
+            <button mat-raised-button class="plan-btn suhana-btn-outline" disabled>Current Plan</button>
+          } @else if (isFree(plan) && !isSignedIn()) {
+            <a mat-raised-button class="plan-btn"
+               [class.suhana-btn-primary]="plan.isPopular"
+               [class.suhana-btn-outline]="!plan.isPopular"
+               routerLink="/register">Register free</a>
+          } @else if (isFree(plan)) {
+            <button mat-raised-button class="plan-btn suhana-btn-outline" disabled>Included free</button>
+          } @else {
+            <button mat-raised-button class="plan-btn"
+                    [class.suhana-btn-primary]="plan.isPopular"
+                    [class.suhana-btn-outline]="!plan.isPopular"
+                    (click)="selectPlan(plan)">
+              Choose {{ tierInfo(plan.tier).label }}
+            </button>
+          }
         </mat-card-actions>
       </mat-card>
     }
   </div>
+
+  <p class="price-disclaimer">
+    <mat-icon aria-hidden="true">info</mat-icon>
+    Prices will be subject to change. All prices are in Indian Rupees.
+  </p>
+
+  <!-- Royal Concierge: an invitation-only service above the memberships -->
+  <section class="concierge" aria-labelledby="concierge-title">
+    <div class="concierge__intro">
+      <span class="concierge__eyebrow">Invitation only</span>
+      <h2 id="concierge-title">Royal Concierge</h2>
+      <p class="concierge__headline">Personalized Matchmaking Management</p>
+      <p class="concierge__text">
+        An additional concierge service for families who want dedicated, hands-on support —
+        offered by invitation, alongside any membership.
+      </p>
+      <a mat-raised-button class="suhana-btn-primary concierge__btn" routerLink="/contact">
+        Request an invitation
+      </a>
+    </div>
+    <ul class="concierge__list">
+      <li><mat-icon>support_agent</mat-icon> Dedicated relationship manager</li>
+      <li><mat-icon>auto_awesome</mat-icon> Curated potential matches</li>
+      <li><mat-icon>handshake</mat-icon> Personal matchmaking assistance</li>
+      <li><mat-icon>lock</mat-icon> Confidential and priority service</li>
+      <li><mat-icon>diversity_3</mat-icon> Family coordination, where requested</li>
+    </ul>
+  </section>
 
   <!-- Benefits Section -->
   <div class="benefits-section">

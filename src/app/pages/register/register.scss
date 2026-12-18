@@ -281,3 +281,13 @@
 ::ng-deep .mat-step-header {
   pointer-events: none;
 }
+
+// Grand Launch Welcome note (features/launch-offer)
+.launch-note {
+  display: inline-flex; align-items: center; gap: 10px; margin: 14px auto 0; max-width: 560px;
+  padding: 10px 16px; border-radius: 14px; text-align: left; font-size: 0.9rem; line-height: 1.45;
+  background: color-mix(in srgb, #c9a84c 14%, var(--app-surface, #fff));
+  border: 1px solid color-mix(in srgb, #c9a84c 45%, transparent);
+  color: var(--dk-text, #5c4a2a);
+  mat-icon { color: #b98a12; flex: none; }
+}

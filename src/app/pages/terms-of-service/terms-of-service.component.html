@@ -365,17 +365,19 @@
               <h2 class="tos-section__title">7. Premium Membership Terms</h2>
             </div>
             <p>
-              Aurora Matrimony offers three premium membership tiers. Paid memberships provide
-              access to enhanced features beyond the free tier.
+              Aurora Matrimony offers three membership tiers: Essential, which is free, and the
+              paid Signature and Prestige memberships, which provide access to enhanced features
+              beyond Essential.
             </p>
             <div class="tos-plan-grid">
               <mat-card class="tos-plan-card" appearance="outlined">
                 <mat-card-content>
-                  <mat-icon class="tos-plan-card__icon tos-plan-card__icon--silver">star_outline</mat-icon>
-                  <h3>Silver</h3>
+                  <app-membership-badge class="tos-plan-card__icon" tier="essential" variant="tile" />
+                  <h3>Essential</h3>
+                  <p class="tos-plan-card__tagline">Explore compatible profiles and connect.</p>
                   <mat-list dense>
-                    <mat-list-item><mat-icon matListItemIcon>check</mat-icon>View up to 50 profiles/day</mat-list-item>
-                    <mat-list-item><mat-icon matListItemIcon>check</mat-icon>Send up to 20 interests/month</mat-list-item>
+                    <mat-list-item><mat-icon matListItemIcon>check</mat-icon>Free — create your profile</mat-list-item>
+                    <mat-list-item><mat-icon matListItemIcon>check</mat-icon>Browse compatible profiles</mat-list-item>
                     <mat-list-item><mat-icon matListItemIcon>check</mat-icon>Basic search filters</mat-list-item>
                     <mat-list-item><mat-icon matListItemIcon>check</mat-icon>Email support</mat-list-item>
                   </mat-list>
@@ -384,8 +386,9 @@
               <mat-card class="tos-plan-card tos-plan-card--featured" appearance="outlined">
                 <div class="tos-plan-card__badge">Most Popular</div>
                 <mat-card-content>
-                  <mat-icon class="tos-plan-card__icon tos-plan-card__icon--gold">star</mat-icon>
-                  <h3>Gold</h3>
+                  <app-membership-badge class="tos-plan-card__icon" tier="signature" variant="tile" />
+                  <h3>Signature</h3>
+                  <p class="tos-plan-card__tagline">Enjoy enhanced visibility and communication.</p>
                   <mat-list dense>
                     <mat-list-item><mat-icon matListItemIcon>check</mat-icon>Unlimited profile views</mat-list-item>
                     <mat-list-item><mat-icon matListItemIcon>check</mat-icon>Unlimited interests</mat-list-item>
@@ -395,12 +398,13 @@
                   </mat-list>
                 </mat-card-content>
               </mat-card>
-              <mat-card class="tos-plan-card tos-plan-card--platinum" appearance="outlined">
+              <mat-card class="tos-plan-card tos-plan-card--prestige" appearance="outlined">
                 <mat-card-content>
-                  <mat-icon class="tos-plan-card__icon tos-plan-card__icon--platinum">diamond</mat-icon>
-                  <h3>Platinum</h3>
+                  <app-membership-badge class="tos-plan-card__icon" tier="prestige" variant="tile" />
+                  <h3>Prestige</h3>
+                  <p class="tos-plan-card__tagline">Experience priority and personalised matchmaking.</p>
                   <mat-list dense>
-                    <mat-list-item><mat-icon matListItemIcon>check</mat-icon>All Gold features</mat-list-item>
+                    <mat-list-item><mat-icon matListItemIcon>check</mat-icon>All Signature features</mat-list-item>
                     <mat-list-item><mat-icon matListItemIcon>check</mat-icon>Dedicated relationship manager</mat-list-item>
                     <mat-list-item><mat-icon matListItemIcon>check</mat-icon>Profile boosting</mat-list-item>
                     <mat-list-item><mat-icon matListItemIcon>check</mat-icon>Verified badge</mat-list-item>

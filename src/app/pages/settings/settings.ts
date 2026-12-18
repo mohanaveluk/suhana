@@ -1,3 +1,4 @@
+import { MembershipBadgeComponent } from '../../features/membership/membership-badge.component';
 import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -8,7 +9,7 @@ import { CommonModule, TitleCasePipe } from '@angular/common';
 @Component({
   selector: 'app-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink, MaterialModule, CommonModule,],
+  imports: [ReactiveFormsModule, RouterLink, MaterialModule, CommonModule, MembershipBadgeComponent],
   templateUrl: './settings.html',
   styleUrl: './settings.scss',
 })
@@ -19,6 +20,7 @@ export class SettingsComponent {
   private readonly router = inject(Router);
 
   protected readonly user = this.auth.user;
+  protected readonly isPremium = this.auth.isPremium;
 
   // Password change
   protected readonly hideCurrentPwd = signal(true);

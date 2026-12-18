@@ -133,10 +133,7 @@
 
       <!-- Membership (read-only display) -->
       <div class="ep-membership">
-        <div class="ep-membership__pill ep-membership__pill--{{ user()?.membership || 'free' }}">
-          <mat-icon class="ep-membership__icon">{{ membershipIcon(user()?.membership || 'free') }}</mat-icon>
-          <span>{{ (user()?.membership || 'free') | titlecase }} Member</span>
-        </div>
+        <app-membership-badge class="ep-membership__pill" [tier]="user()?.membership" variant="full" />
       </div>
 
       <mat-divider class="ep-sidebar__divider"></mat-divider>

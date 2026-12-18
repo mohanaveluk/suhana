@@ -3,7 +3,8 @@ export type Gender = 'bride' | 'groom';
 export type ProfileStatus = 'active' | 'inactive' | 'pending' | 'reported' | 'blocked';
 export type MatchStatus = 'suggested' | 'shortlisted' | 'interested' | 'connected' | 'skipped' | 'reconsidered';
 export type PhotoPrivacy = 'everyone' | 'mutual_matches' | 'premium_only' | 'on_request';
-export type MembershipTier = 'free' | 'silver' | 'gold' | 'platinum';
+/** Membership tier ids — labels/taglines/icons in features/membership/membership-tiers.ts. */
+export type MembershipTier = 'essential' | 'signature' | 'prestige';
 export type FamilyType = 'joint' | 'nuclear';
 export type FoodPreference = 'vegetarian' | 'non_vegetarian' | 'vegan' | 'eggetarian';
 export type MessageDeliveryStatus = 'sending' | 'sent' | 'delivered' | 'read' | 'failed';

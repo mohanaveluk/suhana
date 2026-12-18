@@ -143,7 +143,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
   },
   {
     id: 'art-plan-comparison',
-    title: 'Comparing Premium plans: Silver vs Gold vs Platinum',
+    title: 'Comparing memberships: Essential vs Signature vs Prestige',
     excerpt: 'A side-by-side look at what each membership tier unlocks.',
     categoryId: 'billing',
     icon: 'workspace_premium',
@@ -231,7 +231,7 @@ export const HELP_FAQS: HelpFaq[] = [
   {
     id: 'faq-free',
     question: 'Is Suhana free to use?',
-    answer: 'Yes. Free membership lets you create a profile, browse profiles, and receive AI-generated matches. Premium plans unlock unlimited messaging, advanced filters, and priority listing.',
+    answer: 'Yes. The free Essential membership lets you create a profile, browse profiles, and receive AI-generated matches. Premium plans unlock unlimited messaging, advanced filters, and priority listing.',
     categoryId: 'billing',
   },
   {

@@ -5,6 +5,12 @@
       <img src="/images/roundlogo-2.png" alt="Aurora Logo" class="logo-icon animate-fade-in-up" />
       <h1>Begin Your Journey</h1>
       <p>Create your profile on Aurora and find your perfect match</p>
+      @if (launchOffer) {
+        <p class="launch-note" role="note">
+          <mat-icon>workspace_premium</mat-icon>
+          <span><strong>Grand Launch Welcome:</strong> Signature Membership is applied to your profile automatically — no payment details required.</span>
+        </p>
+      }
     </div>
 
     <mat-stepper linear #stepper class="register-stepper">

@@ -39,25 +39,27 @@
           <p>{{ error() }}</p>
 
           <div class="hm-plan-grid">
-            <!-- Gold plan -->
-            <div class="hm-plan-card hm-plan-card--gold">
-              <mat-icon class="hm-plan-icon">star</mat-icon>
-              <span class="hm-plan-name">Gold</span>
+            <!-- Signature plan -->
+            <div class="hm-plan-card hm-plan-card--signature">
+              <app-membership-badge class="hm-plan-icon" tier="signature" variant="tile" />
+              <span class="hm-plan-name">Signature</span>
+              <p class="hm-plan-tagline">Enjoy enhanced visibility and communication.</p>
               <p class="hm-plan-desc">Horoscope compatibility reports & advanced match insights</p>
-              <button mat-raised-button class="hm-plan-btn hm-plan-btn--gold"
+              <button mat-raised-button class="hm-plan-btn hm-plan-btn--signature"
                       (click)="navigateToPremium()">
-                Upgrade to Gold
+                Upgrade to Signature
               </button>
             </div>
 
-            <!-- Platinum plan -->
-            <div class="hm-plan-card hm-plan-card--platinum">
-              <mat-icon class="hm-plan-icon">diamond</mat-icon>
-              <span class="hm-plan-name">Platinum</span>
-              <p class="hm-plan-desc">All Gold features + AI-powered analysis & unlimited reports</p>
-              <button mat-raised-button class="hm-plan-btn hm-plan-btn--platinum"
+            <!-- Prestige plan -->
+            <div class="hm-plan-card hm-plan-card--prestige">
+              <app-membership-badge class="hm-plan-icon" tier="prestige" variant="tile" />
+              <span class="hm-plan-name">Prestige</span>
+              <p class="hm-plan-tagline">Experience priority and personalised matchmaking.</p>
+              <p class="hm-plan-desc">All Signature features + AI-powered analysis & unlimited reports</p>
+              <button mat-raised-button class="hm-plan-btn hm-plan-btn--prestige"
                       (click)="navigateToPremium()">
-                Upgrade to Platinum
+                Upgrade to Prestige
               </button>
             </div>
           </div>

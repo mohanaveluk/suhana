@@ -91,14 +91,23 @@
   overflow: hidden;
 
   // Tier-specific gradients
-  &--silver {
-    background: linear-gradient(145deg, #616161, #9e9e9e);
+  &--essential {
+    background: linear-gradient(145deg, #8a4757, #b76e79);
   }
-  &--gold {
-    background: linear-gradient(145deg, #b8860b, #d4ac0d);
+  &--signature {
+    background: linear-gradient(145deg, #8a6212, #c9a84c);
   }
-  &--platinum {
-    background: linear-gradient(145deg, #4a0e0e, #6b1a1a);
+  &--prestige {
+    background: linear-gradient(145deg, #3b0716, #800020);
+  }
+
+  &__tile { --mb-size: 30px; }
+
+  &__tagline {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.92;
+    position: relative;
   }
 
   // Decorative circle
@@ -309,9 +318,9 @@
 
     mat-icon { font-size: 0.9rem; width: 0.9rem; height: 0.9rem; }
 
-    &--silver { background: #757575; }
-    &--gold   { background: #b8860b; }
-    &--platinum { background: var(--app-brand-fill); }
+    &--essential { background: #b76e79; }
+    &--signature { background: #9a6b12; }
+    &--prestige  { background: var(--app-brand-fill); }
   }
 
   &__price {

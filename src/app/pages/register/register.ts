@@ -14,6 +14,7 @@ import { encryptValue } from '../../shared/utils/crypto.util';
 import { onSelectSearchKeydown } from '../../shared/utils/select-search.util';
 import { SelectSearchDirective } from '../../shared/directives/select-search.directive';
 import { takeJoinEmail } from '../../shared/utils/join-member.util';
+import { LAUNCH_OFFER } from '../../features/launch-offer/launch-offer.config';
 
 interface CountryLookup {
   id: string;
@@ -75,6 +76,8 @@ export class RegisterComponent implements OnInit {
    * completes a matrimony profile for that same account (POST /auth/join-as-member) — no new user.
    */
   protected readonly joiningExistingAccount = signal(false);
+  /** Grand Launch: Signature Membership is applied automatically on sign-up (API DEFAULT_MEMBERSHIP_TIER). */
+  protected readonly launchOffer = LAUNCH_OFFER.active;
   /** Arrived from the login page's "Create my matrimony profile". */
   protected readonly joinIntro          = signal(false);
 

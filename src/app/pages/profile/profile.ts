@@ -4,7 +4,9 @@ import { TitleCasePipe, DatePipe, LowerCasePipe } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { MaterialModule } from '../../shared/modules/material.module';
 import { ProfileService, AuthService, MatchService } from '../../services';
-import { UserProfile, MatchResult, MembershipTier, ProfileTrustIndicator } from '../../models/user.model';
+import { UserProfile, MatchResult, ProfileTrustIndicator } from '../../models/user.model';
+import { MembershipBadgeComponent } from '../../features/membership/membership-badge.component';
+import { MembershipTierId, nextTier, normalizeTier, tierInfo } from '../../features/membership/membership-tiers';
 import { MatchFixedService } from '../../features/match-fixed/match-fixed.service';
 import { MatchFixedResponse, MATCH_SOURCE_LABELS } from '../../features/match-fixed/models/match-fixed.model';
 import { MobileVerificationService } from '../../services/mobile-verification.service';
@@ -27,6 +29,7 @@ import { PersonalityPromptComponent } from '../../features/personality/component
   selector: 'app-profile',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    MembershipBadgeComponent,
     RouterLink, TitleCasePipe, DatePipe, LowerCasePipe, MaterialModule, PersonalityPromptComponent,
   ],
   templateUrl: './profile.html',
@@ -50,22 +53,12 @@ export class ProfileComponent implements OnInit {
   protected readonly trustIndicator = signal<ProfileTrustIndicator | null>(null);
   protected readonly mobileStatus   = this.mobileVerifSvc.status;
 
-  protected readonly membership = computed<MembershipTier>(() =>
-    this.profile()?.user?.membership ?? this.auth.user()?.membership ?? 'free',
+  protected readonly membership = computed<MembershipTierId>(() =>
+    normalizeTier(this.profile()?.user?.membership ?? this.auth.user()?.membership),
   );
-
-  protected membershipIcon(tier: string): string {
-    if (tier === 'platinum') return 'diamond';
-    if (tier === 'gold')     return 'star';
-    if (tier === 'silver')   return 'workspace_premium';
-    return 'person_outline';
-  }
-
-  protected membershipUpgradeTarget(tier: MembershipTier): MembershipTier {
-    if (tier === 'free')   return 'silver';
-    if (tier === 'silver') return 'gold';
-    return 'platinum';
-  }
+  protected readonly membershipInfo = computed(() => tierInfo(this.membership()));
+  /** The next tier up (for "Go Signature"), or null on Prestige. */
+  protected readonly membershipUpgrade = computed(() => nextTier(this.membership()));
 
   protected onAvatarError(event: Event): void {
     (event.target as HTMLImageElement).src = '/avatar-default.svg';

@@ -461,8 +461,9 @@ export class ApiService {
     return this.http.get(`${this.baseUrl}/v1/premium/plans`);
   }
 
-  subscribePlan(planId: string): Observable<any> {
-    return this.http.post(`${this.baseUrl}/v1/premium/subscribe/${planId}`, {});
+  /** billingPeriod sets the end date (1 month / 1 year); omitted → the API's legacy term per tier. */
+  subscribePlan(planId: string, billingPeriod?: 'monthly' | 'yearly'): Observable<any> {
+    return this.http.post(`${this.baseUrl}/v1/premium/subscribe/${planId}`, billingPeriod ? { billingPeriod } : {});
   }
 
   getRole(): Observable<any> {
