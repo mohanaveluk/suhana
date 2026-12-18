@@ -191,6 +191,22 @@ export interface MatchResult {
   /** API returns this as 0 | 1; may also arrive as a boolean. */
   isMobileVerified?: boolean | number;
   user?: User;
+  /**
+   * AI reading of the two members' birth details (suhana-api HoroscopeService.analyzeMatch).
+   * Only sent when asked for (`includeBirthDateMatch`); null when it couldn't be produced
+   * (missing date of birth, AI provider out of credit, timeout…).
+   */
+  birthDateMatchInfo?: BirthDateMatchInfo | null;
+}
+
+/** Mirrors suhana-api `HoroscopeMatchResult` (src/modules/horoscope/horoscope.service.ts). */
+export interface BirthDateMatchInfo {
+  compatibilityScore: number;
+  summary: string;
+  emotionalCompatibility: string;
+  communicationStyle: string;
+  strengths: string[];
+  challenges: string[];
 }
 
 export interface CompatibilityBreakdown {

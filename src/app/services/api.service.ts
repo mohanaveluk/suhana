@@ -240,8 +240,10 @@ export class ApiService {
     return this.http.get(`${this.baseUrl}/v1/matches`);
   }
 
-  getMatchByUserId(id: string): Observable<any> {
-    return this.http.get(`${this.baseUrl}/v1/matches/user/${id}`);
+  /** `includeBirthDateMatch` also asks for `birthDateMatchInfo` (an AI call on the API — use only where it is shown). */
+  getMatchByUserId(id: string, includeBirthDateMatch = false): Observable<any> {
+    const options = includeBirthDateMatch ? { params: { includeBirthDateMatch: 'true' } } : {};
+    return this.http.get(`${this.baseUrl}/v1/matches/user/${id}`, options);
   }
   
   getMatchById(id: string): Observable<any> {

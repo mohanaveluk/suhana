@@ -110,12 +110,19 @@ export class MatchService {
     return this.shortlistedIds().has(matchId);
   }
 
-  async getMatchByUserId(id: string): Promise<MatchResult | undefined> {
-    const match = this.matchResults().find(m => m.userId === id);
+  /**
+   * With `includeBirthDateMatch` the API is always asked (the locally loaded matches don't carry
+   * `birthDateMatchInfo`) and the response includes the AI birth-date reading, or null.
+   */
+  async getMatchByUserId(
+    id: string,
+    options: { includeBirthDateMatch?: boolean } = {},
+  ): Promise<MatchResult | undefined> {
+    const match = options.includeBirthDateMatch ? undefined : this.matchResults().find(m => m.userId === id);
     if (match) return match;
 
     try {
-      const apiMatch = await firstValueFrom(this.api.getMatchByUserId(id));
+      const apiMatch = await firstValueFrom(this.api.getMatchByUserId(id, !!options.includeBirthDateMatch));
       return apiMatch ? { ...apiMatch, userId: id } : undefined;
     } catch {
       return undefined;
