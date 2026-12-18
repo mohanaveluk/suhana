@@ -76,27 +76,19 @@ export const INDIAN_BANKS: IndianBank[] = [
 
 export const ALL_PLANS: PremiumPlan[] = [
   {
-    id: 'silver', name: 'Silver', tier: 'silver', price: 999, duration: '3 months',
-    isPopular: false,
-    features: [
-      'All Free features', 'View 10 matches/day', 'Advanced search filters',
-      'See who viewed your profile', 'Send 5 interests/day', 'Chat unlock on mutual interest',
-    ],
-  },
-  {
-    id: 'gold', name: 'Gold', tier: 'gold', price: 2499, duration: '6 months',
+    id: 'signature', name: 'Signature', tier: 'signature', price: 299, duration: '1 month',
     isPopular: true,
     features: [
-      'All Silver features', 'Unlimited matches', 'Priority connection requests',
+      'All Essential features', 'Unlimited matches', 'Priority connection requests',
       'Boost profile visibility', 'Top Match Picks weekly', 'Video introductions',
       'Horoscope matching', 'Chat with icebreakers',
     ],
   },
   {
-    id: 'platinum', name: 'Platinum', tier: 'platinum', price: 4999, duration: '12 months',
+    id: 'prestige', name: 'Prestige', tier: 'prestige', price: 399, duration: '1 month',
     isPopular: false,
     features: [
-      'All Gold features', 'Dedicated relationship advisor', 'Profile verification badge',
+      'All Signature features', 'Dedicated relationship advisor', 'Profile verification badge',
       'Premium customer support', 'Exclusive matchmaking events', 'Re-match suggestions',
       'Daily match digest', 'Advanced AI insights',
     ],

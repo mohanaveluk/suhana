@@ -136,7 +136,7 @@
       <!-- ╔══════════════════════════════════════════╗ -->
       <!-- ║  HERO — Side-by-side profiles + circle  ║ -->
       <!-- ╚══════════════════════════════════════════╝ -->
-      <div class="match-hero" [class]="'hero-' + report()!.matchLevel">
+      <div class="match-hero" [class]="'hero-' + heroScore()!.matchLevel">
 
         <!-- My Profile -->
         <div class="hero-profile hero-left">
@@ -190,21 +190,40 @@
                 class="ring-progress"
                 [attr.cx]="RADIUS+10" [attr.cy]="RADIUS+10" [attr.r]="RADIUS"
                 fill="none" stroke-width="8"
-                [attr.stroke]="report()!.badgeColor"
+                [attr.stroke]="scorePending() ? 'var(--suhana-gold)' : heroScore()!.badgeColor"
                 [attr.stroke-dasharray]="CIRCUMFERENCE"
-                [style.stroke-dashoffset]="dashOffset()"
+                [style.stroke-dashoffset]="scorePending() ? CIRCUMFERENCE * 0.72 : dashOffset()"
+                [class.ring-progress--pending]="scorePending()"
               />
             </svg>
             <div class="ring-inner">
-              <span class="ring-pct">{{ report()!.overallPercentage }}%</span>
-              <span class="ring-lbl">Match</span>
+              @if (scorePending()) {
+                <!-- Waiting for the birth date match: no number until the final one is known. -->
+                <mat-icon class="ring-pending-icon" aria-hidden="true">auto_awesome</mat-icon>
+                <span class="ring-lbl">Calculating</span>
+              } @else {
+                <span class="ring-pct">{{ heroScore()!.percentage }}%</span>
+                <span class="ring-lbl">Match</span>
+              }
             </div>
           </div>
 
-          <div class="match-level-badge" [class]="'badge-' + report()!.matchLevel">
-            <mat-icon>{{ matchLevelIcon(report()!.matchLevel) }}</mat-icon>
-            <span>{{ report()!.matchLabel }}</span>
-          </div>
+          @if (scorePending()) {
+            <div class="match-level-badge badge-pending" role="status">
+              <mat-icon>hourglass_top</mat-icon>
+              <span>Calculating your match…</span>
+            </div>
+          } @else {
+            <div class="match-level-badge" [class]="'badge-' + heroScore()!.matchLevel">
+              <mat-icon>{{ matchLevelIcon(heroScore()!.matchLevel) }}</mat-icon>
+              <span>{{ heroScore()!.matchLabel }}</span>
+            </div>
+          }
+          @if (!scorePending() && heroScore()!.fromBirthDate) {
+            <span class="hero-score-source">
+              <mat-icon>auto_awesome</mat-icon> From your birth date match
+            </span>
+          }
 
           <!-- Personality: a separate lens, shown beside (not inside) the profile match % -->
           @if (personalityPill(); as pill) {
@@ -308,6 +327,64 @@
           </ng-template>
 
           <div class="tab-content">
+            <!-- Birth date match: the API's birthDateMatchInfo (AI). Hidden when it is null. -->
+            @if (birthDateMatch(); as bd) {
+              <mat-card class="birth-match-card" appearance="outlined" data-testid="birth-date-match">
+                <mat-card-header>
+                  <mat-icon mat-card-avatar class="card-icon gold-icon">auto_awesome</mat-icon>
+                  <mat-card-title>Birth Date Match</mat-card-title>
+                  <mat-card-subtitle>A horoscope reading of your birth details</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-content>
+                  <div class="bd-top">
+                    <div class="bd-score" [style.border-color]="scoreColor(bd.compatibilityScore)">
+                      <span class="bd-score-num" [style.color]="scoreColor(bd.compatibilityScore)">{{ bd.compatibilityScore }}%</span>
+                      <span class="bd-score-label">compatibility</span>
+                    </div>
+                    <p class="bd-summary">{{ bd.summary }}</p>
+                  </div>
+
+                  <div class="bd-grid">
+                    @if (bd.emotionalCompatibility) {
+                      <div class="bd-section">
+                        <h4><mat-icon>favorite</mat-icon> Emotional compatibility</h4>
+                        <p>{{ bd.emotionalCompatibility }}</p>
+                      </div>
+                    }
+                    @if (bd.communicationStyle) {
+                      <div class="bd-section">
+                        <h4><mat-icon>forum</mat-icon> Communication style</h4>
+                        <p>{{ bd.communicationStyle }}</p>
+                      </div>
+                    }
+                  </div>
+
+                  @if (bd.strengths.length) {
+                    <h4 class="bd-list-title">Strengths</h4>
+                    <ul class="bd-list strengths">
+                      @for (s of bd.strengths; track $index) {
+                        <li><mat-icon>check_circle</mat-icon><span>{{ s }}</span></li>
+                      }
+                    </ul>
+                  }
+                  @if (bd.challenges.length) {
+                    <h4 class="bd-list-title">Challenges</h4>
+                    <ul class="bd-list challenges">
+                      @for (c of bd.challenges; track $index) {
+                        <li><mat-icon>chat_bubble_outline</mat-icon><span>{{ c }}</span></li>
+                      }
+                    </ul>
+                  }
+                  <p class="bd-note">AI-generated from the birth details in both profiles — for guidance only.</p>
+                </mat-card-content>
+              </mat-card>
+            } @else if (scorePending()) {
+              <div class="bd-loading" role="status">
+                <mat-icon>auto_awesome</mat-icon>
+                <span>Reading your birth date match…</span>
+              </div>
+            } @else {
+            <!-- No birth date match: the locally calculated overview, unchanged. -->
             <!-- Strength / Weakness cards row -->
             <div class="insight-row">
               <!-- Strength Areas -->
@@ -395,6 +472,7 @@
                 </div>
               </mat-card-content>
             </mat-card>
+            }
 
           </div>
         </mat-tab>
@@ -554,19 +632,32 @@
           <div class="tab-content">
 
             <!-- Recommendation Banner -->
-            <div class="reco-banner" [class]="'reco-' + report()!.matchLevel">
+            <!-- Uses the birth date match score and wording when the API sent one (heroScore), else the local report. -->
+            @if (scorePending()) {
+              <div class="bd-loading" role="status">
+                <mat-icon>auto_awesome</mat-icon>
+                <span>Preparing your recommendation…</span>
+              </div>
+            } @else {
+            <div class="reco-banner" [class]="'reco-' + heroScore()!.matchLevel">
               <div class="reco-icon-wrap">
-                <mat-icon class="reco-main-icon">{{ matchLevelIcon(report()!.matchLevel) }}</mat-icon>
+                <mat-icon class="reco-main-icon">{{ matchLevelIcon(heroScore()!.matchLevel) }}</mat-icon>
               </div>
               <div class="reco-text">
-                <h3 class="reco-label">{{ report()!.matchLabel }}</h3>
-                <p class="reco-body">{{ report()!.recommendation }}</p>
+                <h3 class="reco-label">{{ heroScore()!.matchLabel }}</h3>
+                <p class="reco-body">{{ recommendationText() }}</p>
+                @if (heroScore()!.fromBirthDate) {
+                  <span class="hero-score-source">
+                    <mat-icon>auto_awesome</mat-icon> From your birth date match
+                  </span>
+                }
               </div>
               <div class="reco-score">
-                <span class="reco-pct">{{ report()!.overallPercentage }}%</span>
+                <span class="reco-pct">{{ heroScore()!.percentage }}%</span>
                 <span class="reco-pct-lbl">Overall</span>
               </div>
             </div>
+            }
 
             <!-- Two-column summary -->
             <div class="summary-row">

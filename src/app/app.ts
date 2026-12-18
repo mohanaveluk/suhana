@@ -11,11 +11,13 @@ import { SeoService } from './core/seo/seo.service';
 import { AnalyticsService } from './core/analytics/analytics.service';
 import { ConsentBannerComponent } from './core/analytics/consent-banner.component';
 import { UserPreferencesService } from './features/preferences/services/user-preferences.service';
+import { LaunchOfferService } from './features/launch-offer/launch-offer.service';
+import { LaunchOfferBarComponent } from './features/launch-offer/launch-offer-bar.component';
 
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, AiChatbotComponent, ConsentBannerComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, AiChatbotComponent, ConsentBannerComponent, LaunchOfferBarComponent],
   //imports: [RouterOutlet, HeaderComponent, FooterComponent, AiChatbotComponent, IncomingCallDialogComponent, ActiveCallComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss'
@@ -33,5 +35,7 @@ export class App {
     inject(SeoService).init();
     // Optional GA4 — no-op unless configured and the visitor consents.
     inject(AnalyticsService).init();
+    // Grand Launch Welcome popup — guests, once, 10 s in (browser only).
+    inject(LaunchOfferService).init();
   }
 }

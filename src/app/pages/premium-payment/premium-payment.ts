@@ -1,3 +1,6 @@
+import { BillingPeriod, LAUNCH_FREE_TIER, durationFor, priceFor } from '../../features/membership/membership-pricing';
+import { MembershipBadgeComponent } from '../../features/membership/membership-badge.component';
+import { normalizeTier, tierInfo } from '../../features/membership/membership-tiers';
 import {
   Component, ChangeDetectionStrategy, inject, signal, computed,
   OnInit, ViewChild,
@@ -21,7 +24,7 @@ import {
 @Component({
   selector: 'app-premium-payment',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, MaterialModule, MatAutocompleteModule, DatePipe, DecimalPipe], //RouterLink
+  imports: [ReactiveFormsModule, MaterialModule, MatAutocompleteModule, DatePipe, DecimalPipe, MembershipBadgeComponent], //RouterLink
   templateUrl: './premium-payment.html',
   styleUrl: './premium-payment.scss',
 })
@@ -42,6 +45,8 @@ export class PremiumPaymentComponent implements OnInit {
 
   // ── Plan state ─────────────────────────────────────────────────────────────
   protected readonly plan  = signal<PremiumPlan | null>(null);
+  /** How long the purchase runs; sent to the API so the end date matches what was shown. */
+  private billingPeriod: BillingPeriod = 'monthly';
   protected readonly gst   = computed(() => Math.round((this.plan()?.price ?? 0) * GST_RATE));
   protected readonly total = computed(() => (this.plan()?.price ?? 0) + this.gst());
 
@@ -120,15 +125,28 @@ export class PremiumPaymentComponent implements OnInit {
   // ──────────────────────────────────────────────────────────────────────────
 
   ngOnInit(): void {
+    // PremiumComponent always sends ?billing=; otherwise infer it from the plan's duration.
+    const billingParam = this.route.snapshot.queryParamMap.get('billing');
     // Router state is preferred (full PremiumPlan object passed from PremiumComponent)
     const statePlan = (history.state as { plan?: PremiumPlan })?.plan;
+    this.billingPeriod = billingParam === 'yearly' || billingParam === 'monthly'
+      ? billingParam
+      : statePlan?.duration === '1 year' ? 'yearly' : 'monthly';
     if (statePlan?.id) { this.plan.set(statePlan); return; }
 
-    // Fallback: reconstruct from query param
-    const planId = this.route.snapshot.queryParamMap.get('planId');
+    // Fallback: reconstruct from query params (planId, tier, billing=monthly|yearly)
+    const q = this.route.snapshot.queryParamMap;
+    const planId = q.get('planId');
     if (!planId) { this.router.navigate(['/premium']); return; }
-    const found = ALL_PLANS.find(p => p.id === planId);
-    if (found) { this.plan.set(found); return; }
+    const tier = normalizeTier(q.get('tier') ?? planId);
+    const period: BillingPeriod = q.get('billing') === 'yearly' ? 'yearly' : 'monthly';
+    const found = ALL_PLANS.find(p => p.id === planId) ?? ALL_PLANS.find(p => p.tier === tier);
+    const price = priceFor(tier, period);
+    // Nothing to pay for the launch-free tier or an unknown plan.
+    if (found && price > 0 && tier !== LAUNCH_FREE_TIER) {
+      this.plan.set({ ...found, id: planId, price, duration: durationFor(period) });
+      return;
+    }
     this.router.navigate(['/premium']);
   }
 
@@ -177,8 +195,8 @@ export class PremiumPaymentComponent implements OnInit {
 
     if (result.success) {
       try {
-        await firstValueFrom(this.api.subscribePlan(this.plan()!.id));
-        this.auth.updateMembership(this.plan()!.tier);
+        await firstValueFrom(this.api.subscribePlan(this.plan()!.id, this.billingPeriod));
+        this.auth.updateMembership(normalizeTier(this.plan()!.tier));
         this.transactionId.set(result.transactionId ?? null);
         this.isSuccess.set(true);
         this.stepper.next(); // → Success step
@@ -231,10 +249,9 @@ export class PremiumPaymentComponent implements OnInit {
 
   // ── Helpers ────────────────────────────────────────────────────────────────
 
-  tierIcon(tier?: string): string {
-    if (tier === 'platinum') return 'diamond';
-    if (tier === 'gold')     return 'star';
-    return 'workspace_premium';
+  /** Label/tagline for a plan's tier (legacy names mapped). */
+  tierInfo(tier?: string) {
+    return tierInfo(tier);
   }
 
   goBack(): void       { this.router.navigate(['/premium']); }

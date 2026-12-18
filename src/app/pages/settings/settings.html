@@ -269,13 +269,9 @@
       </mat-card-header>
       <mat-card-content>
         <div class="st-membership">
-          <div class="st-membership__badge">
-            <mat-icon>star</mat-icon>
-            <!-- <span class="st-membership__tier">{{ user()?.membership | titlecase }} Plan</span> -->
-            <span class="st-membership__tier" style="text-transform: capitalize;">{{ user()?.membership }} Plan</span>
-          </div>
+          <app-membership-badge class="st-membership__badge" [tier]="user()?.membership" variant="full" />
           <p class="st-membership__desc">
-            @if (user()?.membership === 'free') {
+            @if (!isPremium()) {
               Upgrade to unlock unlimited matches, priority listing, and more.
             } @else {
               Thank you for being a premium member. Enjoy all exclusive benefits.

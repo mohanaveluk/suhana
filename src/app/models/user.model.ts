@@ -3,7 +3,8 @@ export type Gender = 'bride' | 'groom';
 export type ProfileStatus = 'active' | 'inactive' | 'pending' | 'reported' | 'blocked';
 export type MatchStatus = 'suggested' | 'shortlisted' | 'interested' | 'connected' | 'skipped' | 'reconsidered';
 export type PhotoPrivacy = 'everyone' | 'mutual_matches' | 'premium_only' | 'on_request';
-export type MembershipTier = 'free' | 'silver' | 'gold' | 'platinum';
+/** Membership tier ids — labels/taglines/icons in features/membership/membership-tiers.ts. */
+export type MembershipTier = 'essential' | 'signature' | 'prestige';
 export type FamilyType = 'joint' | 'nuclear';
 export type FoodPreference = 'vegetarian' | 'non_vegetarian' | 'vegan' | 'eggetarian';
 export type MessageDeliveryStatus = 'sending' | 'sent' | 'delivered' | 'read' | 'failed';
@@ -191,6 +192,22 @@ export interface MatchResult {
   /** API returns this as 0 | 1; may also arrive as a boolean. */
   isMobileVerified?: boolean | number;
   user?: User;
+  /**
+   * AI reading of the two members' birth details (suhana-api HoroscopeService.analyzeMatch).
+   * Only sent when asked for (`includeBirthDateMatch`); null when it couldn't be produced
+   * (missing date of birth, AI provider out of credit, timeout…).
+   */
+  birthDateMatchInfo?: BirthDateMatchInfo | null;
+}
+
+/** Mirrors suhana-api `HoroscopeMatchResult` (src/modules/horoscope/horoscope.service.ts). */
+export interface BirthDateMatchInfo {
+  compatibilityScore: number;
+  summary: string;
+  emotionalCompatibility: string;
+  communicationStyle: string;
+  strengths: string[];
+  challenges: string[];
 }
 
 export interface CompatibilityBreakdown {
@@ -240,7 +257,24 @@ export interface ChatMessage {
   deliveryStatus?: MessageDeliveryStatus;
   attachments?: ChatAttachment[];
   reactions?: MessageReaction[];
-  deletedAt?: Date;
+  /** Set when the sender deleted it for everyone; content and attachment are then withheld. */
+  deletedAt?: Date | null;
+  isDeleted?: boolean;
+  isForwarded?: boolean;
+  replyToId?: string | null;
+  /** The quoted message, when this one is a reply. */
+  replyTo?: ChatReplyPreview | null;
+  attachmentUrl?: string | null;
+}
+
+/** Mirrors suhana-api `chat.service.ts` ReplyPreview. */
+export interface ChatReplyPreview {
+  id: string;
+  senderId: string;
+  type: ChatMessage['type'];
+  content: string;
+  attachmentUrl: string | null;
+  isDeleted: boolean;
 }
 
 export interface InterestRequest {

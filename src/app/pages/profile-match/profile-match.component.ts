@@ -14,7 +14,7 @@ import { ProfileService } from '../../services/profile.service';
 import { MatchService } from '../../services/match.service';
 import { AuthService } from '../../services/auth.service';
 import { InterestService } from '../../services/interest.service';
-import { UserProfile, ProfileTrustIndicator } from '../../models/user.model';
+import { UserProfile, ProfileTrustIndicator, BirthDateMatchInfo } from '../../models/user.model';
 import { ProfileTrustIndicatorService } from '../../services/profile-trust-indicator.service';
 import { GalleryService } from '../../services';
 import { firstValueFrom } from 'rxjs';
@@ -65,6 +65,36 @@ export interface ProfileMatchReport {
   weakAreas: string[];
   recommendation: string;
   reportGeneratedAt: Date;
+}
+
+/** The hero ring's score and verdict: the local report's, or the birth date match's when the API sent one. */
+export interface HeroScore {
+  percentage: number;
+  matchLevel: MatchLevel;
+  matchLabel: string;
+  badgeColor: string;
+  fromBirthDate: boolean;
+}
+
+/** Closing line for the birth-date recommendation, by score — same bands as generateMatchReport()'s wording. */
+function birthDateAdvice(pct: number, name: string): string {
+  if (pct >= 85) return `${name} is an outstanding match for you. We strongly recommend expressing your interest.`;
+  if (pct >= 70) return `${name} shows great compatibility with you — a solid foundation worth starting a conversation about.`;
+  if (pct >= 55) return `With mutual understanding and willingness to embrace differences, this relationship with ${name} has meaningful potential.`;
+  return `You may wish to explore profiles with stronger alignment for a more harmonious match.`;
+}
+
+/** Same thresholds, labels and colours generateMatchReport() uses for its overall score. */
+function matchLevelFor(pct: number): Pick<HeroScore, 'matchLevel' | 'matchLabel' | 'badgeColor'> {
+  const matchLevel: MatchLevel = pct >= 90 ? 'excellent' : pct >= 75 ? 'suggested' : pct >= 60 ? 'moderate' : 'low';
+  const LABELS: Record<MatchLevel, string> = {
+    excellent: 'Excellent Match', suggested: 'Suggested Match',
+    moderate: 'Moderate Match', low: 'Low Compatibility',
+  };
+  const BADGE_COLORS: Record<MatchLevel, string> = {
+    excellent: '#4caf50', suggested: '#b76e79', moderate: '#ff9800', low: '#f44336',
+  };
+  return { matchLevel, matchLabel: LABELS[matchLevel], badgeColor: BADGE_COLORS[matchLevel] };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -412,12 +442,59 @@ export class ProfileMatchComponent implements OnInit {
   protected readonly validationError = signal<'same-profile' | 'same-gender' | null>(null);
   protected readonly isGeneratingPdf = signal(false);
 
+  /**
+   * AI birth-date (horoscope) reading from the match API's `birthDateMatchInfo`. Shown in the
+   * Overview tab only when present; null (AI out of credit, no date of birth, no saved match)
+   * leaves the tab exactly as before.
+   */
+  protected readonly birthDateMatch        = signal<BirthDateMatchInfo | null>(null);
+  protected readonly birthDateMatchLoading = signal(false);
+  /** Same colour scale as the category scores, for the birth-date score ring. */
+  protected readonly scoreColor = scoreColor;
+
   // SVG circle ring (r=54 → c≈339.3)
   protected readonly RADIUS = 54;
   protected readonly CIRCUMFERENCE = 2 * Math.PI * this.RADIUS;
 
+  /**
+   * What the hero ring shows. When the birth date match API answered, its score (and the verdict for
+   * that score) replaces the locally calculated one; otherwise it is the local report, as before.
+   */
+  protected readonly heroScore = computed<HeroScore | null>(() => {
+    const bd = this.birthDateMatch();
+    if (bd) {
+      const pct = Math.max(0, Math.min(100, Math.round(bd.compatibilityScore)));
+      return { percentage: pct, ...matchLevelFor(pct), fromBirthDate: true };
+    }
+    const r = this.report();
+    return r
+      ? { percentage: r.overallPercentage, matchLevel: r.matchLevel, matchLabel: r.matchLabel, badgeColor: r.badgeColor, fromBirthDate: false }
+      : null;
+  });
+
+  /**
+   * Recommendation tab wording. With a birth date match: its summary plus advice for its score;
+   * otherwise the local report's recommendation, as before.
+   */
+  protected readonly recommendationText = computed(() => {
+    const bd = this.birthDateMatch();
+    const hero = this.heroScore();
+    if (bd && hero) {
+      const name = this.theirProfile()?.firstName ?? 'This member';
+      return [bd.summary?.trim(), birthDateAdvice(hero.percentage, name)].filter(Boolean).join(' ');
+    }
+    return this.report()?.recommendation ?? '';
+  });
+
+  /**
+   * True while the birth date match is still being fetched. The score, verdict and the Overview /
+   * Recommendation content wait for it, so the member sees one final number instead of the local
+   * score being replaced a moment later.
+   */
+  protected readonly scorePending = computed(() => this.birthDateMatchLoading());
+
   protected readonly dashOffset = computed(() => {
-    const pct = this.report()?.overallPercentage ?? 0;
+    const pct = this.heroScore()?.percentage ?? 0;
     return this.CIRCUMFERENCE - (pct / 100) * this.CIRCUMFERENCE;
   });
 
@@ -449,6 +526,24 @@ export class ProfileMatchComponent implements OnInit {
       this.personalityError.set(toErrorMessage(err, 'We couldn’t load the personality match.'));
     } finally {
       this.personalityLoading.set(false);
+    }
+  }
+
+  /**
+   * Same match call as above, asking the API to add `birthDateMatchInfo`. Runs after the page has
+   * rendered because the API waits on an AI provider for it; any failure just leaves it null.
+   */
+  private async loadBirthDateMatch(theirUserId: string): Promise<void> {
+    if (!theirUserId || !this.authService.authenticated()) return;
+    this.birthDateMatchLoading.set(true);
+    try {
+      const detail = await this.matchSvc.getMatchByUserId(theirUserId, { includeBirthDateMatch: true });
+      const info = detail?.birthDateMatchInfo;
+      this.birthDateMatch.set(info && typeof info.compatibilityScore === 'number' ? info : null);
+    } catch {
+      this.birthDateMatch.set(null);
+    } finally {
+      this.birthDateMatchLoading.set(false);
     }
   }
 
@@ -521,6 +616,7 @@ export class ProfileMatchComponent implements OnInit {
           this.report.set(generateMatchReport(myProfile, theirProfile));
           // Background: never delays or breaks the main report.
           void this.loadPersonality();
+          void this.loadBirthDateMatch(theirProfile.user?.id ?? '');
         }
       } else {
         this.error.set('Could not load your profile. Please ensure you are logged in.');

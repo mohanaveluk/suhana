@@ -22,13 +22,14 @@
 
       <!-- ── Left: Plan Summary (persistent) ──────────────────────────── -->
       <aside class="pp-aside">
-        <div class="pp-plan-card pp-plan-card--{{ p.tier }}">
+        <div class="pp-plan-card pp-plan-card--{{ tierInfo(p.tier).id }}">
 
           <!-- Tier badge -->
           <div class="pp-plan-card__badge">
-            <mat-icon>{{ tierIcon(p.tier) }}</mat-icon>
-            {{ p.name }} Plan
+            <app-membership-badge class="pp-plan-card__tile" [tier]="p.tier" variant="tile" />
+            {{ tierInfo(p.tier).label }} Plan
           </div>
+          <p class="pp-plan-card__tagline">{{ tierInfo(p.tier).tagline }}</p>
 
           <!-- Price -->
           <div class="pp-plan-card__price-block">
@@ -106,8 +107,8 @@
 
               <!-- Mobile-only compact plan summary -->
               <div class="pp-mobile-summary">
-                <div class="pp-mobile-summary__badge pp-mobile-summary__badge--{{ p.tier }}">
-                  <mat-icon>{{ tierIcon(p.tier) }}</mat-icon> {{ p.name }}
+                <div class="pp-mobile-summary__badge pp-mobile-summary__badge--{{ tierInfo(p.tier).id }}">
+                  {{ tierInfo(p.tier).label }}
                 </div>
                 <div class="pp-mobile-summary__price">₹{{ total() | number:'1.0-0' }} · {{ p.duration }}</div>
               </div>

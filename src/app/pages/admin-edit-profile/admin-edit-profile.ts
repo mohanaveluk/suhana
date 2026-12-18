@@ -1,7 +1,8 @@
 import { Component, ChangeDetectionStrategy, inject, signal, OnInit } from '@angular/core';
+import { MembershipBadgeComponent } from '../../features/membership/membership-badge.component';
+import { normalizeTier } from '../../features/membership/membership-tiers';
 import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TitleCasePipe } from '@angular/common';
 import { MaterialModule } from '../../shared/modules/material.module';
 import { ProfileService } from '../../services';
 import { ApiService } from '../../services/api.service';
@@ -22,7 +23,7 @@ const MAX_HOROSCOPE_MB = 10;
 @Component({
   selector: 'app-admin-edit-profile',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, MaterialModule, TitleCasePipe],
+  imports: [MembershipBadgeComponent, ReactiveFormsModule, MaterialModule],
   templateUrl: './admin-edit-profile.html',
   styleUrl: './admin-edit-profile.scss',
 })
@@ -53,13 +54,6 @@ export class AdminEditProfileComponent implements OnInit {
 
   protected readonly user = signal<User | null>(null);
   protected readonly profileId = signal<string | null>(null);
-
-  protected membershipIcon(tier: string): string {
-    if (tier === 'platinum') return 'diamond';
-    if (tier === 'gold')     return 'star';
-    if (tier === 'silver')   return 'workspace_premium';
-    return 'person_outline';
-  }
 
   protected get initials(): string {
     const first = this.basicForm.value.firstName?.[0] ?? '';
@@ -309,7 +303,7 @@ export class AdminEditProfileComponent implements OnInit {
       role: p.user?.role ?? 'guest',
       mobile: p.user?.mobile ?? '',
       gender: p.user?.gender ?? 'bride',
-      membership: p.user?.membership ?? 'free',
+      membership: normalizeTier(p.user?.membership),
       createdAt: p.user?.createdAt ? new Date(p.user.createdAt) : new Date(),
       lastActive: p.user?.lastActive ? new Date(p.user.lastActive) : new Date(),
       isVerified: p.user?.isVerified ?? true,

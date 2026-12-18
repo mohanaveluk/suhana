@@ -1,3 +1,4 @@
+import { MembershipBadgeComponent } from '../../features/membership/membership-badge.component';
 import {
   Component, ChangeDetectionStrategy, signal, HostListener, inject,
 } from '@angular/core';
@@ -9,7 +10,7 @@ interface TocItem { id: string; label: string; }
 @Component({
   selector: 'app-terms-of-service',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MaterialModule],
+  imports: [RouterLink, MaterialModule, MembershipBadgeComponent],
   templateUrl: './terms-of-service.component.html',
   styleUrl: './terms-of-service.component.scss',
 })

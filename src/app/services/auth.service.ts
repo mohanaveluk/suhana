@@ -1,4 +1,5 @@
 import { Injectable, signal, computed, inject } from '@angular/core';
+import { isPremiumTier, normalizeTier } from '../features/membership/membership-tiers';
 import { AppRole, MEMBER_APP_ROLES, PROVIDER_APP_ROLES, User, UserRole, MembershipTier } from '../models/user.model';
 import { ApiService } from './api.service';
 import { firstValueFrom, Observable } from 'rxjs';
@@ -37,10 +38,8 @@ export class AuthService {
 
   readonly isAdmin = computed(() => this.userRole() === 'admin');
   readonly isTester = computed(() => this.userRole() === 'tester');
-  readonly isPremium = computed(() => {
-    const tier = this.currentUser()?.membership;
-    return tier === 'gold' || tier === 'platinum';
-  });
+  /** Signature or Prestige (legacy names from an old cached session are mapped). */
+  readonly isPremium = computed(() => isPremiumTier(this.currentUser()?.membership));
 
   // ── One Aurora identity, several apps ─────────────────────────────────────
   /** May use Aurora Matrimony (MEMBER / ADMIN). Sessions cached before roles existed count as members. */
@@ -58,6 +57,8 @@ export class AuthService {
     if (stored) {
       try {
         const user = JSON.parse(stored) as User;
+        // Sessions saved before the Dec 2026 rename may hold gold/platinum…
+        user.membership = normalizeTier(user.membership);
         this.currentUser.set(user);
         this.isAuthenticated.set(true);
         // Confirm the cached role against the API on boot.
@@ -120,7 +121,7 @@ export class AuthService {
     } catch {
       const demoUser: User = {
         id: `demo_${role}`, email: `${role}@suhana.com`, role,
-        gender: 'bride', membership: role === 'admin' ? 'platinum' : 'free',
+        gender: 'bride', membership: role === 'admin' ? 'prestige' : 'essential',
         createdAt: new Date(), lastActive: new Date(), isVerified: true,
       };
       this.currentUser.set(demoUser);
@@ -158,8 +159,8 @@ export class AuthService {
     if (roles) this.patchUser({ appRoles: roles });
   }
 
-  updateMembership(tier: MembershipTier): void {
-    this.patchUser({ membership: tier });
+  updateMembership(tier: MembershipTier | string): void {
+    this.patchUser({ membership: normalizeTier(tier) });
   }
 
   patchUser(partial: Partial<User>): void {
@@ -271,7 +272,7 @@ export class AuthService {
       lastName: u['lastName'] as string,
       role: u['role'] as UserRole, 
       gender: u['gender'] as 'bride' | 'groom',
-      membership: u['membership'] as MembershipTier,
+      membership: normalizeTier(u['membership']),
       mobile: u['mobile'] as string | undefined,
       lastActive: new Date(),
       isVerified: u['is_verified'] as boolean,

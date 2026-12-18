@@ -1,3 +1,4 @@
+import { MembershipBadgeComponent } from '../../features/membership/membership-badge.component';
 import {
   Component,
   ChangeDetectionStrategy,
@@ -29,7 +30,7 @@ import {
   selector: 'app-horoscope-match',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, MaterialModule, BirthChartComponent],
+  imports: [CommonModule, MaterialModule, BirthChartComponent, MembershipBadgeComponent],
   templateUrl: './horoscope-match.component.html',
   styleUrl: './horoscope-match.component.scss',
 })
@@ -47,7 +48,8 @@ export class HoroscopeMatchComponent implements OnInit {
   protected readonly showScrollTop  = signal(false);
   protected readonly isUpgradeError = computed(() =>
     (this.error() ?? '').toLowerCase().includes('upgrade your membership') ||
-    (this.error() ?? '').toLowerCase().includes('gold and platinum')
+    (this.error() ?? '').toLowerCase().includes('signature and prestige') ||
+    (this.error() ?? '').toLowerCase().includes('gold and platinum') // API before the Dec 2026 rename
   );
 
   // ── Hero ring: r=80 → circumference ≈ 502.65 ─────────────────────────────

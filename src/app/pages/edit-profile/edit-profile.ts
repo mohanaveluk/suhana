@@ -1,10 +1,11 @@
 import { Component, ChangeDetectionStrategy, inject, signal, computed, OnInit, DestroyRef } from '@angular/core';
+import { MembershipBadgeComponent } from '../../features/membership/membership-badge.component';
+import { normalizeTier } from '../../features/membership/membership-tiers';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import {
   AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators,
 } from '@angular/forms';
-import { TitleCasePipe } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { MaterialModule } from '../../shared/modules/material.module';
 import { SelectSearchDirective } from '../../shared/directives/select-search.directive';
@@ -74,7 +75,7 @@ function withTrailingOther(names: string[]): string[] {
 @Component({
   selector: 'app-edit-profile',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink, MaterialModule, TitleCasePipe, SelectSearchDirective],
+  imports: [MembershipBadgeComponent, ReactiveFormsModule, RouterLink, MaterialModule, SelectSearchDirective],
   templateUrl: './edit-profile.html',
   styleUrl: './edit-profile.scss',
 })
@@ -187,13 +188,6 @@ export class EditProfileComponent implements OnInit {
   protected readonly customEducationValue     = signal('');
   protected readonly customOccupationValue    = signal('');
   protected readonly customWorkingStatusValue = signal('');
-
-  protected membershipIcon(tier: string): string {
-    if (tier === 'platinum') return 'diamond';
-    if (tier === 'gold')     return 'star';
-    if (tier === 'silver')   return 'workspace_premium';
-    return 'person_outline';
-  }
 
   protected get initials(): string {
     const first = this.basicForm.value.firstName?.[0] ?? '';
@@ -535,7 +529,7 @@ export class EditProfileComponent implements OnInit {
       role: p.user?.role ?? 'guest',
       mobile: p.user?.mobile ?? '',
       gender: p.user?.gender ?? 'bride',
-      membership: p.user?.membership ?? 'free',
+      membership: normalizeTier(p.user?.membership),
       createdAt: p.user?.createdAt ? new Date(p.user.createdAt) : new Date(),
       lastActive: p.user?.lastActive ? new Date(p.user.lastActive) : new Date(),
       isVerified: p.user?.isVerified ?? true,

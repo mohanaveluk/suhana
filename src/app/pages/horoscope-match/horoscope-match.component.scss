@@ -133,30 +133,33 @@
   border: 2px solid transparent;
   text-align: center;
 
-  &--gold {
+  &--signature {
     background: linear-gradient(135deg, #fffaeb 0%, #fef3c7 100%);
     border-color: #c9a84c;
   }
 
-  &--platinum {
-    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
-    border-color: #7c3aed;
+  &--prestige {
+    background: linear-gradient(135deg, #fdf2f5 0%, #f6dde5 100%);
+    border-color: #800020;
   }
 }
 
 .hm-plan-icon {
-  font-size: 36px;
-  width: 36px;
-  height: 36px;
-  .hm-plan-card--gold    & { color: var(--suhana-gold); }
-  .hm-plan-card--platinum & { color: #7c3aed; }
+  --mb-size: 48px;
 }
 
 .hm-plan-name {
   font-size: 1.05rem;
   font-weight: 700;
-  .hm-plan-card--gold    & { color: #92580a; }
-  .hm-plan-card--platinum & { color: #5b21b6; }
+  .hm-plan-card--signature & { color: #92580a; }
+  .hm-plan-card--prestige  & { color: #800020; }
+}
+
+.hm-plan-tagline {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--suhana-text-primary);
 }
 
 .hm-plan-desc {
@@ -175,13 +178,13 @@
   height: 34px !important;
   white-space: nowrap;
 
-  &--gold {
+  &--signature {
     background: linear-gradient(135deg, #c9a84c 0%, #a07826 100%) !important;
     color: #fff !important;
   }
 
-  &--platinum {
-    background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%) !important;
+  &--prestige {
+    background: linear-gradient(135deg, #a40029 0%, #5c0018 100%) !important;
     color: #fff !important;
   }
 }

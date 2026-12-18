@@ -77,7 +77,7 @@ export class FaqComponent {
         },
         {
           question: 'Is Aurora free to use?',
-          answer: 'Yes! Aurora offers a free membership that lets you create a profile, browse profiles, and receive AI-generated matches. Premium plans (Silver, Gold, Platinum) unlock unlimited messaging, advanced filters, priority listing, and more.',
+          answer: 'Yes! Aurora offers a free Essential membership that lets you create a profile, browse profiles, and receive AI-generated matches. Premium plans (Signature and Prestige) unlock unlimited messaging, advanced filters, priority listing, and more.',
         },
         {
           question: 'How do I verify my email?',
@@ -198,7 +198,7 @@ export class FaqComponent {
       items: [
         {
           question: 'What are the Premium Plans?',
-          answer: 'We offer Silver, Gold, and Platinum plans. Each tier unlocks progressively more features: unlimited messaging, priority listing in search results, advanced match filters, profile boosts, access to horoscope detailed reports, and dedicated relationship support.',
+          answer: 'We offer three memberships: Essential (free — explore compatible profiles and connect), Signature (enhanced visibility and communication) and Prestige (priority and personalised matchmaking). Each tier unlocks progressively more features: unlimited messaging, priority listing in search results, advanced match filters, profile boosts, access to horoscope detailed reports, and dedicated relationship support.',
         },
         {
           question: 'What extra features do premium members get?',

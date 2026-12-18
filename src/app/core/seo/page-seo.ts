@@ -65,7 +65,7 @@ export const PAGE_SEO = {
     index: true,
   },
   membership: {
-    title: 'Matrimony Membership Plans — Free, Silver, Gold & Platinum | Aurora',
+    title: 'Matrimony Membership Plans — Essential, Signature & Prestige | Aurora',
     description:
       'Compare Aurora Matrimony plans. Start free, then upgrade for more daily matches, advanced filters, chat, horoscope matching and profile visibility boosts.',
     path: '/premium',

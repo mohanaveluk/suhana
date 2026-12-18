@@ -443,8 +443,6 @@
       a.attachment-file { color: white; border-color: rgba(255,255,255,0.3); }
     }
 
-    .msg-delete-btn { order: -1; opacity: 0; }
-    &:hover .msg-delete-btn { opacity: 1; }
   }
 
   &.received {
@@ -511,16 +509,162 @@
     &.status-failed { color: #ff5252; }
   }
 
-  .msg-delete-btn {
-    width: 28px;
-    height: 28px;
+}
+
+// ─── Message rows: menu, selection, quotes ───────────────────────────────────
+.message-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 2px;
+  padding: 1px 4px;
+  border-radius: 10px;
+  transition: background-color 0.25s;
+
+  .message-bubble { margin-bottom: 0; }
+  &.mine .message-bubble { margin-left: auto; }
+
+  // While selecting, a click anywhere on the row ticks it — attachments don't open.
+  &.selecting {
+    cursor: pointer;
+    .bubble-content { pointer-events: none; }
+    &:hover { background: var(--app-tint-subtle, rgba(128, 0, 32, 0.04)); }
+  }
+  &.selected { background: var(--app-tint, rgba(128, 0, 32, 0.1)); }
+  &.highlighted { background: color-mix(in srgb, var(--suhana-gold, #c9a84c) 30%, transparent); }
+
+  .row-check { flex-shrink: 0; }
+}
+
+.message-bubble .bubble-content {
+  position: relative;
+
+  // ⌄ button, shown on hover / keyboard focus, like WhatsApp Web.
+  .msg-menu-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
     opacity: 0;
-    transition: opacity 0.2s;
-    mat-icon { font-size: 16px; width: 16px; height: 16px; color: var(--suhana-text-secondary); margin: -1px -3px; margin-bottom: 7px;}
+    color: inherit;
+    background: transparent;
+    transition: opacity 0.15s, background-color 0.15s;
+    mat-icon { font-size: 20px; width: 20px; height: 20px; }
+    &:hover { background-color: rgba(0, 0, 0, 0.12); }
+    &:focus-visible { opacity: 1; outline: 2px solid var(--app-focus-ring, currentColor); }
+  }
+  &:hover .msg-menu-btn,
+  .msg-menu-btn[aria-expanded='true'] { opacity: 1; }
+
+  &.deleted {
+    padding-right: 34px;
+    .deleted-time { margin-left: 8px; font-style: normal; }
+    .msg-menu-btn { top: 50%; transform: translateY(-50%); }
   }
 
-  &:hover .msg-delete-btn { opacity: 1; }
+  .forwarded-tag {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin: 0 24px 2px 0;
+    font-size: 0.7rem;
+    font-style: italic;
+    opacity: 0.75;
+    mat-icon { font-size: 14px; width: 14px; height: 14px; }
+  }
 }
+
+// Leave room for the ⌄ button on short text messages.
+.message-bubble .bubble-content:not(.has-attachment):not(.deleted) { padding-right: 30px; }
+
+// A quoted message inside a reply.
+.quote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 100%;
+  min-width: 160px;
+  margin: 0 0 6px;
+  padding: 5px 10px;
+  border: none;
+  border-left: 3px solid var(--suhana-gold, #c9a84c);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.06);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  &:hover { background: rgba(0, 0, 0, 0.1); }
+  &.quote-mine { border-left-color: var(--suhana-rose-gold, #b76e79); }
+}
+
+.message-bubble.sent .quote {
+  background: rgba(255, 255, 255, 0.16);
+  border-left-color: var(--suhana-gold-light, #e8d5a0);
+  &:hover { background: rgba(255, 255, 255, 0.24); }
+}
+
+.quote, .reply-bar-quote {
+  .quote-author { font-size: 0.74rem; font-weight: 600; }
+  .quote-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.8rem;
+    opacity: 0.85;
+    white-space: pre-wrap;
+    word-break: break-word;
+    mat-icon { font-size: 14px; width: 14px; height: 14px; vertical-align: -2px; }
+  }
+}
+
+.message-bubble.received .quote .quote-author { color: var(--suhana-maroon); }
+
+// "Replying to …" above the input.
+.reply-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 16px;
+  background: var(--app-surface);
+  border-top: 1px solid var(--suhana-rose-gold-lighter);
+
+  .reply-bar-icon { color: var(--suhana-rose-gold); flex-shrink: 0; }
+
+  .reply-bar-quote {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 10px;
+    border-left: 3px solid var(--suhana-gold, #c9a84c);
+    border-radius: 6px;
+    background: var(--app-tint-subtle, rgba(128, 0, 32, 0.05));
+    color: var(--suhana-text-primary);
+    .quote-author { color: var(--suhana-maroon); }
+    &.quote-mine { border-left-color: var(--suhana-rose-gold, #b76e79); }
+  }
+}
+
+// Selection bar (replaces the chat header while messages are selected).
+.chat-header.selection-bar {
+  .selection-count { flex: 1; margin: 0; font-size: 1rem; color: var(--suhana-maroon); }
+  .danger-icon mat-icon { color: #c62828; }
+}
+
+::ng-deep .msg-menu .danger-item,
+::ng-deep .msg-menu .danger-item mat-icon { color: #c62828 !important; }
 
 // ─── Attachment styles ────────────────────────────────────────────────────────
 .attachment-image-wrap {
@@ -789,4 +933,90 @@ a.attachment-file {
   .chat-page:not(.mobile-conv-open) .chat-main { display: flex; }
   .chat-page .chat-sidebar { display: flex !important; }
   .chat-header .back-btn { display: none; }
+}
+
+// ─── Voice message recording ─────────────────────────────────────────────────
+.recording-bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 24px;
+  background: var(--app-input-bg, var(--app-surface));
+  border: 1px solid var(--suhana-rose-gold-lighter);
+
+  .rec-discard mat-icon { color: #c62828; }
+
+  .rec-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e53935;
+    animation: rec-blink 1s steps(2, start) infinite;
+  }
+
+  .rec-timer { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 40px; color: var(--suhana-text-primary); }
+
+  .rec-meter {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 18px;
+    i {
+      width: 4px;
+      border-radius: 2px;
+      background: var(--suhana-rose-gold-lighter);
+      transition: background-color .15s;
+      &:nth-child(1) { height: 6px; }
+      &:nth-child(2) { height: 9px; }
+      &:nth-child(3) { height: 12px; }
+      &:nth-child(4) { height: 15px; }
+      &:nth-child(5) { height: 18px; }
+      &.on { background: var(--suhana-maroon); }
+    }
+  }
+
+  .rec-stop { margin-left: auto; flex-shrink: 0; }
+  .rec-stop mat-icon { color: #c62828; }
+
+  .rec-hint {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .82rem;
+    color: var(--suhana-text-secondary);
+    &.warn { color: #c62828; font-weight: 500; }
+  }
+}
+
+.review-bar {
+  padding-right: 16px;
+  .review-player { flex: 1; min-width: 0; color: var(--suhana-maroon); }
+}
+
+@keyframes rec-blink { to { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .recording-bar .rec-dot { animation: none; }
+}
+
+.mic-btn:not(:disabled) mat-icon { color: var(--suhana-maroon); }
+
+// Chat list preview icon (🎤 voice message, 📷 photo …)
+.conv-preview .preview-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 2px;
+}
+
+a.attachment-file app-file-badge { margin-right: 2px; }
+
+// Full-screen video dialog: edge to edge, black.
+::ng-deep .chat-video-fullscreen {
+  .mat-mdc-dialog-surface { border-radius: 0 !important; background: #000 !important; overflow: hidden; }
+  .mat-mdc-dialog-container { --mdc-dialog-container-shape: 0; }
 }

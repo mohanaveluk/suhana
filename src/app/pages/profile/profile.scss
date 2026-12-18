@@ -120,27 +120,7 @@
 
 // ── Membership Badge (header chip) ───────────────────────────────────────────
 .membership-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 12px;
-  border-radius: 20px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
   margin: 6px 0 2px;
-
-  &__icon {
-    font-size: 13px;
-    width: 13px;
-    height: 13px;
-  }
-
-  &--free     { background: var(--dk-surface-2, #f0f0f0); color: var(--dk-text-2, #757575); border: 1px solid #d0d0d0; }
-  &--silver   { background: linear-gradient(90deg, #e8e8e8, #bdbdbd); color: var(--dk-text, #424242); border: 1px solid #b0b0b0; }
-  &--gold     { background: linear-gradient(90deg, #fff8e1, #f9a825); color: #6d3200; border: 1px solid #f9a825; }
-  &--platinum { background: linear-gradient(90deg, #1a1a2e, #0f3460); color: #90caf9; border: 1px solid rgba(100,160,255,0.4); }
 }
 
 // ── Personality Assessment prompt (between header and membership card) ───────
@@ -167,34 +147,22 @@
 
   // ── Tier-specific themes ──────────────────────────────────────────────────
 
-  &--free {
-    background: linear-gradient(135deg, #fafafa 0%, #eeeeee 100%);
-    border: 1.5px solid #d0d0d0;
+  &--essential {
+    background: var(--dk-surface-2, linear-gradient(135deg, #fffaf8 0%, #fbeef0 100%));
+    border: 1.5px solid var(--dk-border, #ecc7d0);
 
-    .mc-icon-wrap { background: #bdbdbd; }
-    .mc-tier      { color: var(--dk-text, #424242); }
-    .mc-perks     { color: var(--dk-text-2, #757575); }
-    .mc-icon      { color: #fff; }
+    .mc-tier      { color: var(--dk-text, #7a3446); }
+    .mc-tagline   { color: var(--dk-text, #6b4450); }
+    .mc-perks     { color: var(--dk-text-2, #8a6670); }
   }
 
-  &--silver {
-    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 40%, #c8c8c8 100%);
-    border: 1.5px solid #b0b0b0;
+  &--signature {
+    background: var(--dk-surface-2, linear-gradient(135deg, #fffcf3 0%, #f8edd2 55%, #efd9a0 100%));
+    border: 1.5px solid var(--dk-border, #e2c67f);
 
-    .mc-icon-wrap { background: linear-gradient(135deg, #e0e0e0, #9e9e9e); }
-    .mc-tier      { color: var(--dk-text, #212121); }
-    .mc-perks     { color: var(--dk-text-2, #555); }
-    .mc-icon      { color: #fff; }
-  }
-
-  &--gold {
-    background: linear-gradient(135deg, #fffde7 0%, #fff59d 40%, #f9a825 100%);
-    border: 1.5px solid #f9a825;
-
-    .mc-icon-wrap { background: linear-gradient(135deg, #ffd54f, #e65100); }
-    .mc-tier      { color: #4e2000; }
-    .mc-perks     { color: #7b3a00; }
-    .mc-icon      { color: #fff; }
+    .mc-tier      { color: var(--dk-text, #6e4c08); }
+    .mc-tagline   { color: var(--dk-text, #6e5520); }
+    .mc-perks     { color: var(--dk-text-2, #866a2c); }
 
     .mc-shimmer {
       background: linear-gradient(90deg,
@@ -203,19 +171,35 @@
     }
   }
 
-  &--platinum {
-    background: linear-gradient(135deg, #0d0d1a 0%, #1a1a3e 50%, #0f2460 100%);
-    border: 1.5px solid rgba(120, 170, 255, 0.35);
+  &--prestige {
+    background: linear-gradient(135deg, #3b0716 0%, #5c0018 55%, #800020 100%);
+    border: 1.5px solid #c9a84c;
 
-    .mc-icon-wrap { background: linear-gradient(135deg, #3949ab, #1a237e); }
-    .mc-tier      { color: #e8eaff; }
-    .mc-perks     { color: #9db8e8; }
-    .mc-icon      { color: #b3c9ff; }
+    .mc-tier      { color: #f6e3b0; }
+    .mc-tagline   { color: #fff4f6; }
+    .mc-perks     { color: #e9c4cc; }
 
     .mc-shimmer {
       background: linear-gradient(90deg,
-        transparent 0%, rgba(140, 180, 255, 0.18) 50%, transparent 100%);
+        transparent 0%, rgba(232, 213, 160, 0.20) 50%, transparent 100%);
       animation: mc-shimmer 3.2s ease-in-out infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mc-shimmer { animation: none !important; }
+  }
+}
+
+// Dark mode: tier-tinted borders and a soft gold sheen instead of a white one.
+:host-context(html.app-dark) {
+  .membership-card--essential { border-color: rgba(242, 184, 198, 0.35); }
+  .membership-card--signature {
+    border-color: rgba(236, 199, 109, 0.45);
+    .mc-tier { color: #ecc76d; }
+    .mc-shimmer {
+      background: linear-gradient(90deg,
+        transparent 0%, rgba(236, 199, 109, 0.08) 50%, transparent 100%);
     }
   }
 }
@@ -235,14 +219,11 @@
 }
 
 .mc-icon-wrap {
-  width: 60px;
-  height: 60px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  --mb-size: 60px;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
+  position: relative;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .mc-icon {
@@ -265,6 +246,12 @@
   margin-bottom: 5px;
 }
 
+.mc-tagline {
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
 .mc-perks {
   font-size: 0.81rem;
   line-height: 1.5;
@@ -283,9 +270,8 @@
 
   mat-icon { margin-right: 4px; font-size: 18px; width: 18px; height: 18px; }
 
-  &--silver   { background: linear-gradient(135deg, #e0e0e0, #9e9e9e) !important; color: var(--dk-text, #212121) !important; }
-  &--gold     { background: linear-gradient(135deg, #ffd54f, #f57f17) !important; color: #3e1f00 !important; }
-  &--platinum { background: linear-gradient(135deg, #5c6bc0, #1a237e) !important; color: #e8eaff !important; }
+  &--signature { background: linear-gradient(135deg, #e8d5a0, #c9a84c) !important; color: #3e2a00 !important; }
+  &--prestige  { background: linear-gradient(135deg, #a40029, #5c0018) !important; color: #fff4dc !important; }
 }
 
 .mc-active-badge {
@@ -294,9 +280,9 @@
   gap: 6px;
   padding: 8px 18px;
   border-radius: 22px;
-  background: rgba(140, 180, 255, 0.15);
-  border: 1px solid rgba(140, 180, 255, 0.30);
-  color: #90caf9;
+  background: rgba(232, 213, 160, 0.15);
+  border: 1px solid rgba(232, 213, 160, 0.40);
+  color: #f6e3b0;
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.5px;

@@ -640,3 +640,11 @@ html.app-dark {
   outline: 3px solid var(--app-focus-ring);
   outline-offset: 3px;
 }
+
+/* Grand Launch Welcome popup (features/launch-offer) — rounded, edge-to-edge header band. */
+.launch-offer-panel .mat-mdc-dialog-surface {
+  border-radius: 20px !important;
+  overflow-x: hidden;
+  padding: 0;
+  box-shadow: 0 24px 60px rgba(60, 0, 16, 0.35);
+}
