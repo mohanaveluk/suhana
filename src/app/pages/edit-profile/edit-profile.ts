@@ -42,6 +42,9 @@ import {
 } from './weight-entry-dialog/weight-entry-dialog.component';
 import { firstValueFrom } from 'rxjs';
 import { CommonService } from '../../services/common.service';
+import { AstrologyService } from '../../features/astrology/astrology.service';
+import { AstrologyLanguageSwitchComponent } from '../../features/astrology/astrology-language-switch.component';
+import { AstrologyGuideDialogComponent } from '../../features/astrology/astrology-guide-dialog.component';
 
 const ALLOWED_PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_PHOTO_MB = 2;
@@ -75,7 +78,7 @@ function withTrailingOther(names: string[]): string[] {
 @Component({
   selector: 'app-edit-profile',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MembershipBadgeComponent, ReactiveFormsModule, RouterLink, MaterialModule, SelectSearchDirective],
+  imports: [MembershipBadgeComponent, ReactiveFormsModule, RouterLink, MaterialModule, SelectSearchDirective, AstrologyLanguageSwitchComponent],
   templateUrl: './edit-profile.html',
   styleUrl: './edit-profile.scss',
 })
@@ -144,6 +147,9 @@ export class EditProfileComponent implements OnInit {
   protected readonly stateNames   = computed(() => this._states().map(s => s.name));
 
   protected readonly countrySearch = signal('');
+  protected readonly astro = inject(AstrologyService);
+  protected readonly rashiSearch = signal('');
+  protected readonly nakshatraSearch = signal('');
   protected readonly stateSearch   = signal('');
 
   protected readonly filteredCountries = computed(() => {
@@ -407,9 +413,6 @@ export class EditProfileComponent implements OnInit {
   protected readonly occupationList  = ['Software Engineer', 'Doctor', 'Lawyer', 'Business Analyst', 'Teacher', 'Designer', 'Entrepreneur', 'CA', 'Government', 'Other'];
   protected readonly heights         = ["4'10\"","4'11\"","5'0\"","5'1\"","5'2\"","5'3\"","5'4\"","5'5\"","5'6\"","5'7\"","5'8\"","5'9\"","5'10\"","5'11\"","6'0\"","6'1\"","6'2\"","6'3\""];
   protected readonly complexions     = ['Fair', 'Wheatish', 'Dusky', 'Dark'];
-  protected readonly rashiList       = ['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrishchika','Dhanu','Makara','Kumbha','Meena'];
-  protected readonly nakshatraList   = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Moola','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishtha','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
-  protected readonly manglikOptions  = ['Manglik', 'Non-Manglik', 'Partial Manglik', 'Unknown'];
   protected readonly cities          = ['Mumbai','Delhi','Bangalore','Chennai','Hyderabad','Pune','Kolkata','Jaipur','Ahmedabad','Surat','Other'];
 
   protected readonly photoPrivacyOptions: { value: PhotoPrivacy; label: string; icon: string }[] = [
@@ -429,6 +432,10 @@ export class EditProfileComponent implements OnInit {
     { value: 'vegan',          label: 'Vegan' },
     { value: 'eggetarian',     label: 'Eggetarian' },
   ];
+
+  protected openAstrologyGuide(): void {
+    this.dialog.open(AstrologyGuideDialogComponent, { width: '560px', maxWidth: '95vw', autoFocus: false });
+  }
 
   async ngOnInit(): Promise<void> {
     // The age-range rule depends on country (Location) and gender (Basic Info), which live
@@ -464,6 +471,8 @@ export class EditProfileComponent implements OnInit {
     this.religionForm.patchValue({
       religion: p.religion, caste: p.caste ?? '', motherTongue: p.motherTongue,
     });
+    // A Tamil speaker sees Tamil names by default until they choose otherwise.
+    this.astro.useMotherTongue(p.motherTongue);
     this.locationForm.patchValue({
       city: p.location.city, state: p.location.state,
       country: p.location.country, willingToRelocate: p.location.willingToRelocate,

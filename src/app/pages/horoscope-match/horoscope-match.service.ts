@@ -14,9 +14,11 @@ export class HoroscopeMatchService {
    * Calls GET /v1/matches/userx/:matchUserId
    * @param matchUserId The userId of the profile to compare against
    */
-  getHoroscopeMatch(matchUserId: string): Observable<HoroscopeMatchResponse> {
+  getHoroscopeMatch(matchUserId: string, lang?: string): Observable<HoroscopeMatchResponse> {
+    // `lang`: report language; without it the API uses the member's saved preference.
     return this.http.get<HoroscopeMatchResponse>(
-      `${this.baseUrl}/v1/matches/userx/${matchUserId}`
+      `${this.baseUrl}/v1/matches/userx/${matchUserId}`,
+      lang ? { params: { lang } } : {}
     );
   }
 }

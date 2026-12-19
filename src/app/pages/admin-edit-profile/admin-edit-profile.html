@@ -411,6 +411,12 @@
           </mat-expansion-panel-header>
 
           <form [formGroup]="horoscopeForm" class="ep-form">
+            <div class="astro-tools">
+              <app-astrology-language-switch />
+              <button mat-button type="button" class="astro-tools__guide" (click)="openAstrologyGuide()">
+                <mat-icon>info_outline</mat-icon> Find your Rashi &amp; Nakshatra
+              </button>
+            </div>
             <div class="ep-row">
               <mat-form-field appearance="outline">
                 <mat-label>Date of Birth (Horoscope)</mat-label>
@@ -432,25 +438,74 @@
               </mat-form-field>
               <mat-form-field appearance="outline">
                 <mat-label>Manglik Status</mat-label>
-                <mat-select formControlName="manglikStatus">
+                <mat-select formControlName="manglikStatus"
+                            panelClass="astro-select-panel">
+                  <mat-select-trigger>{{ astro.display('manglik', horoscopeForm.controls.manglikStatus.value) }}</mat-select-trigger>
                   <mat-option value="">Not specified</mat-option>
-                  @for (m of manglikOptions; track m) { <mat-option [value]="m">{{ m }}</mat-option> }
+                  @for (t of astro.list('manglik'); track t.value) {
+                    <mat-option [value]="t.value">
+                      <span class="astro-opt">{{ t.value }}</span>
+                      @if (astro.subtitle(t); as sub) { <span class="astro-opt__sub">{{ sub }}</span> }
+                    </mat-option>
+                  }
                 </mat-select>
               </mat-form-field>
             </div>
             <div class="ep-row">
               <mat-form-field appearance="outline">
                 <mat-label>Rashi (Moon Sign)</mat-label>
-                <mat-select formControlName="rashi">
+                <mat-select formControlName="rashi"
+                            [appSelectSearch]="rashiSearch()"
+                            (openedChange)="!$event && rashiSearch.set('')"
+                            panelClass="astro-select-panel">
+                  <mat-select-trigger>{{ astro.display('rashi', horoscopeForm.controls.rashi.value) }}</mat-select-trigger>
+                  <div class="select-search-box"
+                       (mousedown)="$event.stopPropagation()"
+                       (click)="$event.stopPropagation()">
+                    <mat-icon>search</mat-icon>
+                    <input placeholder="Search in English or your language..."
+                           [value]="rashiSearch()"
+                           (input)="rashiSearch.set($any($event.target).value)"
+                           (keydown)="onSelectSearchKeydown($event)" />
+                  </div>
                   <mat-option value="">Not specified</mat-option>
-                  @for (r of rashiList; track r) { <mat-option [value]="r">{{ r }}</mat-option> }
+                  @for (t of astro.filter('rashi', rashiSearch()); track t.value) {
+                    <mat-option [value]="t.value">
+                      <span class="astro-opt">{{ t.value }}</span>
+                      @if (astro.subtitle(t); as sub) { <span class="astro-opt__sub">{{ sub }}</span> }
+                    </mat-option>
+                  }
+                  @if (astro.filter('rashi', rashiSearch()).length === 0) {
+                    <div class="select-no-match">No results</div>
+                  }
                 </mat-select>
               </mat-form-field>
               <mat-form-field appearance="outline">
                 <mat-label>Nakshatra (Birth Star)</mat-label>
-                <mat-select formControlName="nakshatra">
+                <mat-select formControlName="nakshatra"
+                            [appSelectSearch]="nakshatraSearch()"
+                            (openedChange)="!$event && nakshatraSearch.set('')"
+                            panelClass="astro-select-panel">
+                  <mat-select-trigger>{{ astro.display('nakshatra', horoscopeForm.controls.nakshatra.value) }}</mat-select-trigger>
+                  <div class="select-search-box"
+                       (mousedown)="$event.stopPropagation()"
+                       (click)="$event.stopPropagation()">
+                    <mat-icon>search</mat-icon>
+                    <input placeholder="Search in English or your language..."
+                           [value]="nakshatraSearch()"
+                           (input)="nakshatraSearch.set($any($event.target).value)"
+                           (keydown)="onSelectSearchKeydown($event)" />
+                  </div>
                   <mat-option value="">Not specified</mat-option>
-                  @for (n of nakshatraList; track n) { <mat-option [value]="n">{{ n }}</mat-option> }
+                  @for (t of astro.filter('nakshatra', nakshatraSearch()); track t.value) {
+                    <mat-option [value]="t.value">
+                      <span class="astro-opt">{{ t.value }}</span>
+                      @if (astro.subtitle(t); as sub) { <span class="astro-opt__sub">{{ sub }}</span> }
+                    </mat-option>
+                  }
+                  @if (astro.filter('nakshatra', nakshatraSearch()).length === 0) {
+                    <div class="select-no-match">No results</div>
+                  }
                 </mat-select>
               </mat-form-field>
             </div>

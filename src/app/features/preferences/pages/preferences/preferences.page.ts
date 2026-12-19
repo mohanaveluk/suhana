@@ -6,6 +6,7 @@ import { UserPreferencesService } from '../../services/user-preferences.service'
 import { NAVIGATION_THEMES, NavigationThemeId } from '../../themes/theme.config';
 import { AppearanceMode } from '../../models/preferences.model';
 import { ThemeLivePreviewComponent } from '../../components/theme-live-preview/theme-live-preview.component';
+import { ReportLanguageService } from '../../../astrology/report-language.service';
 
 interface ModeOption { id: AppearanceMode; label: string; icon: string; description: string }
 
@@ -24,6 +25,7 @@ interface ModeOption { id: AppearanceMode; label: string; icon: string; descript
 })
 export class PreferencesPage {
   protected readonly prefs = inject(UserPreferencesService);
+  protected readonly reportLanguage = inject(ReportLanguageService);
   private readonly location = inject(Location);
 
   protected readonly themes = NAVIGATION_THEMES;

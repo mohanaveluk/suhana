@@ -910,7 +910,7 @@
                             </div>
                             <div class="horo-body">
                               <span class="horo-label">Rashi (Moon Sign)</span>
-                              <span class="horo-value">{{ p.horoscope.rashi }}</span>
+                              <span class="horo-value">{{ p.horoscope.rashi | astroName:'rashi' }}</span>
                             </div>
                           </div>
                         }
@@ -922,7 +922,7 @@
                             </div>
                             <div class="horo-body">
                               <span class="horo-label">Nakshatra</span>
-                              <span class="horo-value">{{ p.horoscope.nakshatra }}</span>
+                              <span class="horo-value">{{ p.horoscope.nakshatra | astroName:'nakshatra' }}</span>
                             </div>
                           </div>
                         }
@@ -937,7 +937,7 @@
                               <span
                                 class="horo-value"
                                 [class.manglik-yes]="p.horoscope.manglikStatus.toLowerCase() === 'yes'">
-                                {{ p.horoscope.manglikStatus }}
+                                {{ p.horoscope.manglikStatus | astroName:'manglik' }}
                               </span>
                             </div>
                           </div>

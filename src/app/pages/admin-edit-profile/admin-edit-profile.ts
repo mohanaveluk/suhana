@@ -13,6 +13,12 @@ import {
   ProfilePhoto,
 } from '../../models/user.model';
 import { firstValueFrom } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
+import { SelectSearchDirective } from '../../shared/directives/select-search.directive';
+import { onSelectSearchKeydown } from '../../shared/utils/select-search.util';
+import { AstrologyService } from '../../features/astrology/astrology.service';
+import { AstrologyLanguageSwitchComponent } from '../../features/astrology/astrology-language-switch.component';
+import { AstrologyGuideDialogComponent } from '../../features/astrology/astrology-guide-dialog.component';
 
 const ALLOWED_PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_PHOTO_MB = 2;
@@ -23,7 +29,7 @@ const MAX_HOROSCOPE_MB = 10;
 @Component({
   selector: 'app-admin-edit-profile',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MembershipBadgeComponent, ReactiveFormsModule, MaterialModule],
+  imports: [MembershipBadgeComponent, ReactiveFormsModule, MaterialModule, SelectSearchDirective, AstrologyLanguageSwitchComponent],
   templateUrl: './admin-edit-profile.html',
   styleUrl: './admin-edit-profile.scss',
 })
@@ -33,6 +39,11 @@ export class AdminEditProfileComponent implements OnInit {
   private readonly api = inject(ApiService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly dialog = inject(MatDialog);
+  protected readonly onSelectSearchKeydown = onSelectSearchKeydown;
+  protected readonly astro = inject(AstrologyService);
+  protected readonly rashiSearch = signal('');
+  protected readonly nakshatraSearch = signal('');
 
   protected readonly isLoading = signal(true);
   protected readonly isSaving = signal(false);
@@ -200,9 +211,9 @@ export class AdminEditProfileComponent implements OnInit {
   protected readonly heights         = ["4'10\"","4'11\"","5'0\"","5'1\"","5'2\"","5'3\"","5'4\"","5'5\"","5'6\"","5'7\"","5'8\"","5'9\"","5'10\"","5'11\"","6'0\"","6'1\"","6'2\"","6'3\""];
   protected readonly complexions     = ['Fair', 'Wheatish', 'Dusky', 'Dark'];
   protected readonly workingStatuses = ['Employed', 'Self-Employed', 'Business', 'Not Working', 'Student'];
-  protected readonly rashiList       = ['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrishchika','Dhanu','Makara','Kumbha','Meena'];
-  protected readonly nakshatraList   = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Moola','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishtha','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
-  protected readonly manglikOptions  = ['Manglik', 'Non-Manglik', 'Partial Manglik', 'Unknown'];
+  protected openAstrologyGuide(): void {
+    this.dialog.open(AstrologyGuideDialogComponent, { width: '560px', maxWidth: '95vw', autoFocus: false });
+  }
   protected readonly cities          = ['Mumbai','Delhi','Bangalore','Chennai','Hyderabad','Pune','Kolkata','Jaipur','Ahmedabad','Surat','Other'];
 
   protected readonly photoPrivacyOptions: { value: PhotoPrivacy; label: string; icon: string }[] = [

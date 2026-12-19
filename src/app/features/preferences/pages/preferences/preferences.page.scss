@@ -228,3 +228,12 @@
 @media (prefers-reduced-motion: reduce) {
   .pf-theme, .pf-mode { transition: none; &:hover { transform: none; } }
 }
+
+.pf-lang { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-lang__opt {
+  display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 14px; color: var(--app-text-primary); background: var(--app-surface);
+  border: 1px solid var(--app-border-strong, var(--app-border));
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+}
+.pf-lang__opt--selected { background: var(--app-selected-bg); color: var(--app-selected-text); border-color: transparent; font-weight: 600; }

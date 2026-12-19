@@ -1,3 +1,5 @@
+import type { ReportLanguageInfo } from '../../features/astrology/astrology.model';
+
 // ── Profile shapes ────────────────────────────────────────────────────────────
 
 export interface HoroscopeMatchResponse {
@@ -5,6 +7,8 @@ export interface HoroscopeMatchResponse {
   match: Record<string, unknown>;
   horoscopeReport: HoroscopeReport;
   fromCache: boolean;
+  /** Language of the report text; absent from APIs before report languages. */
+  reportLanguage?: ReportLanguageInfo | null;
 }
 
 export interface HoroscopeProfiles {
@@ -81,6 +85,8 @@ export interface HoroscopePhoto {
 // ── Report shapes ─────────────────────────────────────────────────────────────
 
 export interface HoroscopeReport {
+  /** On a translated report: the English category / severity values → their translation. */
+  _labels?: Record<string, string>;
   doshaAnalysis: DoshaAnalysis;
   aiMatchSummary: string;
   kundliMatching: KundliMatching;

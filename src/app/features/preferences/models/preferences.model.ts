@@ -13,9 +13,11 @@ export interface UserPreferencesDto {
   appearanceMode: AppearanceMode;
   /** null when the user has never saved (the API returned defaults). */
   updatedAt: string | null;
+  /** Language AI reports are read in ('en', 'ta'…); null until chosen. Older APIs omit it. */
+  reportLanguage?: string | null;
 }
 
-export type UpdateUserPreferencesDto = Partial<Pick<UserPreferencesDto, 'navigationTheme' | 'appearanceMode'>>;
+export type UpdateUserPreferencesDto = Partial<Pick<UserPreferencesDto, 'navigationTheme' | 'appearanceMode' | 'reportLanguage'>>;
 
 /** Auto-save state shown on the Preferences page. */
 export type PreferencesSaveStatus = 'idle' | 'saving' | 'saved' | 'error';

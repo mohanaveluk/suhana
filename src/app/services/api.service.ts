@@ -25,6 +25,7 @@ import {
   ClaimableListing, ClaimStatus, CreateClaimRequest, ListingClaim, ManagementType, ProviderDashboard, ProviderListing,
   ProviderRegisterRequest, ReviewDecision,
 } from '../features/provider-portal/models/provider-portal.model';
+import { AstrologyTerms } from '../features/astrology/astrology.model';
 
 /** Query params for Discover: drops empty values, joins arrays with commas. */
 function discoverParams(query: object): HttpParams {
@@ -241,8 +242,12 @@ export class ApiService {
   }
 
   /** `includeBirthDateMatch` also asks for `birthDateMatchInfo` (an AI call on the API — use only where it is shown). */
-  getMatchByUserId(id: string, includeBirthDateMatch = false): Observable<any> {
-    const options = includeBirthDateMatch ? { params: { includeBirthDateMatch: 'true' } } : {};
+  getMatchByUserId(id: string, includeBirthDateMatch = false, lang?: string): Observable<any> {
+    const params: Record<string, string> = {};
+    if (includeBirthDateMatch) params['includeBirthDateMatch'] = 'true';
+    // Report language for birthDateMatchInfo; without it the API uses the saved preference.
+    if (includeBirthDateMatch && lang) params['lang'] = lang;
+    const options = Object.keys(params).length ? { params } : {};
     return this.http.get(`${this.baseUrl}/v1/matches/user/${id}`, options);
   }
   
@@ -536,6 +541,11 @@ export class ApiService {
     educationLevels: { id: number; name: string }[];
   }> {
     return this.http.get<any>(`${this.baseUrl}/v1/lookup/values`);
+  }
+
+  /** Rashi / Nakshatra / Manglik names in each supported language (display only, public). */
+  getAstrologyTerms(): Observable<AstrologyTerms> {
+    return this.http.get<AstrologyTerms>(`${this.baseUrl}/v1/lookup/astrology-terms`);
   }
 
   // Countries / States

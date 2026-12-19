@@ -38,6 +38,7 @@ import { PersonalityProfileCardComponent } from '../../features/personality/comp
 import { PersonalityMatchPanelComponent } from '../../features/personality/components/personality-match-panel/personality-match-panel.component';
 import { PersonalityPromptComponent } from '../../features/personality/components/personality-prompt/personality-prompt.component';
 import { profileIdOf, toErrorMessage } from '../../features/personality/utils/personality.utils';
+import { AstroNamePipe } from '../../features/astrology/astro-name.pipe';
 
 /** Index of the Personality tab — tabs 0–3 (About, Career, Family, Preferences) are always present. */
 const PERSONALITY_TAB_INDEX = 4;
@@ -50,6 +51,7 @@ const PERSONALITY_TAB_INDEX = 4;
   imports: [
     CommonModule, RouterLink, MaterialModule, RecentlyVisitedProfileComponent,
     PersonalityProfileCardComponent, PersonalityMatchPanelComponent, PersonalityPromptComponent,
+    AstroNamePipe,
   ],
   templateUrl: './profile-view.component.html',
   styleUrl: './profile-view.component.scss',
