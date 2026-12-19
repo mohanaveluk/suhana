@@ -3,6 +3,8 @@ export interface ContactRequest {
   lastName: string;
   email: string;
   mobile?: string;
+  /** Optional subject line (the API accepts one). */
+  subject?: string;
   message: string;
 }
 

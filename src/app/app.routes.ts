@@ -208,6 +208,14 @@ export const routes: Routes = [
   },
   { path: 'privacy', redirectTo: 'privacy-policy', pathMatch: 'full' },
   {
+    // Google Play needs a web page to delete an account without the app. Public on
+    // purpose: signed-in members delete here, others sign in or send a request.
+    path: 'delete-account',
+    data: { seo: PAGE_SEO.deleteAccount },
+    loadComponent: () =>
+      import('./pages/delete-account/delete-account.component').then(m => m.DeleteAccountComponent),
+  },
+  {
     path: 'terms-of-service',
     data: { seo: PAGE_SEO.terms },
     loadComponent: () =>
