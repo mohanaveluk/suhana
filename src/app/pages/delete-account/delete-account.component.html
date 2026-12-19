@@ -1,0 +1,187 @@
+<div class="da-page">
+  <section class="da-hero" aria-labelledby="da-title">
+    <div class="suhana-container da-hero__inner">
+      <span class="da-hero__badge"><mat-icon aria-hidden="true">manage_accounts</mat-icon> Your account, your choice</span>
+      <h1 id="da-title" class="da-hero__title">Delete your Aurora Matrimony account</h1>
+      <p class="da-hero__subtitle">
+        This page applies to your Aurora Matrimony account on the website
+        (www.auroramatrimony.com) and in the <strong>Aurora Matrimony</strong> Android app.
+        It is the same account in both.
+      </p>
+    </div>
+  </section>
+
+  <div class="suhana-container da-body">
+    <!-- ── Ways to delete ─────────────────────────────────────────── -->
+    <section class="da-card" aria-labelledby="da-ways">
+      <h2 id="da-ways" class="da-card__title"><mat-icon aria-hidden="true">route</mat-icon> How to delete your account</h2>
+      <ol class="da-steps">
+        <li>
+          <strong>In the Android app:</strong> open <em>Me</em> → <em>Settings</em> →
+          <em>Delete account</em>, then confirm.
+        </li>
+        <li>
+          <strong>On the website:</strong> sign in, open <em>Settings</em> →
+          <em>Delete Account</em>, then confirm.
+        </li>
+        <li>
+          <strong>On this page:</strong> delete it below while signed in — or, if you can’t
+          sign in, send us a deletion request.
+        </li>
+      </ol>
+    </section>
+
+    <!-- ── Delete now / request ───────────────────────────────────── -->
+    <section class="da-card da-card--action" aria-labelledby="da-action" aria-live="polite">
+      @if (deleted()) {
+        <div class="da-done" role="status">
+          <mat-icon class="da-done__icon" aria-hidden="true">check_circle</mat-icon>
+          <h2 id="da-action">Your account has been deleted</h2>
+          <p>
+            You’ve been signed out on this device, your profile is no longer shown to members,
+            and the account can no longer sign in on the website or the app.
+          </p>
+          <a mat-stroked-button class="suhana-btn-outline" routerLink="/">Go to the home page</a>
+        </div>
+      } @else if (auth.authenticated()) {
+        <h2 id="da-action" class="da-card__title"><mat-icon aria-hidden="true">delete_forever</mat-icon> Delete my account now</h2>
+        <p>
+          Signed in as <strong>{{ auth.user()?.email }}</strong>.
+          This can’t be undone from your side — to use Aurora again you would need to register a new account.
+        </p>
+
+        <mat-checkbox class="da-check" [formControl]="understood">
+          I understand that my profile, photos, matches, interests and conversations will no
+          longer be available to me.
+        </mat-checkbox>
+
+        <mat-form-field appearance="outline" class="da-field">
+          <mat-label>Type DELETE to confirm</mat-label>
+          <input matInput [formControl]="confirmText" autocomplete="off" aria-describedby="da-confirm-hint" />
+          <mat-hint id="da-confirm-hint">Capital or small letters both work.</mat-hint>
+        </mat-form-field>
+
+        @if (deleteError()) {
+          <p class="da-error" role="alert"><mat-icon aria-hidden="true">error_outline</mat-icon> {{ deleteError() }}</p>
+        }
+
+        <button mat-raised-button class="da-danger" type="button"
+                [attr.aria-disabled]="!canDelete() || deleting()"
+                [class.da-danger--off]="!canDelete()"
+                (click)="deleteNow()">
+          @if (deleting()) {
+            <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
+          } @else {
+            <mat-icon aria-hidden="true">delete_forever</mat-icon>
+          }
+          Delete my account
+        </button>
+        @if (!canDelete() && (confirmText.touched || understood.touched)) {
+          <p class="da-hint-text">Tick the box and type DELETE to enable deletion.</p>
+        }
+      } @else {
+        <h2 id="da-action" class="da-card__title"><mat-icon aria-hidden="true">login</mat-icon> Sign in to delete your account</h2>
+        <p>Signing in proves the account is yours, and lets you delete it straight away.</p>
+        <a mat-raised-button class="suhana-btn-primary" routerLink="/login" [queryParams]="{ returnUrl: '/delete-account' }">
+          <mat-icon aria-hidden="true">login</mat-icon> Sign in
+        </a>
+
+        <mat-divider class="da-divider"></mat-divider>
+
+        <h3 class="da-sub">Can’t sign in? Send us a deletion request</h3>
+        @if (requestSent()) {
+          <div class="da-done da-done--small" role="status">
+            <mat-icon class="da-done__icon" aria-hidden="true">mark_email_read</mat-icon>
+            <p>
+              Thank you — we’ve received your request. We’ll check that the account belongs to you
+              and confirm by email when it has been deleted.
+            </p>
+          </div>
+        } @else {
+          <p>
+            Use the email address and mobile number registered with your account so we can find it
+            and confirm it’s yours.
+          </p>
+          <form [formGroup]="requestForm" (ngSubmit)="sendRequest()" class="da-form" novalidate>
+            <mat-form-field appearance="outline">
+              <mat-label>First name</mat-label>
+              <input matInput formControlName="firstName" autocomplete="given-name" />
+              @if (requestForm.controls.firstName.invalid) { <mat-error>Please enter your first name.</mat-error> }
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Last name</mat-label>
+              <input matInput formControlName="lastName" autocomplete="family-name" />
+              @if (requestForm.controls.lastName.invalid) { <mat-error>Please enter your last name.</mat-error> }
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Account email</mat-label>
+              <input matInput type="email" formControlName="email" autocomplete="email" />
+              @if (requestForm.controls.email.invalid) { <mat-error>Please enter a valid email address.</mat-error> }
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Registered mobile number</mat-label>
+              <input matInput type="tel" formControlName="mobile" autocomplete="tel" />
+              @if (requestForm.controls.mobile.invalid) { <mat-error>Please enter your mobile number.</mat-error> }
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="da-form__wide">
+              <mat-label>Anything else we should know (optional)</mat-label>
+              <textarea matInput rows="3" formControlName="note"></textarea>
+            </mat-form-field>
+
+            @if (requestError()) {
+              <p class="da-error da-form__wide" role="alert"><mat-icon aria-hidden="true">error_outline</mat-icon> {{ requestError() }}</p>
+            }
+
+            <div class="da-form__wide">
+              <button mat-stroked-button class="suhana-btn-outline" type="submit"
+                      [disabled]="sending()" (click)="requestForm.markAllAsTouched()">
+                @if (sending()) {
+                  <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
+                }
+                Send deletion request
+              </button>
+              <p class="da-hint-text">
+                Or email <a href="mailto:support@auroramatrimony.com?subject=Account%20deletion%20request">support&#64;auroramatrimony.com</a>
+                from your account’s email address.
+              </p>
+            </div>
+          </form>
+        }
+      }
+    </section>
+
+    <!-- ── What happens ───────────────────────────────────────────── -->
+    <section class="da-card" aria-labelledby="da-what">
+      <h2 id="da-what" class="da-card__title"><mat-icon aria-hidden="true">info</mat-icon> What happens when you delete your account</h2>
+      <h3 class="da-sub">Straight away</h3>
+      <ul class="da-list">
+        <li>You are signed out, and the account can no longer sign in on the website or the app.</li>
+        <li>Your profile stops appearing in search, matches and profile pages for other members.</li>
+        <li>Your membership ends; nothing is charged.</li>
+      </ul>
+
+      <h3 class="da-sub">Your data</h3>
+      <p>
+        The data linked to your account includes your profile details (including birth and
+        horoscope details), photos and gallery, voice and video introductions, interests,
+        shortlists, messages, personality results and settings.
+      </p>
+      @if (erasureDays !== null) {
+        <p>
+          It is permanently erased within <strong>{{ erasureDays }} days</strong> of deletion,
+          except records we must keep by law, which are kept only as long as the law requires.
+        </p>
+      } @else {
+        <p>
+          If you also want this remaining data permanently erased, send a deletion request above
+          (or email us). We’ll confirm by email once it’s done. Records we must keep by law are
+          kept only as long as the law requires.
+        </p>
+      }
+      <p class="da-small">
+        More about how we handle your information: <a routerLink="/privacy-policy">Privacy Policy</a>.
+        Questions? <a routerLink="/contact">Contact us</a>.
+      </p>
+    </section>
+  </div>
+</div>

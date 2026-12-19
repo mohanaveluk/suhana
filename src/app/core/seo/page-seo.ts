@@ -78,6 +78,13 @@ export const PAGE_SEO = {
     path: '/privacy-policy',
     index: true,
   },
+  deleteAccount: {
+    title: 'Delete Your Account | Aurora Matrimony',
+    description:
+      'How to delete your Aurora Matrimony account on the website or the Android app, what happens to your data, and how to request deletion if you cannot sign in.',
+    path: '/delete-account',
+    index: true,
+  },
   terms: {
     title: 'Terms of Service | Aurora Matrimony',
     description:

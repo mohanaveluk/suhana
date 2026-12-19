@@ -20,6 +20,7 @@ const STATIC_PUBLIC_PAGES = [
   'safety-tips',
   'success-stories',
   'privacy-policy',
+  'delete-account',
   'terms-of-service',
   'premium',
   'testimonials/reviews',

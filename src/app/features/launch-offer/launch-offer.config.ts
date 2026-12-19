@@ -20,7 +20,7 @@ export const LAUNCH_OFFER = {
 /** Paths where the popup never opens (sign-up/sign-in flows, checkout, legal, admin…). */
 export const LAUNCH_OFFER_EXCLUDED_PATHS: readonly RegExp[] = [
   /^\/(register|login|forgot-password|registration-success|auth|accept|premium\/payment)(\/|$)/,
-  /^\/(privacy-policy|privacy|terms-of-service|terms|service-unavailable)(\/|$)/,
+  /^\/(privacy-policy|privacy|terms-of-service|terms|service-unavailable|delete-account)(\/|$)/,
   /^\/(admin|providers)(\/|$)/,
   /^\/[^/]+\/admin(\/|$)/,
 ];
