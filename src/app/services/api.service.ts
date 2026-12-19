@@ -242,8 +242,12 @@ export class ApiService {
   }
 
   /** `includeBirthDateMatch` also asks for `birthDateMatchInfo` (an AI call on the API — use only where it is shown). */
-  getMatchByUserId(id: string, includeBirthDateMatch = false): Observable<any> {
-    const options = includeBirthDateMatch ? { params: { includeBirthDateMatch: 'true' } } : {};
+  getMatchByUserId(id: string, includeBirthDateMatch = false, lang?: string): Observable<any> {
+    const params: Record<string, string> = {};
+    if (includeBirthDateMatch) params['includeBirthDateMatch'] = 'true';
+    // Report language for birthDateMatchInfo; without it the API uses the saved preference.
+    if (includeBirthDateMatch && lang) params['lang'] = lang;
+    const options = Object.keys(params).length ? { params } : {};
     return this.http.get(`${this.baseUrl}/v1/matches/user/${id}`, options);
   }
   

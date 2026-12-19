@@ -343,6 +343,8 @@
                     </div>
                     <p class="bd-summary">{{ bd.summary }}</p>
                   </div>
+                  <app-report-language-bar [info]="birthDateLanguage()" [dense]="true"
+                                           (languageChange)="reloadBirthDateMatch($event)" />
 
                   <div class="bd-grid">
                     @if (bd.emotionalCompatibility) {

@@ -25,12 +25,13 @@ import {
   PlanetComparisonDisplay,
   HousePlacementDisplay,
 } from './horoscope-match.model';
+import { ReportLanguageBarComponent } from '../../features/astrology/report-language-bar.component';
 
 @Component({
   selector: 'app-horoscope-match',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, MaterialModule, BirthChartComponent, MembershipBadgeComponent],
+  imports: [CommonModule, MaterialModule, BirthChartComponent, MembershipBadgeComponent, ReportLanguageBarComponent],
   templateUrl: './horoscope-match.component.html',
   styleUrl: './horoscope-match.component.scss',
 })
@@ -155,10 +156,10 @@ export class HoroscopeMatchComponent implements OnInit {
   }
 
   /** Loads (or reloads) the horoscope compatibility report from the API */
-  protected loadData(): void {
+  protected loadData(lang?: string): void {
     this.isLoading.set(true);
     this.error.set(null);
-    this.svc.getHoroscopeMatch(this.matchUserId).subscribe({
+    this.svc.getHoroscopeMatch(this.matchUserId, lang).subscribe({
       next: response => {
         this.data.set(response);
         this.isLoading.set(false);
@@ -170,6 +171,11 @@ export class HoroscopeMatchComponent implements OnInit {
         this.isLoading.set(false);
       },
     });
+  }
+
+  /** A category / severity value in the report's language (English values stay for colours). */
+  protected label(value: string | null | undefined): string {
+    return (value && this.data()?.horoscopeReport?._labels?.[value]) || value || '';
   }
 
   protected navigateToPremium(): void { this.router.navigate(['/premium']); }

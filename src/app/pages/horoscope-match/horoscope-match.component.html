@@ -163,7 +163,7 @@
           </div>
 
           <div class="hm-category-badge" [ngClass]="categoryClass()">
-            {{ overallCategory() }}
+            {{ label(overallCategory()) }}
           </div>
 
           <div class="hm-hero-hearts">
@@ -217,6 +217,13 @@
         </div>
       }
     </div>
+
+    <!-- Report language: switch / one-time offer / AI-translation note -->
+    @if (data()?.reportLanguage; as rl) {
+      <div class="suhana-container hm-language">
+        <app-report-language-bar [info]="rl" (languageChange)="loadData($event)" />
+      </div>
+    }
 
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <!--  QUICK STATS STRIP                                                -->
@@ -303,7 +310,7 @@
                     </div>
                     <div>
                       <p class="hm-overall-label">Overall Compatibility</p>
-                      <p class="hm-overall-category">{{ overallCategory() }}</p>
+                      <p class="hm-overall-category">{{ label(overallCategory()) }}</p>
                     </div>
                   </div>
                   <span class="hm-overall-pct" [style.color]="scoreColor()">
@@ -426,7 +433,7 @@
                   </div>
                   <div>
                     <h2 class="hm-rec-title">Final Recommendation</h2>
-                    <p class="hm-rec-category">{{ hr.finalRecommendation.category }}</p>
+                    <p class="hm-rec-category">{{ label(hr.finalRecommendation.category) }}</p>
                   </div>
                 </div>
                 <div class="hm-rec-body">
@@ -517,7 +524,7 @@
                   </mat-panel-title>
                   <mat-panel-description>
                     {{ hr.kundliMatching.totalScore }} / {{ hr.kundliMatching.maxScore }}
-                    &nbsp;•&nbsp; {{ hr.kundliMatching.compatibilityCategory }}
+                    &nbsp;•&nbsp; {{ label(hr.kundliMatching.compatibilityCategory) }}
                   </mat-panel-description>
                 </mat-expansion-panel-header>
 
@@ -551,7 +558,7 @@
                     <strong [style.color]="getScoreColor(hr.kundliMatching.compatibilityPercentage)">
                       {{ hr.kundliMatching.compatibilityPercentage | number:'1.0-1' }}% Compatible
                     </strong>
-                    &nbsp;&mdash;&nbsp; {{ hr.kundliMatching.compatibilityCategory }}
+                    &nbsp;&mdash;&nbsp; {{ label(hr.kundliMatching.compatibilityCategory) }}
                   </span>
                 </div>
               </mat-expansion-panel>
@@ -580,7 +587,7 @@
                           <mat-chip class="hm-severity-chip"
                             [ngClass]="getSeverityClass(dosha.entry.severity)"
                             [disableRipple]="true">
-                            {{ dosha.entry.severity }}
+                            {{ label(dosha.entry.severity) }}
                           </mat-chip>
                         </mat-card-subtitle>
                       </mat-card-header>

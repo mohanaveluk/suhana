@@ -1,3 +1,5 @@
+import type { ReportLanguageInfo } from '../features/astrology/astrology.model';
+
 export type UserRole = 'guest' | 'registered' | 'admin' | 'tester';
 export type Gender = 'bride' | 'groom';
 export type ProfileStatus = 'active' | 'inactive' | 'pending' | 'reported' | 'blocked';
@@ -198,6 +200,8 @@ export interface MatchResult {
    * (missing date of birth, AI provider out of credit, timeout…).
    */
   birthDateMatchInfo?: BirthDateMatchInfo | null;
+  /** Language of birthDateMatchInfo's text (suhana-api ReportTranslationService.info). */
+  reportLanguage?: ReportLanguageInfo | null;
 }
 
 /** Mirrors suhana-api `HoroscopeMatchResult` (src/modules/horoscope/horoscope.service.ts). */

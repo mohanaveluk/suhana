@@ -116,13 +116,13 @@ export class MatchService {
    */
   async getMatchByUserId(
     id: string,
-    options: { includeBirthDateMatch?: boolean } = {},
+    options: { includeBirthDateMatch?: boolean; lang?: string } = {},
   ): Promise<MatchResult | undefined> {
     const match = options.includeBirthDateMatch ? undefined : this.matchResults().find(m => m.userId === id);
     if (match) return match;
 
     try {
-      const apiMatch = await firstValueFrom(this.api.getMatchByUserId(id, !!options.includeBirthDateMatch));
+      const apiMatch = await firstValueFrom(this.api.getMatchByUserId(id, !!options.includeBirthDateMatch, options.lang));
       return apiMatch ? { ...apiMatch, userId: id } : undefined;
     } catch {
       return undefined;

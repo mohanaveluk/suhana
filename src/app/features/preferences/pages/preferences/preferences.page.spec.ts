@@ -4,6 +4,19 @@ import { signal } from '@angular/core';
 import { PreferencesPage } from './preferences.page';
 import { UserPreferencesService } from '../../services/user-preferences.service';
 import { getNavigationTheme } from '../../themes/theme.config';
+import { ReportLanguageService } from '../../../astrology/report-language.service';
+
+function fakeReportLanguage() {
+  const saved = signal<string | null>(null);
+  return {
+    saved,
+    options: signal([
+      { code: 'en', name: 'English', nativeName: 'English' },
+      { code: 'ta', name: 'Tamil', nativeName: 'தமிழ்' },
+    ]),
+    choose: vi.fn(async (code: string) => saved.set(code)),
+  };
+}
 
 function fakePrefs() {
   const theme = signal('aurora-classic' as any);
@@ -22,13 +35,19 @@ function fakePrefs() {
 describe('PreferencesPage', () => {
   let fixture: ComponentFixture<PreferencesPage>;
   let prefs: ReturnType<typeof fakePrefs>;
+  let reportLanguage: ReturnType<typeof fakeReportLanguage>;
   const el = () => fixture.nativeElement as HTMLElement;
 
   beforeEach(() => {
     prefs = fakePrefs();
+    reportLanguage = fakeReportLanguage();
     TestBed.configureTestingModule({
       imports: [PreferencesPage],
-      providers: [provideRouter([]), { provide: UserPreferencesService, useValue: prefs }],
+      providers: [
+        provideRouter([]),
+        { provide: UserPreferencesService, useValue: prefs },
+        { provide: ReportLanguageService, useValue: reportLanguage },
+      ],
     });
     fixture = TestBed.createComponent(PreferencesPage);
     fixture.detectChanges();
@@ -93,5 +112,35 @@ describe('PreferencesPage', () => {
     expect(status().textContent).toContain('Unable to save preferences.');
     (status().querySelector('button') as HTMLButtonElement).click();
     expect(prefs.retry).toHaveBeenCalled();
+  });
+});
+
+describe('PreferencesPage — report language', () => {
+  it('lists English and Tamil and saves the choice', () => {
+    const reportLanguage = {
+      saved: signal<string | null>(null),
+      options: signal([
+        { code: 'en', name: 'English', nativeName: 'English' },
+        { code: 'ta', name: 'Tamil', nativeName: 'தமிழ்' },
+      ]),
+      choose: vi.fn(async () => {}),
+    };
+    TestBed.configureTestingModule({
+      imports: [PreferencesPage],
+      providers: [
+        provideRouter([]),
+        { provide: UserPreferencesService, useValue: fakePrefs() },
+        { provide: ReportLanguageService, useValue: reportLanguage },
+      ],
+    });
+    const fixture = TestBed.createComponent(PreferencesPage);
+    fixture.detectChanges();
+    const section = (fixture.nativeElement as HTMLElement).querySelector('[data-testid="pf-report-language"]')!;
+    const buttons = Array.from(section.querySelectorAll('button'));
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0].getAttribute('aria-checked')).toBe('true');
+    expect(buttons[1].textContent).toContain('தமிழ் · Tamil');
+    buttons[1].click();
+    expect(reportLanguage.choose).toHaveBeenCalledWith('ta');
   });
 });

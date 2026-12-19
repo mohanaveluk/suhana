@@ -126,6 +126,23 @@
             Your device is currently set to <strong>{{ systemModeLabel() }}</strong>.</span>
         </p>
       </section>
+
+      <!-- Section D: report language (shared with the mobile app) -->
+      <section class="pf-section" aria-labelledby="pf-lang-title" data-testid="pf-report-language">
+        <h2 id="pf-lang-title">Report language</h2>
+        <p class="pf-section__hint">The language of your AI match and horoscope reports. Reports are written in English and
+          translated by AI; scores are the same in every language. Also used by the Aurora app.</p>
+        <div class="pf-lang" role="radiogroup" aria-labelledby="pf-lang-title">
+          @for (l of reportLanguage.options(); track l.code) {
+            @let selected = l.code === (reportLanguage.saved() ?? 'en');
+            <button type="button" class="pf-lang__opt app-focus-ring" role="radio" [attr.aria-checked]="selected"
+                    [class.pf-lang__opt--selected]="selected" (click)="reportLanguage.choose(l.code)">
+              @if (selected) { <mat-icon aria-hidden="true">check</mat-icon> }
+              @if (l.code === 'en') { {{ l.name }} } @else { <span [attr.lang]="l.code">{{ l.nativeName }}</span> · {{ l.name }} }
+            </button>
+          }
+        </div>
+      </section>
     </div>
 
     <!-- Section C: live preview (real theme tokens) -->

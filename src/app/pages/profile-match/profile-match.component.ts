@@ -29,6 +29,8 @@ import { PersonalityService } from '../../features/personality/services/personal
 import { PersonalityMatchStatus } from '../../features/personality/models/personality.model';
 import { PersonalityMatchPanelComponent } from '../../features/personality/components/personality-match-panel/personality-match-panel.component';
 import { profileIdOf, toErrorMessage } from '../../features/personality/utils/personality.utils';
+import { ReportLanguageBarComponent } from '../../features/astrology/report-language-bar.component';
+import { ReportLanguageInfo } from '../../features/astrology/astrology.model';
 
 /** Index of the Personality tab in the template's mat-tab-group. */
 const PERSONALITY_TAB_INDEX = 2;
@@ -381,7 +383,7 @@ export function generateMatchReport(myProfile: UserProfile, theirProfile: UserPr
   selector: 'app-profile-match',
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [CommonModule, RouterLink, MaterialModule, PersonalityMatchPanelComponent],
+  imports: [CommonModule, RouterLink, MaterialModule, PersonalityMatchPanelComponent, ReportLanguageBarComponent],
   templateUrl: './profile-match.component.html',
   styleUrl: './profile-match.component.scss',
 })
@@ -449,6 +451,9 @@ export class ProfileMatchComponent implements OnInit {
    */
   protected readonly birthDateMatch        = signal<BirthDateMatchInfo | null>(null);
   protected readonly birthDateMatchLoading = signal(false);
+  /** Language of the birth-date reading (switch + AI note); null from older APIs. */
+  protected readonly birthDateLanguage     = signal<ReportLanguageInfo | null>(null);
+  private birthDateUserId = '';
   /** Same colour scale as the category scores, for the birth-date score ring. */
   protected readonly scoreColor = scoreColor;
 
@@ -533,18 +538,27 @@ export class ProfileMatchComponent implements OnInit {
    * Same match call as above, asking the API to add `birthDateMatchInfo`. Runs after the page has
    * rendered because the API waits on an AI provider for it; any failure just leaves it null.
    */
-  private async loadBirthDateMatch(theirUserId: string): Promise<void> {
+  private async loadBirthDateMatch(theirUserId: string, lang?: string): Promise<void> {
     if (!theirUserId || !this.authService.authenticated()) return;
+    this.birthDateUserId = theirUserId;
     this.birthDateMatchLoading.set(true);
     try {
-      const detail = await this.matchSvc.getMatchByUserId(theirUserId, { includeBirthDateMatch: true });
+      const detail = await this.matchSvc.getMatchByUserId(theirUserId, { includeBirthDateMatch: true, lang });
       const info = detail?.birthDateMatchInfo;
-      this.birthDateMatch.set(info && typeof info.compatibilityScore === 'number' ? info : null);
+      const ok = info && typeof info.compatibilityScore === 'number';
+      // Keep the current reading on screen if a language switch fails.
+      if (ok || !lang) this.birthDateMatch.set(ok ? info : null);
+      if (ok) this.birthDateLanguage.set(detail?.reportLanguage ?? null);
     } catch {
-      this.birthDateMatch.set(null);
+      if (!lang) this.birthDateMatch.set(null);
     } finally {
       this.birthDateMatchLoading.set(false);
     }
+  }
+
+  /** The reader picked another report language: fetch the reading in it. */
+  protected reloadBirthDateMatch(lang: string): void {
+    void this.loadBirthDateMatch(this.birthDateUserId, lang);
   }
 
   protected openPersonalityTab(): void {
