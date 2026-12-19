@@ -588,6 +588,39 @@ a {
   color: var(--suhana-text-secondary);
 }
 
+// ── Shared: Rashi / Nakshatra / Manglik names (features/astrology) ────────────
+// Edit-profile pages: "Names in" switch + guide link above the horoscope fields,
+// and two-line options (stored English name, then meaning + native name). The
+// options render in the CDK overlay, hence global.
+.astro-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+
+  .astro-tools__guide mat-icon { margin-right: 4px; }
+}
+
+.astro-select-panel.mat-mdc-select-panel {
+  padding-top: 0 !important; // sticky search flush at the top
+
+  .mat-mdc-option .mdc-list-item__primary-text {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0;
+  }
+}
+
+.astro-opt { line-height: 1.3; }
+
+.astro-opt__sub {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--suhana-text-secondary);
+}
+
 // ── Mobile verification: country dropdown panel ───────────────────────────────
 // The panel is rendered by Material in the CDK overlay, outside any component's
 // encapsulation, so it can only be styled from here.

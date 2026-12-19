@@ -23,6 +23,7 @@ import {
   VoiceIntroductionDialogResult,
 } from './voice-introduction-dialog/voice-introduction-dialog.component';
 import { PersonalityPromptComponent } from '../../features/personality/components/personality-prompt/personality-prompt.component';
+import { AstroNamePipe } from '../../features/astrology/astro-name.pipe';
 
 
 @Component({
@@ -31,6 +32,7 @@ import { PersonalityPromptComponent } from '../../features/personality/component
   imports: [
     MembershipBadgeComponent,
     RouterLink, TitleCasePipe, DatePipe, LowerCasePipe, MaterialModule, PersonalityPromptComponent,
+    AstroNamePipe,
   ],
   templateUrl: './profile.html',
   styleUrl: './profile.scss',

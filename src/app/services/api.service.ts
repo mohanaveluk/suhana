@@ -25,6 +25,7 @@ import {
   ClaimableListing, ClaimStatus, CreateClaimRequest, ListingClaim, ManagementType, ProviderDashboard, ProviderListing,
   ProviderRegisterRequest, ReviewDecision,
 } from '../features/provider-portal/models/provider-portal.model';
+import { AstrologyTerms } from '../features/astrology/astrology.model';
 
 /** Query params for Discover: drops empty values, joins arrays with commas. */
 function discoverParams(query: object): HttpParams {
@@ -536,6 +537,11 @@ export class ApiService {
     educationLevels: { id: number; name: string }[];
   }> {
     return this.http.get<any>(`${this.baseUrl}/v1/lookup/values`);
+  }
+
+  /** Rashi / Nakshatra / Manglik names in each supported language (display only, public). */
+  getAstrologyTerms(): Observable<AstrologyTerms> {
+    return this.http.get<AstrologyTerms>(`${this.baseUrl}/v1/lookup/astrology-terms`);
   }
 
   // Countries / States

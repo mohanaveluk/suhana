@@ -565,19 +565,19 @@
                   @if (p.horoscope.rashi) {
                     <div class="detail-item">
                       <mat-icon>brightness_5</mat-icon>
-                      <div><label>Rashi (Moon Sign)</label><span>{{ p.horoscope.rashi }}</span></div>
+                      <div><label>Rashi (Moon Sign)</label><span>{{ p.horoscope.rashi | astroName:'rashi' }}</span></div>
                     </div>
                   }
                   @if (p.horoscope.nakshatra) {
                     <div class="detail-item">
                       <mat-icon>auto_awesome</mat-icon>
-                      <div><label>Nakshatra (Birth Star)</label><span>{{ p.horoscope.nakshatra }}</span></div>
+                      <div><label>Nakshatra (Birth Star)</label><span>{{ p.horoscope.nakshatra | astroName:'nakshatra' }}</span></div>
                     </div>
                   }
                   @if (p.horoscope.lagna) {
                     <div class="detail-item">
                       <mat-icon>wb_twilight</mat-icon>
-                      <div><label>Lagna (Ascendant)</label><span>{{ p.horoscope.lagna }}</span></div>
+                      <div><label>Lagna (Ascendant)</label><span>{{ p.horoscope.lagna | astroName:'rashi' }}</span></div>
                     </div>
                   }
                   @if (p.horoscope.tossing) {
@@ -589,7 +589,7 @@
                   @if (p.horoscope.manglikStatus) {
                     <div class="detail-item">
                       <mat-icon>radio_button_checked</mat-icon>
-                      <div><label>Manglik Status</label><span>{{ p.horoscope.manglikStatus }}</span></div>
+                      <div><label>Manglik Status</label><span>{{ p.horoscope.manglikStatus | astroName:'manglik' }}</span></div>
                     </div>
                   }
                 </div>
