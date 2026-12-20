@@ -77,11 +77,11 @@ export class FaqComponent {
         },
         {
           question: 'Is Aurora free to use?',
-          answer: 'Yes! Aurora offers a free Essential membership that lets you create a profile, browse profiles, and receive AI-generated matches. Premium plans (Signature and Prestige) unlock unlimited messaging, advanced filters, priority listing, and more.',
+          answer: 'Yes. The free Essential membership lets you create a profile, browse profiles, and receive AI-generated matches. The paid plans, Signature and Prestige, unlock more messaging, horoscope reports, priority listing and other benefits. During our Grand Launch, new members start on Signature at no cost.',
         },
         {
           question: 'How do I verify my email?',
-          answer: 'After registration, we send a verification link to your email. Click the link to activate your account. Didn\'t receive it? Go to Settings and click "Resend Verification Email". Check your spam folder if it doesn\'t arrive within a few minutes.',
+          answer: 'After registration, we send a verification link to your email. Click the link to activate your account. Didn\'t receive it? Check your Spam or Junk folder, then use "Resend Verification Email" on the sign-in page.',
         },
       ],
     },
@@ -104,7 +104,7 @@ export class FaqComponent {
         },
         {
           question: 'Who can see my profile?',
-          answer: 'All registered members can see your profile details. You can control photo visibility in Settings — set photos to visible by "Everyone", "Connections Only", or keep them private. Contact details are only shared with confirmed connections.',
+          answer: 'Signed-in members can see your profile details; visitors who are not signed in see only a limited view, and member profiles are never listed on search engines. Your email address and phone number are not shown on your profile. To take a break, set Profile Status to Inactive in Edit Profile: your profile is hidden from search until you make it active again. You can block any member at any time to stop them seeing your profile or contacting you.',
         },
       ],
     },
@@ -123,7 +123,7 @@ export class FaqComponent {
         },
         {
           question: 'Can I search for profiles manually?',
-          answer: 'Yes! Use the Search page to find profiles by name, city, or occupation. The filter sidebar lets you narrow results by religion, location, education level, occupation, and gender. All searches query the live database to ensure you see the most up-to-date profiles.',
+          answer: 'Yes. On the Search page you can filter by religion, location, education and occupation, or use AI Match Search and simply describe who you are looking for in your own words, for example "Tamil-speaking doctor in Chennai, open to relocating". Results always come from live profiles.',
         },
         {
           question: 'What is the Shortlist feature?',
@@ -134,8 +134,20 @@ export class FaqComponent {
           answer: 'Match Tracker helps you follow the journey of each promising connection — from initial interest, to connection, to conversation, and beyond. It gives you a clear picture of where each relationship stands so you never lose track of important interactions.',
         },
         {
+          question: "What is the Birth Date Match?",
+          answer: "When you view your match with a member, Aurora reads both members' birth details and gives a birth date compatibility score with a short reading on emotional compatibility, communication style, strengths and things to talk about. It uses each date of birth, and the time and place of birth when they are filled in. It is written by AI and meant as guidance. You can read it in English or in an Indian language of your choice.",
+        },
+        {
+          question: "What is the Personality Assessment?",
+          answer: "A short test (about 6 minutes) that finds your type among 16 personalities. Once two members have taken it, you can see your personality match on each other's profiles. It is shown alongside the compatibility score, not mixed into it, so you can weigh it as you like.",
+        },
+        {
+          question: "What is My Interests?",
+          answer: "My Interests brings together the interests you have received and sent, members who viewed your profile, and your conversations, so you can see who is interested in you and reply from one place.",
+        },
+        {
           question: 'How do I view horoscope compatibility?',
-          answer: 'When viewing a match, click "View AI Horoscope Match" to see a detailed compatibility report. It includes Guna Milan (36 points scoring), Manglik status comparison, and overall astrological compatibility between the two birth charts.',
+          answer: 'When viewing a match, click "View AI Horoscope Match" to see a detailed compatibility report (Signature and Prestige members). It includes Guna Milan (36-point scoring), dosha and Manglik analysis, and overall astrological compatibility between the two birth charts. You can read the report in English, Tamil, Telugu, Kannada, Malayalam or Hindi.',
         },
         {
           question: 'How does AI-based Horoscope Matching work in Aurora?',
@@ -179,15 +191,53 @@ export class FaqComponent {
         },
         {
           question: 'How do I report an inappropriate profile?',
-          answer: 'On any profile page, click the flag/report icon. Select a reason from the list (e.g., fake profile, inappropriate content, harassment) and submit. Our moderation team reviews all reports within 24 hours and takes appropriate action.',
+          answer: 'On any profile page, choose Report. Select a reason (for example fake profile, inappropriate content or harassment) and submit. Our moderation team reviews every report and takes appropriate action. If you feel unsafe, also block the member.',
         },
         {
           question: 'How do I block a user?',
-          answer: 'On the profile page, use the options menu (three dots) and select "Block User". Blocked users can no longer see your profile, send you messages, or appear in your search results. You can manage your block list in Settings.',
+          answer: 'Use Block on the member\'s card in My Interests, or the options menu on their profile in the mobile app. Blocked members can no longer see your profile, send you messages, or appear in your search results. In the app you can review and unblock members under Settings → Blocked members.',
         },
         {
           question: 'Are profiles verified?',
           answer: 'Profiles can earn verification badges — a blue check when their email is verified, and a photo verification badge when their identity photos are reviewed by our team. Look for verified badges when browsing to identify trusted profiles.',
+        },
+      ],
+    },
+    {
+      id: 'account',
+      title: 'Account & Settings',
+      icon: 'manage_accounts',
+      items: [
+        {
+          question: "How do I change my password?",
+          answer: "Open Settings and choose Change password. If you have forgotten it, use \"Forgot password\" on the sign-in page to get a reset code by email.",
+        },
+        {
+          question: "Can I change how Aurora looks?",
+          answer: "Yes. Under Settings → Preferences you can pick a colour theme and choose Light, Dark or System appearance. Your choice is saved to your account.",
+        },
+        {
+          question: "Can I stop interest emails?",
+          answer: "Yes. In Settings, under email notifications, turn off \"Interests\" to stop emails when someone expresses interest in you.",
+        },
+        {
+          question: "How do I delete my account?",
+          answer: "Go to Settings → Delete account and confirm. This permanently closes your Aurora account and removes your profile from the platform. If you cannot sign in, open the Delete Account page from the website footer and send us a request.",
+        },
+      ],
+    },
+    {
+      id: 'services',
+      title: 'Wedding Services',
+      icon: 'storefront',
+      items: [
+        {
+          question: "What is Aurora Discover?",
+          answer: "Aurora Discover is a members-only directory of local wedding services: astrologers, marriage halls, wedding planners, matrimonial consultants, photography, catering & decoration, and wedding shopping. You can search by category and area, save favourites, read reviews and contact providers directly.",
+        },
+        {
+          question: "What does \"Verified listing\" mean?",
+          answer: "It means our team has checked that the business listing is genuine. It does not certify a provider’s qualifications or the quality of their service. Ratings come only from approved member reviews, and listings are never ranked higher for payment.",
         },
       ],
     },
@@ -206,11 +256,11 @@ export class FaqComponent {
         },
         {
           question: 'How do I upgrade to Premium?',
-          answer: 'Go to Premium Plans from your profile menu or the navigation. Compare the plans, choose one that suits you, and complete payment securely. Your account is upgraded instantly. We accept all major payment methods.',
+          answer: 'Open Premium Plans from the menu to compare Essential, Signature and Prestige and choose the plan that suits you. During our Grand Launch, new members already start on Signature at no cost.',
         },
         {
           question: 'Can I cancel my subscription?',
-          answer: 'Yes, cancel anytime from Settings > Subscription > Cancel Plan. Your premium benefits remain active until the end of your current billing period. We don\'t offer pro-rated refunds for partial months, but you\'ll continue to enjoy premium features until the period ends.',
+          answer: 'Yes. To change or stop a paid plan, contact us through the Contact Us page and our support team will help you.',
         },
       ],
     },
@@ -228,12 +278,20 @@ export class FaqComponent {
           answer: 'Enter your birth date, time, and place in your profile under Horoscope Details. When viewing a match, click "Horoscope Match" to see a detailed compatibility report covering all 8 Kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi) with individual and total scores.',
         },
         {
-          question: 'Do I need to believe in astrology to use Suhana?',
+          question: 'Do I need to believe in astrology to use Aurora?',
           answer: 'Not at all! Horoscope Matching is an optional feature for those who value it. Our AI compatibility score is completely independent of astrological factors and focuses on practical, measurable dimensions. Use either or both — the choice is entirely yours.',
         },
         {
           question: 'What is Manglik status?',
           answer: 'Manglik (or Mangal Dosha) is a traditional astrological consideration in Indian matrimony — it refers to the placement of Mars (Mangal) in the birth chart. Our horoscope report clearly indicates each person\'s Manglik status and assesses compatibility accordingly.',
+        },
+        {
+          question: "Can I see Rashi and Nakshatra names in my language?",
+          answer: "Yes. When you edit your horoscope details, use \"Names in\" to show Rashi, Nakshatra and Manglik names in Tamil, Telugu, Kannada, Malayalam or Hindi, for example Makara · மகரம். Not sure of yours? Open \"Find your Rashi & Nakshatra\" for the full list. Your profile still saves the standard name, so matching works the same whichever language you pick.",
+        },
+        {
+          question: "Can I read AI reports in my language?",
+          answer: "Yes. The Birth Date Match and the AI Horoscope Match can be read in English, Tamil, Telugu, Kannada, Malayalam or Hindi. Use the \"Read in\" switch on a report, or choose a Report language under Settings → Preferences (in the app: Settings → Report language). Reports are written in English and translated by AI, and the scores are exactly the same in every language.",
         },
       ],
     },

@@ -12,6 +12,7 @@ import { firstValueFrom, take } from 'rxjs';
 import { AnalyticsService } from '../../core/analytics/analytics.service';
 import { encryptValue } from '../../shared/utils/crypto.util';
 import { onSelectSearchKeydown } from '../../shared/utils/select-search.util';
+import { pastDateValidator, todayDate } from '../../shared/utils/past-date.util';
 import { SelectSearchDirective } from '../../shared/directives/select-search.directive';
 import { takeJoinEmail } from '../../shared/utils/join-member.util';
 import { LAUNCH_OFFER } from '../../features/launch-offer/launch-offer.config';
@@ -153,6 +154,9 @@ export class RegisterComponent implements OnInit {
   // Preference dropdowns keep their own filter text. preferredEducation draws
   // from the same list as educationLevel, so sharing a signal would make typing
   // in one panel filter the others.
+  /** Latest selectable date of birth: today (no future dates). */
+  protected readonly maxBirthDate = todayDate();
+
   protected readonly preferredReligionSearch  = signal('');
   protected readonly preferredEducationSearch = signal('');
 
@@ -182,7 +186,7 @@ export class RegisterComponent implements OnInit {
   protected readonly personalForm = this.fb.group({
     firstName:   ['', [Validators.required, Validators.minLength(2)]],
     lastName:    ['', [Validators.required, Validators.minLength(2)]],
-    dateOfBirth: [null as Date | null, Validators.required],
+    dateOfBirth: [null as Date | null, [Validators.required, pastDateValidator]],
     religion:    ['', Validators.required],
     caste:       [''],
     motherTongue: ['', Validators.required],

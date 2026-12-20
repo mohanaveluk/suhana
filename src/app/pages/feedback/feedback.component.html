@@ -31,7 +31,7 @@
           <mat-label>Category <span class="required">*</span></mat-label>
           <mat-select [(ngModel)]="feedbackData.category" name="category" required>
             @for (cat of categories; track cat) {
-              <mat-option [value]="cat">{{ cat }}</mat-option>
+              <mat-option [value]="cat">{{ categoryLabel(cat) }}</mat-option>
             }
           </mat-select>
           <mat-hint>What area is your feedback about?</mat-hint>
@@ -59,8 +59,8 @@
 
         <!-- Subject -->
         <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Subject</mat-label>
-          <input matInput [(ngModel)]="feedbackData.subject" name="subject"
+          <mat-label>Subject <span class="required">*</span></mat-label>
+          <input matInput [(ngModel)]="feedbackData.subject" name="subject" required
                  placeholder="Brief summary of your feedback" maxlength="120" />
           <mat-hint align="end">{{ feedbackData.subject.length }} / 120</mat-hint>
         </mat-form-field>

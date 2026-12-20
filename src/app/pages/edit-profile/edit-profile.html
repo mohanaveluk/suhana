@@ -211,7 +211,7 @@
             <div class="ep-row">
               <mat-form-field appearance="outline">
                 <mat-label>Date of Birth</mat-label>
-                <input matInput [matDatepicker]="dobPicker" formControlName="dateOfBirth" />
+                <input matInput [matDatepicker]="dobPicker" formControlName="dateOfBirth" [max]="maxBirthDate" />
                 <mat-datepicker-toggle matSuffix [for]="dobPicker"></mat-datepicker-toggle>
                 <mat-datepicker #dobPicker></mat-datepicker>
               </mat-form-field>
@@ -716,7 +716,7 @@
             <div class="ep-row">
               <mat-form-field appearance="outline">
                 <mat-label>Date of Birth (Horoscope)</mat-label>
-                <input matInput [matDatepicker]="horoPicker" formControlName="dateOfBirth" />
+                <input matInput [matDatepicker]="horoPicker" formControlName="dateOfBirth" [max]="maxBirthDate" />
                 <mat-datepicker-toggle matSuffix [for]="horoPicker"></mat-datepicker-toggle>
                 <mat-datepicker #horoPicker></mat-datepicker>
               </mat-form-field>
@@ -974,8 +974,24 @@
               </mat-form-field>
               <mat-form-field appearance="outline">
                 <mat-label>Preferred Education</mat-label>
-                <mat-select formControlName="education" multiple>
-                  @for (e of educationLevels; track e) { <mat-option [value]="e">{{ e }}</mat-option> }
+                <mat-select formControlName="education" multiple
+                            [appSelectSearch]="preferredEducationSearch()"
+                            (openedChange)="!$event && preferredEducationSearch.set('')">
+                  <div class="select-search-box"
+                       (mousedown)="$event.stopPropagation()"
+                       (click)="$event.stopPropagation()">
+                    <mat-icon>search</mat-icon>
+                    <input placeholder="Search education..."
+                           [value]="preferredEducationSearch()"
+                           (input)="preferredEducationSearch.set($any($event.target).value)"
+                           (keydown)="onSelectSearchKeydown($event)" />
+                  </div>
+                  @for (e of filteredPreferredEducation(); track e) {
+                    <mat-option [value]="e">{{ e }}</mat-option>
+                  }
+                  @if (filteredPreferredEducation().length === 0) {
+                    <div class="select-no-match">No results</div>
+                  }
                 </mat-select>
               </mat-form-field>
             </div>

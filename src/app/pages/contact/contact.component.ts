@@ -36,7 +36,7 @@ export class ContactComponent {
 
   protected readonly form = this.fb.group({
     firstName: ['', [Validators.required, Validators.minLength(2)]],
-    lastName:  ['', [Validators.required, Validators.minLength(2)]],
+    lastName:  ['', [Validators.required]],
     email:     ['', [Validators.required, Validators.email]],
     mobile:    ['', [Validators.pattern(/^[6-9]\d{9}$/)]],
     message:   ['', [Validators.required, Validators.minLength(20), Validators.maxLength(1000)]],

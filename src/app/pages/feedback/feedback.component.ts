@@ -85,6 +85,9 @@ export class FeedbackComponent {
   'Other',
 ];
 
+// Only the categories the API accepts for general feedback (GENERAL_CATEGORIES
+// in suhana-api feedback-category.enum.ts). PROFILE_* belong to profile
+// feedback; PRIVACY_ACCOUNT and OTHER are rejected by POST /feedback.
 protected readonly categories = [
   FeedbackCategory.WEBSITE_EXPERIENCE,
   FeedbackCategory.PROFILE_MATCHING,
@@ -98,13 +101,12 @@ protected readonly categories = [
   FeedbackCategory.COMPLAINT,
   FeedbackCategory.MOBILE_EXPERIENCE,
   FeedbackCategory.SAFETY_SECURITY,
-  FeedbackCategory.PRIVACY_ACCOUNT,
   FeedbackCategory.SUCCESS_STORY,
-  FeedbackCategory.PROFILE_POSITIVE,
-  FeedbackCategory.PROFILE_NEGATIVE,
-  FeedbackCategory.PROFILE_REPORT,
-  FeedbackCategory.OTHER,
 ];
+
+  protected categoryLabel(cat: FeedbackCategory): string {
+    return FeedbackCategoryLabels[cat] ?? cat;
+  }
 
 
   protected feedbackData = {
@@ -123,7 +125,8 @@ protected readonly categories = [
   }
 
   protected async submit(): Promise<void> {
-    if (!this.feedbackData.category || !this.feedbackData.rating || !this.feedbackData.message.trim()) {
+    if (!this.feedbackData.category || !this.feedbackData.rating
+        || !this.feedbackData.subject.trim() || !this.feedbackData.message.trim()) {
       this.errorMsg.set('Please fill in all required fields and select a rating.');
       return;
     }
@@ -133,8 +136,8 @@ protected readonly categories = [
       await firstValueFrom(this.api.submitFeedback({
         category: this.feedbackData.category,
         rating:   this.feedbackData.rating,
-        subject:  this.feedbackData.subject,
-        message:  this.feedbackData.message,
+        subject:  this.feedbackData.subject.trim(),
+        message:  this.feedbackData.message.trim(),
         isAnonymous: !this.auth.isAuthenticated(),
       }));
       this.submitted.set(true);
