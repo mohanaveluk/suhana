@@ -10,6 +10,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MaterialModule } from '../../shared/modules/material.module';
 import { SelectSearchDirective } from '../../shared/directives/select-search.directive';
 import { onSelectSearchKeydown } from '../../shared/utils/select-search.util';
+import { todayDate } from '../../shared/utils/past-date.util';
 import { ProfileService } from '../../services';
 import { ApiService } from '../../services/api.service';
 import {
@@ -172,6 +173,23 @@ export class EditProfileComponent implements OnInit {
   protected readonly filteredEducation = computed(() => {
     const q = this.educationSearch().trim().toLowerCase();
     const all = this.availableEducation();
+    return q ? all.filter(e => e.toLowerCase().includes(q)) : all;
+  });
+
+  // Partner Preferences → Preferred Education: the same list as the register
+  // page ('Any' + the education lookup). Saved values the list doesn't have
+  // (e.g. from the old fixed list) are kept so they still show as selected.
+  /** Dates of birth can't be in the future. */
+  protected readonly maxBirthDate = todayDate();
+
+  protected readonly preferredEducationSearch = signal('');
+  private readonly _savedPreferredEducation = signal<string[]>([]);
+
+  protected readonly filteredPreferredEducation = computed(() => {
+    const q = this.preferredEducationSearch().trim().toLowerCase();
+    const list = ['Any', ...this.availableEducation()];
+    const extra = this._savedPreferredEducation().filter(e => !list.includes(e));
+    const all = [...list, ...extra];
     return q ? all.filter(e => e.toLowerCase().includes(q)) : all;
   });
 
@@ -409,7 +427,6 @@ export class EditProfileComponent implements OnInit {
 
   // ── Dropdown options ─────────────────────────────────────────────────────────
   protected readonly religions      = ['Hindu', 'Muslim', 'Christian', 'Sikh', 'Jain', 'Buddhist', 'Other'];
-  protected readonly educationLevels = ["High School", "Bachelor's", "Master's", 'PhD', 'MBA', 'Medical', 'Engineering', 'Other'];
   protected readonly occupationList  = ['Software Engineer', 'Doctor', 'Lawyer', 'Business Analyst', 'Teacher', 'Designer', 'Entrepreneur', 'CA', 'Government', 'Other'];
   protected readonly heights         = ["4'10\"","4'11\"","5'0\"","5'1\"","5'2\"","5'3\"","5'4\"","5'5\"","5'6\"","5'7\"","5'8\"","5'9\"","5'10\"","5'11\"","6'0\"","6'1\"","6'2\"","6'3\""];
   protected readonly complexions     = ['Fair', 'Wheatish', 'Dusky', 'Dark'];
@@ -519,6 +536,7 @@ export class EditProfileComponent implements OnInit {
         this.horoscopeDocName.set(parts[parts.length - 1]);
       }
     }
+    this._savedPreferredEducation.set(p.preferences.education ?? []);
     this.preferencesForm.patchValue({
       ageMin: p.preferences.ageRange.min, ageMax: p.preferences.ageRange.max,
       heightMin: p.preferences.heightRange?.min ?? '', heightMax: p.preferences.heightRange?.max ?? '',

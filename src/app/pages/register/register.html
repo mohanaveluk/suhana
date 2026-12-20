@@ -160,11 +160,14 @@
             <div class="form-row">
               <mat-form-field appearance="outline">
                 <mat-label>Date of Birth</mat-label>
-                <input matInput [matDatepicker]="picker" formControlName="dateOfBirth" />
+                <input matInput [matDatepicker]="picker" formControlName="dateOfBirth" [max]="maxBirthDate" />
                 <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                 <mat-datepicker #picker></mat-datepicker>
                 @if (personalForm.controls.dateOfBirth.hasError('required') && personalForm.controls.dateOfBirth.touched) {
                   <mat-error>Date of birth is required</mat-error>
+                }
+                @if ((personalForm.controls.dateOfBirth.hasError('futureDate') || personalForm.controls.dateOfBirth.hasError('matDatepickerMax')) && personalForm.controls.dateOfBirth.touched) {
+                  <mat-error>Date of birth can't be in the future</mat-error>
                 }
               </mat-form-field>
               <mat-form-field appearance="outline">

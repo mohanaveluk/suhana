@@ -799,7 +799,8 @@ export class ApiService {
 
   // Safety Tips — public
   getSafetyTips(): Observable<any> {
-    return this.http.get(`${this.baseUrl}/v1/safety-tips`);
+    // Paginated (default 20); 100 is the API's maximum, so one page holds all.
+    return this.http.get(`${this.baseUrl}/v1/safety-tips`, { params: { limit: 100 } });
   }
 
   // Mobile Verification
