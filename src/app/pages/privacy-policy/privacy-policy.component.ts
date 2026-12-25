@@ -17,7 +17,7 @@ export class PrivacyPolicyComponent {
   private readonly router = inject(Router);
 
   protected readonly effectiveDate   = 'June 1, 2025';
-  protected readonly lastUpdated     = 'June 6, 2026';
+  protected readonly lastUpdated     = 'December 21, 2026';
   protected readonly year            = new Date().getFullYear();
   protected readonly showBackToTop   = signal(false);
   protected readonly activeSection   = signal('introduction');

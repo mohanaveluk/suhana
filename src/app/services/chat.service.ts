@@ -328,10 +328,11 @@ export class ChatService {
     }
   }
 
+  /** Returns the API's reason when it refused the wording, so the member can edit it; otherwise null. */
   async sendTextMessage(
     conversationId: string, senderId: string, receiverId: string, content: string,
     type: 'text' | 'icebreaker' = 'text', replyTo?: ChatMessage | null,
-  ): Promise<void> {
+  ): Promise<string | null> {
     const tempId = `msg_${Date.now()}`;
     const message: ChatMessage = {
       id: tempId, senderId, receiverId, content,
@@ -356,7 +357,8 @@ export class ChatService {
         newMap.set(conversationId, msgs);
         return newMap;
       });
-    } catch {
+      return null;
+    } catch (err: any) {
       this.messagesMap.update(map => {
         const newMap = new Map(map);
         const msgs = (newMap.get(conversationId) ?? []).map(m =>
@@ -365,6 +367,7 @@ export class ChatService {
         newMap.set(conversationId, msgs);
         return newMap;
       });
+      return err?.error?.code === 'OFFENSIVE_TEXT' ? err.error.message : null;
     }
   }
 

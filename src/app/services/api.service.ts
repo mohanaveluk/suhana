@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AppRole, UserProfile, RefreshTokenResponse, MobileVerificationStatus, ProfileTrustIndicator } from '../models/user.model';
 import { AiSearchRequest, AiSearchResponse, SearchSuggestionsResponse } from '../models/ai-search.model';
@@ -12,6 +12,9 @@ import {
 } from '../features/personality/models/personality.model';
 import { PublicBlogPost } from '../features/blog/blog.model';
 import { SmsSettings } from '../models/sms-settings.model';
+import {
+  ErasureDryRun, ErasureOverview, MemberReportDetail, MemberReportPage, MemberReportStatus, ReportDecision,
+} from '../models/member-report.model';
 import { UpdateUserPreferencesDto, UserPreferencesDto } from '../features/preferences/models/preferences.model';
 import {
   InteractionDashboard, InteractionListResponse, InteractionQuery, InterestSource,
@@ -502,6 +505,33 @@ export class ApiService {
 
   updateMatchWeights(weights: Record<string, number>): Observable<any> {
     return this.http.patch(`${this.baseUrl}/v1/admin/match-weights`, weights);
+  }
+
+  // Member reports and erasure of deleted accounts (admin only)
+  getMemberReports(status: MemberReportStatus | '', page: number, limit: number): Observable<MemberReportPage> {
+    const params: Record<string, string | number> = { page, limit, ...(status ? { status } : {}) };
+    return this.http.get<{ data: MemberReportPage }>(`${this.baseUrl}/v1/admin/member-reports`, { params }).pipe(map(r => r.data));
+  }
+
+  getMemberReport(id: string): Observable<MemberReportDetail> {
+    return this.http.get<{ data: MemberReportDetail }>(`${this.baseUrl}/v1/admin/member-reports/${id}`).pipe(map(r => r.data));
+  }
+
+  decideMemberReport(id: string, decision: ReportDecision, note: string): Observable<unknown> {
+    return this.http.post(`${this.baseUrl}/v1/admin/member-reports/${id}/decision`, { decision, ...(note ? { note } : {}) });
+  }
+
+  liftMemberSuspension(userId: string): Observable<unknown> {
+    return this.http.post(`${this.baseUrl}/v1/admin/member-reports/members/${userId}/lift-suspension`, {});
+  }
+
+  getAccountErasure(): Observable<ErasureOverview> {
+    return this.http.get<{ data: ErasureOverview }>(`${this.baseUrl}/v1/admin/account-erasure`).pipe(map(r => r.data));
+  }
+
+  /** Counts what the next run would erase; changes nothing. */
+  dryRunAccountErasure(): Observable<ErasureDryRun> {
+    return this.http.post<{ data: ErasureDryRun }>(`${this.baseUrl}/v1/admin/account-erasure/dry-run`, {}).pipe(map(r => r.data));
   }
 
   /** Site-wide SMS switch (admin only). */

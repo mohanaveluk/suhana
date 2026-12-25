@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { ReviewsService } from '../../services/reviews.service';
 import { ReviewReply } from '../../models/review.model';
 
@@ -29,6 +30,7 @@ export class ReviewRepliesComponent implements OnInit {
   @Input() showForm = false;
 
   private readonly svc = inject(ReviewsService);
+  private readonly snack = inject(MatSnackBar);
 
   protected replies    = signal<ReviewReply[]>([]);
   protected loading    = signal(false);
@@ -54,7 +56,10 @@ export class ReviewRepliesComponent implements OnInit {
         this.replyCtrl.reset();
         this.submitting.set(false);
       },
-      error: () => this.submitting.set(false),
+      error: err => {
+        this.submitting.set(false);
+        this.snack.open(err?.error?.message ?? 'Could not post your reply. Please try again.', 'OK', { duration: 5000 });
+      },
     });
   }
 

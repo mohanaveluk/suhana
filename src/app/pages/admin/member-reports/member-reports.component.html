@@ -1,0 +1,140 @@
+<app-admin-layout>
+<div class="mr">
+  <header class="mr__header">
+    <h1><mat-icon aria-hidden="true">flag</mat-icon> Member Reports</h1>
+    <p>Reports members made about other members. The person reported is never told who reported them.</p>
+  </header>
+
+  <div class="mr__filters" role="group" aria-label="Filter reports">
+    @for (f of filters; track f.value) {
+      <button mat-stroked-button type="button" [class.mr__filter--on]="status() === f.value"
+              [attr.aria-pressed]="status() === f.value" (click)="setStatus(f.value)">
+        {{ f.label }}@if (f.value === 'OPEN' && page(); as p) { ({{ p.openCount }}) }
+      </button>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="mr__center"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (error()) {
+    <div class="mr__error" role="alert">
+      <mat-icon aria-hidden="true">error_outline</mat-icon>
+      <span>{{ error() }}</span>
+      <button mat-stroked-button type="button" (click)="load()">Retry</button>
+    </div>
+  } @else if (page(); as p) {
+    @for (r of p.items; track r.id) {
+      <mat-card class="mr__card" appearance="outlined">
+        <div class="mr__top">
+          <h2>{{ r.reported.name }}</h2>
+          <span class="mr__chip" [attr.data-state]="r.reported.state">{{ stateLabels[r.reported.state] }}</span>
+          @if (r.totalReportsAboutMember > 1) {
+            <span class="mr__chip" data-state="MANY">{{ r.totalReportsAboutMember }} reports in total</span>
+          }
+        </div>
+        <p class="mr__meta">
+          @if (r.reported.profileCode) { {{ r.reported.profileCode }} · }
+          @if (r.reported.email) { {{ r.reported.email }} · }
+          reported {{ r.createdAt | date: 'medium' }}
+        </p>
+        <blockquote class="mr__reason">{{ r.reason }}</blockquote>
+        @if (r.status !== 'OPEN') {
+          <p class="mr__meta">
+            {{ r.actionTaken ? actionLabels[r.actionTaken] : 'Dismissed' }} {{ r.handledAt | date: 'medium' }}
+            @if (r.adminNote) { · Note: {{ r.adminNote }} }
+          </p>
+        }
+
+        <div class="mr__actions">
+          @if (r.status === 'OPEN') {
+            <button mat-stroked-button type="button" [disabled]="busy()" (click)="decide(r, 'DISMISS')">Dismiss</button>
+            @if (r.reported.state !== 'ERASED') {
+              @if (r.reported.state !== 'DELETED') {
+                <button mat-stroked-button type="button" [disabled]="busy()" (click)="decide(r, 'WARN')">Warn</button>
+                <button mat-stroked-button color="warn" type="button" [disabled]="busy()" (click)="decide(r, 'SUSPEND')">Suspend</button>
+              }
+              <button mat-stroked-button color="warn" type="button" [disabled]="busy()" (click)="decide(r, 'REMOVE')">Remove</button>
+            }
+          }
+          @if (r.reported.state === 'SUSPENDED') {
+            <button mat-stroked-button type="button" [disabled]="busy()" (click)="lift(r)">Lift suspension</button>
+          }
+          <button mat-button type="button" [attr.aria-expanded]="open()?.id === r.id" (click)="toggle(r)">
+            {{ open()?.id === r.id ? 'Hide details' : 'Details' }}
+          </button>
+        </div>
+
+        @if (open(); as d) {
+          @if (d.id === r.id) {
+            <div class="mr__details">
+              <p><strong>Reported by:</strong> {{ d.reporter.name }}@if (d.reporter.email) { ({{ d.reporter.email }}) }</p>
+              @if (d.otherReports.length) {
+                <p><strong>Other reports about this member</strong></p>
+                <ul>
+                  @for (o of d.otherReports; track o.id) {
+                    <li>{{ o.createdAt | date: 'mediumDate' }}: {{ o.reason }} ({{ o.reporter.name }})</li>
+                  }
+                </ul>
+              } @else {
+                <p>No other reports about this member.</p>
+              }
+            </div>
+          }
+        }
+      </mat-card>
+    } @empty {
+      <p class="mr__empty">{{ status() === 'OPEN' ? 'No reports are waiting for you.' : 'No reports here.' }}</p>
+    }
+    @if (p.total > pageSize) {
+      <mat-paginator [length]="p.total" [pageIndex]="p.page - 1" [pageSize]="pageSize" [hidePageSize]="true"
+                     (page)="onPage($event)" aria-label="Pages of reports"></mat-paginator>
+    }
+  }
+
+  <section class="mr__erasure" aria-labelledby="mr-erasure">
+    <h2 id="mr-erasure">Deleted accounts</h2>
+    @if (erasure(); as e) {
+      <p>
+        A deleted account is kept for {{ e.retentionDays }} days, then its data is permanently erased.
+        An open report holds the erasure back until you decide it.
+      </p>
+      @if (!e.enabled) {
+        <p class="mr__error" role="status">
+          <mat-icon aria-hidden="true">warning</mat-icon>
+          <span>Erasing is switched off on the server, so nothing is being erased yet.</span>
+        </p>
+      } @else if (e.overdue) {
+        <p class="mr__error" role="alert">
+          <mat-icon aria-hidden="true">warning</mat-icon>
+          <span>{{ e.overdue }} account(s) should have been erased more than two days ago. Check the server log.</span>
+        </p>
+      }
+      <ul class="mr__counts">
+        <li><strong>{{ e.waiting }}</strong> in the {{ e.retentionDays }}-day period</li>
+        <li><strong>{{ e.due }}</strong> ready to erase</li>
+        <li><strong>{{ e.held }}</strong> held by an open report</li>
+      </ul>
+      <button mat-stroked-button type="button" [disabled]="dryRunning()" (click)="checkErasure()">
+        Check what the next run would erase
+      </button>
+      <p class="mr__meta">This only counts. It never erases anything.</p>
+      @if (dryRun(); as d) {
+        <div role="status">
+          @if (d.failed) { <p>{{ d.failed }} account(s) could not be checked. See the server log.</p> }
+          @if (d.previews.length) {
+            <ul>
+              @for (a of d.previews; track a.accountId) {
+                <li>Account {{ a.accountId }}: {{ rowsOf(a.rows) }} records and {{ a.files }} files</li>
+              }
+            </ul>
+          } @else if (!d.failed) {
+            <p>Nothing is ready to erase.</p>
+          }
+        </div>
+      }
+    } @else if (erasureError()) {
+      <p>Could not load the deleted accounts.</p>
+    }
+  </section>
+</div>
+</app-admin-layout>
