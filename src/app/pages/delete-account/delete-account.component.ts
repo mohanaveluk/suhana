@@ -7,11 +7,12 @@ import { AuthService } from '../../services/auth.service';
 import { ContactService } from '../contact/contact.service';
 
 /**
- * Days after which a closed account's remaining data is permanently erased.
- * `null` until the data-retention policy is decided — the page then says that
- * permanent erasure is done on request instead of naming a period.
+ * Days a deleted account is kept before its data is permanently erased (decided 2026-12-21).
+ * Must match ACCOUNT_RETENTION_DAYS in suhana-api, whose erasure job must be switched on
+ * (ACCOUNT_ERASURE_ENABLED) before this page is published. `null` makes the page say that
+ * permanent erasure is done on request.
  */
-export const ACCOUNT_ERASURE_DAYS: number | null = null;
+export const ACCOUNT_ERASURE_DAYS: number | null = 30;
 
 /**
  * Public "Delete your account" page (/delete-account). Google Play requires a

@@ -137,6 +137,12 @@ export const routes: Routes = [
         .then(m => m.AdminAiSearchAnalyticsComponent),
   },
   {
+    path: 'admin/reports',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/admin/member-reports/member-reports.component').then(m => m.MemberReportsComponent),
+  },
+  {
     path: 'admin/settings',
     canActivate: [authGuard],
     loadComponent: () =>

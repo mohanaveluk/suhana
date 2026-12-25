@@ -51,6 +51,14 @@ export const ADMIN_MODULES: AdminNavItem[] = [
     keywords: 'feedback complaint support ticket',
   },
   {
+    title: 'Member Reports',
+    short: 'Reports',
+    description: 'Review members reported by others: warn, suspend or remove. See deleted accounts waiting for erasure.',
+    icon: 'flag',
+    route: '/admin/reports',
+    keywords: 'report member abuse block suspend warn remove moderation safety deleted account erasure',
+  },
+  {
     title: 'AI Search Analytics',
     short: 'Analytics',
     description: 'Analyze AI search trends and analytics.',

@@ -287,7 +287,11 @@ export class ChatComponent implements OnInit, OnDestroy {
     this.showIcebreakers.set(false);
     this.stopTypingIndicator(conv.id);
 
-    await this.chatService.sendTextMessage(conv.id, this.currentUserId(), partnerId, text, 'text', replyTo);
+    const refused = await this.chatService.sendTextMessage(conv.id, this.currentUserId(), partnerId, text, 'text', replyTo);
+    if (refused) {
+      this.snackBar.open(refused, 'OK', { duration: 6000 });
+      if (!this.messageText() && this.activeConv()?.id === conv.id) this.messageText.set(text);
+    }
   }
 
   async sendIcebreaker(text: string): Promise<void> {

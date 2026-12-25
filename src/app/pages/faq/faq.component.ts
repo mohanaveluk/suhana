@@ -222,7 +222,7 @@ export class FaqComponent {
         },
         {
           question: "How do I delete my account?",
-          answer: "Go to Settings → Delete account and confirm. This permanently closes your Aurora account and removes your profile from the platform. If you cannot sign in, open the Delete Account page from the website footer and send us a request.",
+          answer: "Go to Settings → Delete account and confirm. This closes your Aurora account and hides your profile straight away. After 30 days your data, including your conversations, is permanently erased. If you cannot sign in, open the Delete Account page from the website footer and send us a request.",
         },
       ],
     },
